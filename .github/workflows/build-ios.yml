@@ -13,36 +13,69 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: "20"
 
       - name: Install dependencies
-        run: npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/ios@latest
-
-      - name: Add and sync Capacitor iOS
         run: |
-          rm -rf ios
-          npx cap add ios
+          npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/ios@latest
+          npm install -D @capacitor/assets
+
+      - name: Prepare iOS project and apply custom icon
+        run: |
+          if [ ! -d "ios" ]; then
+            npx cap add ios
+          fi
+
+          ICON_SRC=""
+          if [ -f "icon.png" ]; then
+            ICON_SRC="icon.png"
+          elif [ -f "assets/icon.png" ]; then
+            ICON_SRC="assets/icon.png"
+          elif [ -f "resources/icon.png" ]; then
+            ICON_SRC="resources/icon.png"
+          fi
+
+          if [ -n "$ICON_SRC" ]; then
+            mkdir -p assets resources
+            cp "$ICON_SRC" assets/icon.png
+            cp "$ICON_SRC" resources/icon.png
+            npx capacitor-assets generate --ios --iconBackgroundColor '#1e1b4b' --iconBackgroundColorDark '#1e1b4b' || true
+
+            APPICON_DIR="ios/App/App/Assets.xcassets/AppIcon.appiconset"
+            if [ -d "$APPICON_DIR" ]; then
+              for img in "$APPICON_DIR"/*.png; do
+                [ -e "$img" ] || continue
+                w=$(sips -g pixelWidth "$img" | awk '/pixelWidth:/{print $2}')
+                h=$(sips -g pixelHeight "$img" | awk '/pixelHeight:/{print $2}')
+                if [ -n "$w" ] && [ -n "$h" ]; then
+                  sips -z "$h" "$w" "$ICON_SRC" --out "$img" >/dev/null 2>&1 || cp "$ICON_SRC" "$img"
+                else
+                  cp "$ICON_SRC" "$img"
+                fi
+              done
+            fi
+          fi
+
           npx cap sync ios
 
       - name: Build unsigned IPA
         run: |
           cd ios/App
-          xcodebuild -project App.xcodeproj \
+          xcodebuild -workspace App.xcworkspace \
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
-            -archivePath $PWD/build/App.xcarchive \
-            archive \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            AD_HOC_CODE_SIGNING_ALLOWED=YES
+            CODE_SIGN_IDENTITY=""
 
           mkdir -p Payload
-          cp -r build/App.xcarchive/Products/Applications/App.app Payload/
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
           zip -r ../../Jzdanakam.ipa Payload
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Jzdanakam-iOS-IPA
+          name: Jzdanakam-IPA
           path: Jzdanakam.ipa
