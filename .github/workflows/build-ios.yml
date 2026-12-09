@@ -16,10 +16,12 @@ jobs:
           node-version: '20'
 
       - name: Install dependencies
-        run: npm install
+        run: npm install @capacitor/core @capacitor/cli @capacitor/ios
 
-      - name: Sync Capacitor iOS
-        run: npx cap sync ios
+      - name: Add and sync Capacitor iOS
+        run: |
+          npx cap add ios || true
+          npx cap sync ios
 
       - name: Build unsigned IPA
         run: |
