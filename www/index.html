@@ -36,7 +36,6 @@
       min-height: 100vh;
     }
 
-    /* هێدەری جێگیر بە Safe Area بۆ Dynamic Island */
     .top-header {
       position: fixed;
       top: 0;
@@ -247,7 +246,6 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    /* مێنووەی خوارەوەی جێگیر بۆ سەرەکی، قەرزەکان، ئەرکەکان، ڕاپۆرت */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -312,7 +310,6 @@
 
   <main class="container">
 
-    <!-- بەشی سەرەکی -->
     <section id="view-home" class="view active">
       <div class="card hero-box">
         <div class="balances-grid">
@@ -361,7 +358,6 @@
       </div>
     </section>
 
-    <!-- بەشی قەرزەکان -->
     <section id="view-debts" class="view">
       <div class="card">
         <h3>🤝 تۆمارکردنی قەرز</h3>
@@ -379,12 +375,11 @@
       </div>
 
       <div class="card">
-        <h3>📋 لیستی قەرزەکان</h3>
+        <h3>📋 لیستی قەرزەکان (<span id="debtCount">0</span>)</h3>
         <div id="debtList"></div>
       </div>
     </section>
 
-    <!-- بەشی ئەرکەکان -->
     <section id="view-tasks" class="view">
       <div class="card">
         <h3>✅ زیادکردنی ئەرکی ڕۆژانە</h3>
@@ -398,7 +393,6 @@
       </div>
     </section>
 
-    <!-- بەشی ڕاپۆرت -->
     <section id="view-report" class="view">
       <div class="card">
         <h3>📊 ڕاپۆرتی گشتی</h3>
@@ -406,13 +400,14 @@
         <div class="stat-box"><span>کۆی خەرجی (IQD):</span><span id="repExpIqd">0</span></div>
         <div class="stat-box"><span>کۆی داهات (USD):</span><span id="repIncUsd">$0.00</span></div>
         <div class="stat-box"><span>کۆی خەرجی (USD):</span><span id="repExpUsd">$0.00</span></div>
+        <div class="stat-box"><span>کۆی قەرزەکان:</span><span id="repDebtsCount">0</span></div>
         <div class="stat-box"><span>کۆی ئەرکە تەواوبووەکان:</span><span id="repTasksDone">0</span></div>
       </div>
 
       <div class="card">
         <h3>💾 پاشەکەوت و گەڕاندنەوەی داتا (JSON)</h3>
         <button type="button" class="primary-btn" style="margin-bottom:8px;" onclick="exportData()">کۆپیکردن / داگرتنی داتاکان</button>
-        <input type="file" id="importFile" accept=".json" onchange="importData(event)" />
+        <input type="file" id="importFile" accept=".json,application/json,text/plain" onchange="importData(event)" />
       </div>
     </section>
 
@@ -494,7 +489,7 @@
         currency,
         title,
         note,
-        date: new Date().toLocaleDateString("ku")
+        date: new Date().toISOString().slice(0, 10)
       });
 
       document.getElementById("txAmount").value = "";
@@ -516,7 +511,7 @@
 
       if (!person || !amount || amount <= 0) return alert("ناو و بڕی قەرز بنووسە.");
 
-      state.debts.unshift({ id: Date.now(), person, amount, currency, kind });
+      state.debts.unshift({ id: Date.now(), person, amount, currency, kind, settled: false });
       document.getElementById("debtPerson").value = "";
       document.getElementById("debtAmount").value = "";
       saveState();
@@ -555,38 +550,38 @@
 
       let incIqd = 0, expIqd = 0, incUsd = 0, expUsd = 0;
       for (const t of state.txs) {
-        if (t.currency === "IQD") {
-          if (t.type === "income") incIqd += t.amount;
-          else expIqd += t.amount;
+        const amt = Number(t.amount) || 0;
+        if (t.currency === "USD") {
+          if (t.type === "income") incUsd += amt;
+          else expUsd += amt;
         } else {
-          if (t.type === "income") incUsd += t.amount;
-          else expUsd += t.amount;
+          if (t.type === "income") incIqd += amt;
+          else expIqd += amt;
         }
       }
 
-      const balIqd = incIqd - expIqd;
-      const balUsd = incUsd - expUsd;
-
-      document.getElementById("balIqd").textContent = fmtNum(balIqd) + " IQD";
-      document.getElementById("balUsd").textContent = "$" + balUsd.toFixed(2);
+      document.getElementById("balIqd").textContent = fmtNum(incIqd - expIqd) + " IQD";
+      document.getElementById("balUsd").textContent = "$" + (incUsd - expUsd).toFixed(2);
       document.getElementById("txCount").textContent = state.txs.length;
+      document.getElementById("debtCount").textContent = state.debts.length;
 
       document.getElementById("repIncIqd").textContent = fmtNum(incIqd) + " IQD";
       document.getElementById("repExpIqd").textContent = fmtNum(expIqd) + " IQD";
       document.getElementById("repIncUsd").textContent = "$" + incUsd.toFixed(2);
       document.getElementById("repExpUsd").textContent = "$" + expUsd.toFixed(2);
+      document.getElementById("repDebtsCount").textContent = state.debts.length;
       document.getElementById("repTasksDone").textContent = state.tasks.filter(t => t.done).length + " / " + state.tasks.length;
 
       const txList = document.getElementById("txList");
       txList.innerHTML = state.txs.length ? state.txs.map(t => `
         <div class="item-row">
           <div>
-            <div><strong>${t.title}</strong> ${t.note ? `<small style="color:#666d88">(${t.note})</small>` : ""}</div>
-            <small style="color:#666d88">${t.date} • ${t.currency}</small>
+            <div><strong>${t.title || ""}</strong> ${t.category ? `<small style="color:#5b46f6">[${t.category}]</small>` : ""} ${t.note ? `<small style="color:#666d88">(${t.note})</small>` : ""}</div>
+            <small style="color:#666d88">${t.date || ""} • ${t.currency || "IQD"}</small>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="${t.type === "income" ? "badge-inc" : "badge-exp"}">
-              ${t.type === "income" ? "+" : "-"}${t.currency === "USD" ? "$" + t.amount.toFixed(2) : fmtNum(t.amount)}
+              ${t.type === "income" ? "+" : "-"}${t.currency === "USD" ? "$" + Number(t.amount).toFixed(2) : fmtNum(t.amount)}
             </span>
             <button class="del-btn" onclick="delTx(${t.id})">سڕینەوە</button>
           </div>
@@ -597,11 +592,11 @@
       debtList.innerHTML = state.debts.length ? state.debts.map(d => `
         <div class="item-row">
           <div>
-            <div><strong>${d.person}</strong></div>
-            <small style="color:#666d88">${d.kind === "owed_to_me" ? "قەرزی لای خەڵک (بۆ من)" : "قەرزی سەر خۆم"}</small>
+            <div><strong>${d.person || ""}</strong> ${d.settled ? `<small style="color:#16a34a">(یەکلایی بووەتەوە)</small>` : ""}</div>
+            <small style="color:#666d88">${d.kind === "owed_to_me" ? "قەرزی لای خەڵک (بۆ من)" : "قەرزی سەر خۆم"}${d.date ? " • " + d.date : ""}</small>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <strong>${d.currency === "USD" ? "$" + d.amount.toFixed(2) : fmtNum(d.amount) + " IQD"}</strong>
+            <strong>${d.currency === "USD" ? "$" + Number(d.amount).toFixed(2) : fmtNum(d.amount) + " IQD"}</strong>
             <button class="del-btn" onclick="delDebt(${d.id})">سڕینەوە</button>
           </div>
         </div>
@@ -629,24 +624,73 @@
       URL.revokeObjectURL(url);
     }
 
+    function applyImportedPayload(rawText) {
+      const data = JSON.parse(rawText);
+
+      let newTxs = Array.isArray(data.txs) ? [...data.txs] : [];
+      let newDebts = Array.isArray(data.debts) ? [...data.debts] : [];
+      let newTasks = Array.isArray(data.tasks) ? [...data.tasks] : [];
+      let newTasbih = typeof data.tasbih === "number" ? data.tasbih : (state.tasbih || 0);
+
+      // پشتگیریکردنی باکئەپی کۆن کە هەموو شت لەناو "transactions" دانراوە
+      if (Array.isArray(data.transactions)) {
+        for (const item of data.transactions) {
+          if (!item) continue;
+          if (item.type === "debt_taken" || item.type === "debt_given") {
+            newDebts.push({
+              id: item.id || Date.now() + Math.random(),
+              person: item.title || item.person || "بێ ناو",
+              amount: Number(item.amount) || 0,
+              currency: item.currency || "IQD",
+              kind: item.type === "debt_given" ? "owed_to_me" : "i_owe",
+              settled: Boolean(item.settled),
+              date: item.date || ""
+            });
+          } else {
+            newTxs.push({
+              id: item.id || Date.now() + Math.random(),
+              type: item.type === "income" ? "income" : "expense",
+              amount: Number(item.amount) || 0,
+              currency: item.currency || "IQD",
+              title: item.title || "",
+              category: item.category || "",
+              note: item.note || "",
+              date: item.date || ""
+            });
+          }
+        }
+      }
+
+      state = {
+        ...state,
+        tasbih: newTasbih,
+        txs: newTxs,
+        debts: newDebts,
+        tasks: newTasks
+      };
+      saveState();
+      alert(`هێنرایەوە: ${newTxs.length} خەرجی/داهات و ${newDebts.length} قەرز.`);
+    }
+
     function importData(e) {
-      const file = e.target.files[0];
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
+
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const data = JSON.parse(reader.result);
-          state = { ...state, ...data };
-          saveState();
-          alert("داتاکان بە سەرکەوتوویی هێنرانەوە.");
-        } catch {
-          alert("فایلی JSON دروست نییە.");
+          applyImportedPayload(reader.result);
+        } catch (err) {
+          alert("هەڵە لە خوێندنەوەی فایلەکە: " + (err && err.message ? err.message : "JSON دروست نییە"));
         }
+        e.target.value = "";
+      };
+      reader.onerror = () => {
+        alert("نەتوانرا فایلەکە لە ئامێرەکەوە بخوێنرێتەوە.");
       };
       reader.readAsText(file);
     }
 
-    // هەوڵی هێنانی نرخی زێڕ و دۆلار ئەگەر API بەردەست بێت
     async function loadRates() {
       try {
         const res = await fetch("https://api.exchangerate-api.com/v4/latest/USD");
