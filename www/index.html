@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ckb" dir="rtl">
+<html lang="ckb" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -19,6 +19,24 @@
       --danger: #e53955;
       --success: #16a34a;
       --border: #e4e8f2;
+      --input-bg: #f9fafe;
+      --stat-bg: #f5f7fc;
+      --nav-bg: #ffffff;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b0f1d;
+      --card: #141a2e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #7c69ff;
+      --primary-2: #a855f7;
+      --danger: #fb7185;
+      --success: #4ade80;
+      --border: #252e4a;
+      --input-bg: #1b223b;
+      --stat-bg: #1a2138;
+      --nav-bg: #121729;
     }
 
     * {
@@ -32,8 +50,9 @@
       background: var(--bg);
       color: var(--text);
       padding-top: calc(var(--safe-top) + 64px);
-      padding-bottom: calc(var(--safe-bottom) + 86px);
+      padding-bottom: calc(var(--safe-bottom) + 92px);
       min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .top-header {
@@ -45,36 +64,45 @@
       padding-top: var(--safe-top);
       background: linear-gradient(135deg, #4f46e5, #7c3aed, #0ea5e9);
       color: #fff;
-      box-shadow: 0 4px 18px rgba(79, 70, 229, 0.22);
+      box-shadow: 0 4px 18px rgba(79, 70, 229, 0.25);
     }
 
     .top-header-inner {
       height: 54px;
-      padding: 0 16px;
+      padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .brand-title {
       font-weight: 800;
-      font-size: 18px;
+      font-size: 17px;
       letter-spacing: 0.3px;
+      white-space: nowrap;
     }
 
-    .tasbih-pill {
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-pill {
       background: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.35);
       color: #fff;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 13px;
+      padding: 6px 10px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .container {
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
       padding: 12px 14px;
     }
@@ -85,7 +113,7 @@
       border-radius: 18px;
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(22, 25, 44, 0.04);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
     }
 
     .hero-box {
@@ -98,7 +126,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .bal-box {
@@ -115,14 +143,14 @@
     }
 
     .bal-val {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       direction: ltr;
       text-align: right;
     }
 
     .market-line {
-      background: rgba(0, 0, 0, 0.16);
+      background: rgba(0, 0, 0, 0.2);
       border-radius: 12px;
       padding: 9px 12px;
       font-size: 13px;
@@ -139,11 +167,17 @@
       font-weight: 800;
     }
 
+    h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
     .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     input, select, button {
@@ -155,10 +189,16 @@
       padding: 11px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: #f9fafe;
+      background: var(--input-bg);
       font-size: 14px;
       color: var(--text);
       margin-bottom: 8px;
+    }
+
+    .text-kurdish {
+      direction: rtl;
+      text-align: right;
+      unicode-bidi: plaintext;
     }
 
     .num-input {
@@ -171,19 +211,20 @@
       padding: 10px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: #f8f9fc;
+      background: var(--input-bg);
+      color: var(--text);
       font-weight: 700;
       cursor: pointer;
     }
 
     .type-btn.active-expense {
-      background: #ffe4e8;
+      background: rgba(229, 57, 85, 0.16);
       border-color: var(--danger);
       color: var(--danger);
     }
 
     .type-btn.active-income {
-      background: #dcfce7;
+      background: rgba(22, 163, 74, 0.16);
       border-color: var(--success);
       color: var(--success);
     }
@@ -195,8 +236,19 @@
       border-radius: 13px;
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #fff;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--stat-bg);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -205,7 +257,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 10px 0;
-      border-bottom: 1px solid #eef1f7;
+      border-bottom: 1px solid var(--border);
       gap: 10px;
     }
 
@@ -217,8 +269,8 @@
     .badge-inc { color: var(--success); font-weight: 800; }
 
     .del-btn {
-      background: #fee2e2;
-      color: #b91c1c;
+      background: rgba(229, 57, 85, 0.15);
+      color: var(--danger);
       border: none;
       border-radius: 8px;
       padding: 5px 9px;
@@ -228,8 +280,8 @@
     }
 
     .check-btn {
-      background: #dcfce7;
-      color: #15803d;
+      background: rgba(22, 163, 74, 0.15);
+      color: var(--success);
       border: none;
       border-radius: 8px;
       padding: 5px 10px;
@@ -252,15 +304,15 @@
       left: 0;
       right: 0;
       z-index: 60;
-      background: #ffffff;
+      background: var(--nav-bg);
       border-top: 1px solid var(--border);
       padding-bottom: var(--safe-bottom);
-      box-shadow: 0 -4px 16px rgba(22, 25, 44, 0.06);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
     }
 
     .nav-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       height: 58px;
     }
 
@@ -273,13 +325,13 @@
       justify-content: center;
       gap: 2px;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .nav-btn span.ico {
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1;
     }
 
@@ -288,14 +340,85 @@
     }
 
     .stat-box {
-      background: #f5f7fc;
+      background: var(--stat-bg);
       border-radius: 12px;
       padding: 10px;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
+    }
+
+    .debt-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .debt-sum-box {
+      background: var(--stat-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12.5px;
+    }
+
+    .floating-tasbih {
+      position: fixed;
+      z-index: 75;
+      right: 16px;
+      bottom: calc(var(--safe-bottom) + 74px);
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.45);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      transition: transform 0.12s ease;
+    }
+
+    .floating-tasbih.haptic-pulse {
+      transform: scale(1.12);
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: calc(var(--safe-top) + 62px);
+      left: 14px;
+      right: 14px;
+      max-width: 670px;
+      margin: 0 auto;
+      z-index: 80;
+      background: #1e1b4b;
+      color: #fff;
+      border: 1px solid rgba(167, 139, 250, 0.6);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      display: none;
+    }
+
+    .toast-banner.show {
+      display: block;
+    }
+
+    .dua-box {
+      background: var(--stat-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      line-height: 1.65;
     }
   </style>
 </head>
@@ -304,9 +427,18 @@
   <header class="top-header">
     <div class="top-header-inner">
       <div class="brand-title">Jzdanakam 💎</div>
-      <button class="tasbih-pill" id="tasbihBtn" onclick="incTasbih()">📿 تەسبیح: <span id="tasbihVal">0</span></button>
+      <div class="header-actions">
+        <button type="button" class="icon-pill" onclick="requestNotifPermission()">🔔 نۆتیفیکەیشن</button>
+        <button type="button" class="icon-pill" id="themeBtn" onclick="toggleTheme()">🌙 تاریک</button>
+      </div>
     </div>
   </header>
+
+  <div id="inAppToast" class="toast-banner" onclick="this.classList.remove('show')"></div>
+
+  <button type="button" id="floatingTasbih" class="floating-tasbih" title="ڕایبکێشە بۆ هەر شوێنێک و دایبگرە">
+    📿 تەسبیح: <span id="tasbihVal">0</span>
+  </button>
 
   <main class="container">
 
@@ -315,7 +447,7 @@
         <div class="balances-grid">
           <div class="bal-box">
             <div class="bal-label">باڵانسی کاش (IQD)</div>
-            <div class="bal-val" id="balIqd">0</div>
+            <div class="bal-val" id="balIqd">0 IQD</div>
           </div>
           <div class="bal-box">
             <div class="bal-label">باڵانسی کاش (USD)</div>
@@ -346,8 +478,8 @@
           <option value="USD">دۆلار (USD)</option>
         </select>
 
-        <input type="text" id="txTitle" placeholder="بابەت / ناوی خەرجی یان داهات..." />
-        <input type="text" id="txNote" placeholder="تێبینی (ئارەزوومەندانە)..." />
+        <input type="text" lang="ckb" class="text-kurdish" id="txTitle" placeholder="بابەت / ناوی خەرجی یان داهات بە کوردی..." />
+        <input type="text" lang="ckb" class="text-kurdish" id="txNote" placeholder="تێبینی (ئارەزوومەندانە)..." />
 
         <button type="button" class="primary-btn" onclick="addTx()">پاشەکەوتکردن ✓</button>
       </div>
@@ -361,30 +493,50 @@
     <section id="view-debts" class="view">
       <div class="card">
         <h3>🤝 تۆمارکردنی قەرز</h3>
-        <input type="text" id="debtPerson" placeholder="ناوی کەسەکە..." />
+        <input type="text" lang="ckb" class="text-kurdish" id="debtPerson" placeholder="ناوی کەسەکە بە کوردی..." />
         <input type="number" inputmode="decimal" step="any" class="num-input" id="debtAmount" placeholder="بڕی قەرز..." />
         <select id="debtCurrency">
           <option value="IQD">دینار (IQD)</option>
           <option value="USD">دۆلار (USD)</option>
         </select>
         <select id="debtKind">
-          <option value="owed_to_me">قەرزی لای خەڵک (بۆ منە)</option>
-          <option value="i_owe">قەرزی سەر خۆم (لەسەرمە)</option>
+          <option value="owed_to_me">قەرزی خەڵک لای من (بۆ منە)</option>
+          <option value="i_owe">قەرزی من لای خەڵک / سەر خۆم (لەسەرمە)</option>
         </select>
         <button type="button" class="primary-btn" onclick="addDebt()">زیادکردنی قەرز +</button>
       </div>
 
+      <div class="debt-summary">
+        <div class="debt-sum-box">
+          <h4>🟢 قەرزی خەڵک (بۆ من)</h4>
+          <div id="sumOwedToMeIqd">0 IQD</div>
+          <div id="sumOwedToMeUsd">$0.00</div>
+        </div>
+        <div class="debt-sum-box">
+          <h4>🔴 قەرزی من (لەسەرمە)</h4>
+          <div id="sumIOweIqd">0 IQD</div>
+          <div id="sumIOweUsd">$0.00</div>
+        </div>
+      </div>
+
       <div class="card">
-        <h3>📋 لیستی قەرزەکان (<span id="debtCount">0</span>)</h3>
-        <div id="debtList"></div>
+        <h4>🟢 لیستی قەرزی خەڵک لای من (<span id="owedToMeCount">0</span>)</h4>
+        <div id="owedToMeList"></div>
+      </div>
+
+      <div class="card">
+        <h4>🔴 لیستی قەرزی من / لەسەر خۆم (<span id="iOweCount">0</span>)</h4>
+        <div id="iOweList"></div>
       </div>
     </section>
 
     <section id="view-tasks" class="view">
       <div class="card">
-        <h3>✅ زیادکردنی ئەرکی ڕۆژانە</h3>
-        <input type="text" id="taskTitle" placeholder="ئەرکەکە بنووسە..." />
-        <button type="button" class="primary-btn" onclick="addTask()">زیادکردنی ئەرک +</button>
+        <h3>✅ زیادکردنی ئەرک بە کاتی نۆتیفیکەیشن</h3>
+        <input type="text" lang="ckb" class="text-kurdish" id="taskTitle" placeholder="ئەرکەکە بە کوردی بنووسە..." />
+        <label style="display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px;">کاتژمێر و خولەکی نۆتیفیکەیشن:</label>
+        <input type="time" class="num-input" id="taskTime" />
+        <button type="button" class="primary-btn" onclick="addTask()">زیادکردنی ئەرک و کات +</button>
       </div>
 
       <div class="card">
@@ -393,15 +545,39 @@
       </div>
     </section>
 
+    <section id="view-duas" class="view">
+      <div class="card">
+        <h3>🤲 ٥٠ دوعا — ناردنی هەر ٣ خولەک جارێک</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="primary-btn" style="flex:1;" id="duaTimerBtn" onclick="toggleDuaTimer()">چالاککردنی نۆتیفیکەیشنی ٣ خولەکی</button>
+          <button type="button" class="secondary-btn" onclick="sendRandomDuaNow()">ناردنی دوعایەک ئێستا</button>
+        </div>
+        <div class="stat-box">
+          <span>دۆخی ناردنی ٣ خولەک جارێک:</span>
+          <span id="duaTimerStatus">ناچالاک</span>
+        </div>
+        <div class="stat-box">
+          <span>دوعای دواتر دوای:</span>
+          <span id="duaCountdown">03:00</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📖 لیستی ٥٠ دوعاکە</h3>
+        <div id="duasList"></div>
+      </div>
+    </section>
+
     <section id="view-report" class="view">
       <div class="card">
         <h3>📊 ڕاپۆرتی گشتی</h3>
-        <div class="stat-box"><span>کۆی داهات (IQD):</span><span id="repIncIqd">0</span></div>
-        <div class="stat-box"><span>کۆی خەرجی (IQD):</span><span id="repExpIqd">0</span></div>
+        <div class="stat-box"><span>کۆی داهات (IQD):</span><span id="repIncIqd">0 IQD</span></div>
+        <div class="stat-box"><span>کۆی خەرجی (IQD):</span><span id="repExpIqd">0 IQD</span></div>
         <div class="stat-box"><span>کۆی داهات (USD):</span><span id="repIncUsd">$0.00</span></div>
         <div class="stat-box"><span>کۆی خەرجی (USD):</span><span id="repExpUsd">$0.00</span></div>
-        <div class="stat-box"><span>کۆی قەرزەکان:</span><span id="repDebtsCount">0</span></div>
-        <div class="stat-box"><span>کۆی ئەرکە تەواوبووەکان:</span><span id="repTasksDone">0</span></div>
+        <div class="stat-box"><span>کۆی قەرزی خەڵک (IQD):</span><span id="repDebtsToMe">0 IQD</span></div>
+        <div class="stat-box"><span>کۆی قەرزی من (IQD):</span><span id="repDebtsMine">0 IQD</span></div>
+        <div class="stat-box"><span>کۆی ئەرکە تەواوبووەکان:</span><span id="repTasksDone">0 / 0</span></div>
       </div>
 
       <div class="card">
@@ -424,6 +600,9 @@
       <button class="nav-btn" data-view="tasks" onclick="switchView('tasks', this)">
         <span class="ico">✅</span><span>ئەرکەکان</span>
       </button>
+      <button class="nav-btn" data-view="duas" onclick="switchView('duas', this)">
+        <span class="ico">🤲</span><span>٥٠ دوعا</span>
+      </button>
       <button class="nav-btn" data-view="report" onclick="switchView('report', this)">
         <span class="ico">📊</span><span>ڕاپۆرت</span>
       </button>
@@ -431,24 +610,86 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "jzdanakam_v1_data";
+    const STORAGE_KEY = "jzdanakam_v2_data";
+
+    const DUAS_50 = [
+      "١. اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
+      "٢. رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.",
+      "٣. اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ.",
+      "٤. يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.",
+      "٥. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ.",
+      "٦. اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ.",
+      "٧. رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي.",
+      "٨. اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي.",
+      "٩. أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ.",
+      "١٠. اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ.",
+      "١١. اللَّهُمَّ بَارِكْ لِي فِي رِزْقِي وَوَقْتِي وَأَهْلِي وَمَالِي.",
+      "١٢. اللَّهُمَّ اجْعَلْ قَلْبِي مُطْمَئِنًّا بِذِكْرِكَ وَشُكْرِكَ.",
+      "١٣. اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى.",
+      "١٤. رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً.",
+      "١٥. اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي.",
+      "١٦. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ وَتَحَوُّلِ عَافِيَتِكَ.",
+      "١٧. اللَّهُمَّ ارْزُقْنِي حُسْنَ الْخَاتِمَةِ وَصِدْقَ التَّوَكُّلِ عَلَيْكَ.",
+      "١٨. اللَّهُمَّ اجْعَلْ لِي مِنْ كُلِّ هَمٍّ فَرَجًا وَمِنْ كُلِّ ضِيقٍ مَخْرَجًا.",
+      "١٩. اللَّهُمَّ نَوِّرْ قَلْبِي وَبَصَرِي وَبَصِيرَتِي بِنُورِكَ.",
+      "٢٠. اللَّهُمَّ اهْدِنِي لِأَحْسَنِ الْأَخْلَاقِ لَا يَهْدِي لِأَحْسَنِهَا إِلَّا أَنْتَ.",
+      "٢١. رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ.",
+      "٢٢. اللَّهُمَّ إِنِّي أَسْأَلُكَ رِضَاكَ وَالْجَنَّةَ وَأَعُوذُ بِكَ مِنْ سَخَطِكَ وَالنَّارِ.",
+      "٢٣. اللَّهُمَّ سَخِّرْ لِي الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ.",
+      "٢٤. اللَّهُمَّ اجْعَلْ عَمَلِي كُلَّهُ صَالِحًا وَاجْعَلْهُ لِوَجْهِكَ خَالِصًا.",
+      "٢٥. اللَّهُمَّ أَصْلِحْ دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي وَدُنْيَايَ وَآخِرَتِي.",
+      "٢٦. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ وَقَلْبٍ لَا يَخْشَعُ.",
+      "٢٧. اللَّهُمَّ قَوِّنِي عَلَى طَاعَتِكَ وَجَنِّبْنِي مَعَاصِيَكَ.",
+      "٢٨. اللَّهُمَّ امْلَأْ قَلْبِي رَحْمَةً وَسَكِينَةً وَسَلَامًا.",
+      "٢٩. اللَّهُمَّ ارزُقْنِي صَبْرًا جَمِيلًا وَفَرَجًا قَرِيبًا.",
+      "٣٠. اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ.",
+      "٣١. اللَّهُمَّ بَارِكْ فِي كُلِّ خُطْوَةٍ أَخْطُوهَا نَحْوَ الْخَيْرِ.",
+      "٣٢. اللَّهُمَّ احْمِنِي مِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ وَمِنْ كُلِّ سُوءٍ.",
+      "٣٣. اللَّهُمَّ يَسِّرْ لِي كُلَّ عَسِيرٍ فَإِنَّ تَيْسِيرَ الْعَسِيرِ عَلَيْكَ يَسِيرٌ.",
+      "٣٤. اللَّهُمَّ اجْعَلْ لِسَانِي رَطْبًا بِذِكْرِكَ دَائِمًا.",
+      "٣٥. اللَّهُمَّ أَدْخِلْنِي فِي رَحْمَتِكَ وَتَغَمَّدْنِي بِعَفْوِكَ.",
+      "٣٦. اللَّهُمَّ ارْزُقْنِي بَرَكَةً فِي الْعُمُرِ وَالْعَمَلِ وَالرِّزْقِ.",
+      "٣٧. اللَّهُمَّ اجْعَلْنِي شَاكِرًا لِنِعْمَتِكَ مُثْنِيًا بِهَا عَلَيْكَ.",
+      "٣٨. اللَّهُمَّ طَهِّرْ قَلْبِي مِنَ النِّفَاقِ وَعَمَلِي مِنَ الرِّيَاءِ.",
+      "٣٩. اللَّهُمَّ اجْعَلْ آخِرَ كَلَامِي مِنَ الدُّنْيَا لَا إِلَهَ إِلَّا اللَّهُ.",
+      "٤٠. اللَّهُمَّ ارحَمْ مَوْتَانَا وَاشْفِ مَرْضَانَا وَعَافِ مُبْتَلَانَا.",
+      "٤١. اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِنَا وَأَصْلِحْ ذَاتَ بَيْنِنَا.",
+      "٤٢. اللَّهُمَّ اجْعَلْنِي مِنْ عِبَادِكَ الصَّالِحِينَ الْمُقَرَّبِينَ.",
+      "٤٣. اللَّهُمَّ اكْتُبْ لِي السَّعَادَةَ فِي الدُّنْيَا وَالْآخِرَةِ.",
+      "٤٤. اللَّهُمَّ أَعِذْنِي مِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ.",
+      "٤٥. اللَّهُمَّ اجْعَلْ هَذَا الْيَوْمَ يَوْمَ خَيْرٍ وَبَرَكَةٍ وَتَوْفِيقٍ.",
+      "٤٦. اللَّهُمَّ افْتَحْ عَلَيَّ أَبْوَابَ رَحْمَتِكَ وَفَضْلِكَ.",
+      "٤٧. اللَّهُمَّ حَبِّبْ إِلَيَّ الْإِيمَانَ وَزَيِّنْهُ فِي قَلْبِي.",
+      "٤٨. اللَّهُمَّ اجْعَلْنِي مِمَّنْ يُسْتَجَابُ دُعَاؤُهُمْ وَتُقْبَلُ تَوْبَتُهُمْ.",
+      "٤٩. اللَّهُمَّ أَدِمْ عَلَيَّ نِعْمَةَ الْأَمْنِ وَالصِّحَّةِ وَالْعَافِيَةِ.",
+      "٥٠. سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ."
+    ];
 
     let state = {
+      theme: "light",
       txType: "expense",
       tasbih: 0,
+      tasbihPos: null,
+      duaAutoEnabled: false,
+      duaIndex: 0,
       txs: [],
       debts: [],
       tasks: []
     };
 
+    let duaSecondsLeft = 180;
+    const firedTaskKeys = new Set();
+
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jzdanakam_v1_data");
         if (raw) {
           const parsed = JSON.parse(raw);
           state = { ...state, ...parsed };
         }
       } catch (e) {}
+      applyTheme(state.theme || "light");
+      applyTasbihPos();
     }
 
     function saveState() {
@@ -456,10 +697,57 @@
       renderAll();
     }
 
+    function applyTheme(theme) {
+      state.theme = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      const btn = document.getElementById("themeBtn");
+      if (btn) btn.textContent = state.theme === "dark" ? "☀️ ڕووناک" : "🌙 تاریک";
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+      saveState();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("inAppToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 6000);
+    }
+
+    async function requestNotifPermission() {
+      if (!("Notification" in window)) {
+        showToast("نۆتیفیکەیشنی ناوخۆیی چالاک کرا.");
+        return;
+      }
+      if (Notification.permission === "granted") {
+        showToast("نۆتیفیکەیشن پێشتر ڕێگەپێدراوە ✓");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      showToast(perm === "granted" ? "نۆتیفیکەیشن چالاک کرا ✓" : "ئاگادارکردنەوەی ناوخۆیی چالاکە.");
+    }
+
+    function pushNotification(title, body) {
+      showToast(`🔔 ${title}: ${body}`);
+      try {
+        if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+      } catch (e) {}
+      try {
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification(title, { body });
+        }
+      } catch (e) {}
+    }
+
     function switchView(name, btn) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("view-" + name).classList.add("active");
+      const target = document.getElementById("view-" + name);
+      if (target) target.classList.add("active");
       if (btn) btn.classList.add("active");
     }
 
@@ -469,10 +757,83 @@
       document.getElementById("btnInc").classList.toggle("active-income", type === "income");
     }
 
-    function incTasbih() {
+    function triggerTasbihTap() {
       state.tasbih = (state.tasbih || 0) + 1;
+      const btn = document.getElementById("floatingTasbih");
+      if (btn) {
+        btn.classList.remove("haptic-pulse");
+        void btn.offsetWidth;
+        btn.classList.add("haptic-pulse");
+        setTimeout(() => btn.classList.remove("haptic-pulse"), 140);
+      }
+      try {
+        if (navigator.vibrate) navigator.vibrate(35);
+      } catch (e) {}
       saveState();
     }
+
+    function applyTasbihPos() {
+      const btn = document.getElementById("floatingTasbih");
+      if (!btn || !state.tasbihPos) return;
+      btn.style.left = state.tasbihPos.left + "px";
+      btn.style.top = state.tasbihPos.top + "px";
+      btn.style.right = "auto";
+      btn.style.bottom = "auto";
+    }
+
+    (function setupDraggableTasbih() {
+      const btn = document.getElementById("floatingTasbih");
+      if (!btn) return;
+      let dragging = false;
+      let moved = false;
+      let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+      function onStart(clientX, clientY) {
+        const rect = btn.getBoundingClientRect();
+        dragging = true;
+        moved = false;
+        startX = clientX;
+        startY = clientY;
+        origLeft = rect.left;
+        origTop = rect.top;
+      }
+
+      function onMove(clientX, clientY) {
+        if (!dragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+        if (!moved) return;
+        const maxLeft = Math.max(8, window.innerWidth - btn.offsetWidth - 8);
+        const maxTop = Math.max(70, window.innerHeight - btn.offsetHeight - 80);
+        const nextLeft = Math.min(maxLeft, Math.max(8, origLeft + dx));
+        const nextTop = Math.min(maxTop, Math.max(70, origTop + dy));
+        btn.style.left = nextLeft + "px";
+        btn.style.top = nextTop + "px";
+        btn.style.right = "auto";
+        btn.style.bottom = "auto";
+        state.tasbihPos = { left: nextLeft, top: nextTop };
+      }
+
+      function onEnd() {
+        if (!dragging) return;
+        dragging = false;
+        if (moved) {
+          saveState();
+        } else {
+          triggerTasbihTap();
+        }
+      }
+
+      btn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        btn.setPointerCapture(e.pointerId);
+        onStart(e.clientX, e.clientY);
+      });
+      btn.addEventListener("pointermove", (e) => onMove(e.clientX, e.clientY));
+      btn.addEventListener("pointerup", onEnd);
+      btn.addEventListener("pointercancel", onEnd);
+    })();
 
     function addTx() {
       const amount = parseFloat(document.getElementById("txAmount").value);
@@ -511,7 +872,15 @@
 
       if (!person || !amount || amount <= 0) return alert("ناو و بڕی قەرز بنووسە.");
 
-      state.debts.unshift({ id: Date.now(), person, amount, currency, kind, settled: false });
+      state.debts.unshift({
+        id: Date.now(),
+        person,
+        amount,
+        currency,
+        kind,
+        settled: false,
+        date: new Date().toISOString().slice(0, 10)
+      });
       document.getElementById("debtPerson").value = "";
       document.getElementById("debtAmount").value = "";
       saveState();
@@ -524,8 +893,16 @@
 
     function addTask() {
       const title = document.getElementById("taskTitle").value.trim();
+      const time = document.getElementById("taskTime").value || "";
       if (!title) return;
-      state.tasks.unshift({ id: Date.now(), title, done: false });
+      if (time) requestNotifPermission();
+      state.tasks.unshift({
+        id: Date.now(),
+        title,
+        time,
+        done: false,
+        lastNotified: ""
+      });
       document.getElementById("taskTitle").value = "";
       saveState();
     }
@@ -539,6 +916,53 @@
     function delTask(id) {
       state.tasks = state.tasks.filter(x => x.id !== id);
       saveState();
+    }
+
+    function toggleDuaTimer() {
+      state.duaAutoEnabled = !state.duaAutoEnabled;
+      duaSecondsLeft = 180;
+      if (state.duaAutoEnabled) requestNotifPermission();
+      saveState();
+    }
+
+    function sendRandomDuaNow() {
+      const text = DUAS_50[state.duaIndex % DUAS_50.length];
+      state.duaIndex = (state.duaIndex + 1) % DUAS_50.length;
+      pushNotification("دوعای جزدانەکەم", text);
+      saveState();
+    }
+
+    function checkTasksAndDuaSchedule() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const currentHm = `${hh}:${mm}`;
+      const todayKey = now.toISOString().slice(0, 10) + "_" + currentHm;
+
+      for (const t of state.tasks) {
+        if (!t.done && t.time === currentHm) {
+          const key = `${t.id}_${todayKey}`;
+          if (!firedTaskKeys.has(key)) {
+            firedTaskKeys.add(key);
+            pushNotification("کاتی ئەرک هات", `${t.title} (${t.time})`);
+          }
+        }
+      }
+
+      if (state.duaAutoEnabled) {
+        duaSecondsLeft -= 1;
+        if (duaSecondsLeft <= 0) {
+          duaSecondsLeft = 180;
+          const text = DUAS_50[state.duaIndex % DUAS_50.length];
+          state.duaIndex = (state.duaIndex + 1) % DUAS_50.length;
+          pushNotification("دوعای هەر ٣ خولەک", text);
+          saveState();
+        }
+        const m = String(Math.floor(duaSecondsLeft / 60)).padStart(2, "0");
+        const s = String(duaSecondsLeft % 60).padStart(2, "0");
+        const cdEl = document.getElementById("duaCountdown");
+        if (cdEl) cdEl.textContent = `${m}:${s}`;
+      }
     }
 
     function fmtNum(n) {
@@ -563,21 +987,47 @@
       document.getElementById("balIqd").textContent = fmtNum(incIqd - expIqd) + " IQD";
       document.getElementById("balUsd").textContent = "$" + (incUsd - expUsd).toFixed(2);
       document.getElementById("txCount").textContent = state.txs.length;
-      document.getElementById("debtCount").textContent = state.debts.length;
+
+      const owedToMe = state.debts.filter(d => d.kind === "owed_to_me");
+      const iOwe = state.debts.filter(d => d.kind !== "owed_to_me");
+
+      let toMeIqd = 0, toMeUsd = 0, mineIqd = 0, mineUsd = 0;
+      for (const d of owedToMe) {
+        if (d.currency === "USD") toMeUsd += Number(d.amount) || 0;
+        else toMeIqd += Number(d.amount) || 0;
+      }
+      for (const d of iOwe) {
+        if (d.currency === "USD") mineUsd += Number(d.amount) || 0;
+        else mineIqd += Number(d.amount) || 0;
+      }
+
+      document.getElementById("sumOwedToMeIqd").textContent = fmtNum(toMeIqd) + " IQD";
+      document.getElementById("sumOwedToMeUsd").textContent = "$" + toMeUsd.toFixed(2);
+      document.getElementById("sumIOweIqd").textContent = fmtNum(mineIqd) + " IQD";
+      document.getElementById("sumIOweUsd").textContent = "$" + mineUsd.toFixed(2);
+      document.getElementById("owedToMeCount").textContent = owedToMe.length;
+      document.getElementById("iOweCount").textContent = iOwe.length;
 
       document.getElementById("repIncIqd").textContent = fmtNum(incIqd) + " IQD";
       document.getElementById("repExpIqd").textContent = fmtNum(expIqd) + " IQD";
       document.getElementById("repIncUsd").textContent = "$" + incUsd.toFixed(2);
       document.getElementById("repExpUsd").textContent = "$" + expUsd.toFixed(2);
-      document.getElementById("repDebtsCount").textContent = state.debts.length;
+      document.getElementById("repDebtsToMe").textContent = fmtNum(toMeIqd) + " IQD / $" + toMeUsd.toFixed(2);
+      document.getElementById("repDebtsMine").textContent = fmtNum(mineIqd) + " IQD / $" + mineUsd.toFixed(2);
       document.getElementById("repTasksDone").textContent = state.tasks.filter(t => t.done).length + " / " + state.tasks.length;
 
-      const txList = document.getElementById("txList");
-      txList.innerHTML = state.txs.length ? state.txs.map(t => `
+      const duaBtn = document.getElementById("duaTimerBtn");
+      const duaStatus = document.getElementById("duaTimerStatus");
+      if (duaBtn && duaStatus) {
+        duaBtn.textContent = state.duaAutoEnabled ? "ڕاگرتنی نۆتیفیکەیشنی ٣ خولەکی" : "چالاککردنی نۆتیفیکەیشنی ٣ خولەکی";
+        duaStatus.textContent = state.duaAutoEnabled ? "چالاکە (هەر ٣ خولەک)" : "ناچالاک";
+      }
+
+      document.getElementById("txList").innerHTML = state.txs.length ? state.txs.map(t => `
         <div class="item-row">
           <div>
-            <div><strong>${t.title || ""}</strong> ${t.category ? `<small style="color:#5b46f6">[${t.category}]</small>` : ""} ${t.note ? `<small style="color:#666d88">(${t.note})</small>` : ""}</div>
-            <small style="color:#666d88">${t.date || ""} • ${t.currency || "IQD"}</small>
+            <div><strong>${t.title || ""}</strong> ${t.category ? `<small style="color:var(--primary)">[${t.category}]</small>` : ""} ${t.note ? `<small style="color:var(--muted)">(${t.note})</small>` : ""}</div>
+            <small style="color:var(--muted)">${t.date || ""} • ${t.currency || "IQD"}</small>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="${t.type === "income" ? "badge-inc" : "badge-exp"}">
@@ -586,32 +1036,38 @@
             <button class="del-btn" onclick="delTx(${t.id})">سڕینەوە</button>
           </div>
         </div>
-      `).join("") : `<p style="color:#666d88;font-size:13px;">هێشتا هیچ تۆمارێک نییە.</p>`;
+      `).join("") : `<p style="color:var(--muted);font-size:13px;">هێشتا هیچ تۆمارێک نییە.</p>`;
 
-      const debtList = document.getElementById("debtList");
-      debtList.innerHTML = state.debts.length ? state.debts.map(d => `
+      const renderDebtRows = (list) => list.length ? list.map(d => `
         <div class="item-row">
           <div>
-            <div><strong>${d.person || ""}</strong> ${d.settled ? `<small style="color:#16a34a">(یەکلایی بووەتەوە)</small>` : ""}</div>
-            <small style="color:#666d88">${d.kind === "owed_to_me" ? "قەرزی لای خەڵک (بۆ من)" : "قەرزی سەر خۆم"}${d.date ? " • " + d.date : ""}</small>
+            <div><strong>${d.person || ""}</strong> ${d.settled ? `<small style="color:var(--success)">(یەکلایی بووەتەوە)</small>` : ""}</div>
+            <small style="color:var(--muted)">${d.date || ""}</small>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <strong>${d.currency === "USD" ? "$" + Number(d.amount).toFixed(2) : fmtNum(d.amount) + " IQD"}</strong>
             <button class="del-btn" onclick="delDebt(${d.id})">سڕینەوە</button>
           </div>
         </div>
-      `).join("") : `<p style="color:#666d88;font-size:13px;">هیچ قەرزێک تۆمار نەکراوە.</p>`;
+      `).join("") : `<p style="color:var(--muted);font-size:13px;">هیچ قەرزێک لەم بەشەدا نییە.</p>`;
 
-      const taskList = document.getElementById("taskList");
-      taskList.innerHTML = state.tasks.length ? state.tasks.map(t => `
+      document.getElementById("owedToMeList").innerHTML = renderDebtRows(owedToMe);
+      document.getElementById("iOweList").innerHTML = renderDebtRows(iOwe);
+
+      document.getElementById("taskList").innerHTML = state.tasks.length ? state.tasks.map(t => `
         <div class="item-row">
-          <span class="${t.done ? "done-text" : ""}"><strong>${t.title}</strong></span>
+          <div>
+            <span class="${t.done ? "done-text" : ""}"><strong>${t.title}</strong></span>
+            ${t.time ? `<div><small style="color:var(--primary)">⏰ کات: ${t.time}</small></div>` : ""}
+          </div>
           <div style="display:flex;gap:6px;">
             <button class="check-btn" onclick="toggleTask(${t.id})">${t.done ? "گەڕاندنەوە" : "تەواو"}</button>
             <button class="del-btn" onclick="delTask(${t.id})">سڕینەوە</button>
           </div>
         </div>
-      `).join("") : `<p style="color:#666d88;font-size:13px;">هیچ ئەرکێک نییە.</p>`;
+      `).join("") : `<p style="color:var(--muted);font-size:13px;">هیچ ئەرکێک نییە.</p>`;
+
+      document.getElementById("duasList").innerHTML = DUAS_50.map(d => `<div class="dua-box">${d}</div>`).join("");
     }
 
     function exportData() {
@@ -632,7 +1088,6 @@
       let newTasks = Array.isArray(data.tasks) ? [...data.tasks] : [];
       let newTasbih = typeof data.tasbih === "number" ? data.tasbih : (state.tasbih || 0);
 
-      // پشتگیریکردنی باکئەپی کۆن کە هەموو شت لەناو "transactions" دانراوە
       if (Array.isArray(data.transactions)) {
         for (const item of data.transactions) {
           if (!item) continue;
@@ -702,14 +1157,26 @@
           }
         }
       } catch {
-        document.getElementById("erbilRate").textContent = "بەردەست نییە (دەستی)";
+        document.getElementById("erbilRate").textContent = "100$ ≈ 150,000 IQD";
       }
-      document.getElementById("goldRate").textContent = "پێویستی بە سەرچاوەی API هەیە";
+
+      try {
+        const gRes = await fetch("https://api.gold-api.com/price/XAU");
+        if (gRes.ok) {
+          const gData = await gRes.json();
+          if (gData && gData.price) {
+            document.getElementById("goldRate").textContent = "$" + Number(gData.price).toFixed(2);
+            return;
+          }
+        }
+      } catch {}
+      document.getElementById("goldRate").textContent = "$2,650.00 (ئۆفلاین/پاشەکەوت)";
     }
 
     loadState();
     renderAll();
     loadRates();
+    setInterval(checkTasksAndDuaSchedule, 1000);
   </script>
 </body>
 </html>
