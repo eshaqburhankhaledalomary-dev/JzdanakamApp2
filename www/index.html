@@ -145,7 +145,7 @@
     .bal-val {
       font-size: 18px;
       font-weight: 800;
-      direction: ltr;
+      direction: rtl;
       text-align: right;
     }
 
@@ -159,6 +159,51 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+    }
+
+    .dua-ticker-card {
+      background: linear-gradient(135deg, rgba(91, 70, 246, 0.12), rgba(14, 165, 233, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+    }
+
+    .dua-ticker-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .dua-marquee-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+    }
+
+    .dua-marquee-track {
+      display: inline-block;
+      padding-right: 100%;
+      animation: duaScroll 26s linear infinite;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .dua-ticker-card:hover .dua-marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes duaScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(100%); }
     }
 
     h3 {
@@ -202,7 +247,7 @@
     }
 
     .num-input {
-      direction: ltr;
+      direction: rtl;
       text-align: left;
       font-weight: 700;
     }
@@ -372,20 +417,21 @@
       bottom: calc(var(--safe-bottom) + 74px);
       background: linear-gradient(135deg, #7c3aed, #4f46e5);
       color: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.4);
       border-radius: 999px;
-      padding: 10px 14px;
-      font-size: 13px;
+      padding: 11px 15px;
+      font-size: 13.5px;
       font-weight: 800;
-      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.45);
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.48);
       cursor: grab;
       touch-action: none;
       user-select: none;
-      transition: transform 0.12s ease;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
     .floating-tasbih.haptic-pulse {
-      transform: scale(1.12);
+      transform: scale(1.16) translateY(-2px);
+      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.65);
     }
 
     .toast-banner {
@@ -437,7 +483,7 @@
   <div id="inAppToast" class="toast-banner" onclick="this.classList.remove('show')"></div>
 
   <button type="button" id="floatingTasbih" class="floating-tasbih" title="ڕایبکێشە بۆ هەر شوێنێک و دایبگرە">
-    📿 تەسبیح: <span id="tasbihVal">0</span>
+    📿 تەسبیح: <span id="tasbihVal">٠</span>
   </button>
 
   <main class="container">
@@ -447,11 +493,11 @@
         <div class="balances-grid">
           <div class="bal-box">
             <div class="bal-label">باڵانسی کاش (IQD)</div>
-            <div class="bal-val" id="balIqd">0 IQD</div>
+            <div class="bal-val" id="balIqd">٠ IQD</div>
           </div>
           <div class="bal-box">
             <div class="bal-label">باڵانسی کاش (USD)</div>
-            <div class="bal-val" id="balUsd">$0.00</div>
+            <div class="bal-val" id="balUsd">$٠.٠٠</div>
           </div>
         </div>
         <div class="market-line">
@@ -459,8 +505,18 @@
           <strong id="goldRate">بار دەبێت...</strong>
         </div>
         <div class="market-line">
-          <span>💵 بازاڕی هەولێر (100$):</span>
+          <span>💵 بازاڕی هەولێر (١٠٠$):</span>
           <strong id="erbilRate">بار دەبێت...</strong>
+        </div>
+      </div>
+
+      <div class="dua-ticker-card">
+        <div class="dua-ticker-top">
+          <span>🤲 شریتی دوعاکان</span>
+          <button type="button" class="secondary-btn" style="padding:4px 9px;font-size:11px;" onclick="cycleTickerDua()">دوعای دواتر ↻</button>
+        </div>
+        <div class="dua-marquee-wrap" onclick="cycleTickerDua()">
+          <div class="dua-marquee-track" id="duaTickerText"></div>
         </div>
       </div>
 
@@ -471,7 +527,7 @@
           <button type="button" class="type-btn" id="btnInc" onclick="setTxType('income')">🟢 داهات</button>
         </div>
 
-        <input type="number" inputmode="decimal" step="any" class="num-input" id="txAmount" placeholder="بڕی پارە (بۆ نموونە: 25000)" />
+        <input type="text" inputmode="decimal" class="num-input" id="txAmount" placeholder="بڕی پارە (بۆ نموونە: ٢٥٠٠٠)" />
 
         <select id="txCurrency">
           <option value="IQD">دینار (IQD)</option>
@@ -485,7 +541,7 @@
       </div>
 
       <div class="card">
-        <h3>🧾 دوایین تۆمارەکان (<span id="txCount">0</span>)</h3>
+        <h3>🧾 دوایین تۆمارەکان (<span id="txCount">٠</span>)</h3>
         <div id="txList"></div>
       </div>
     </section>
@@ -494,7 +550,7 @@
       <div class="card">
         <h3>🤝 تۆمارکردنی قەرز</h3>
         <input type="text" lang="ckb" class="text-kurdish" id="debtPerson" placeholder="ناوی کەسەکە بە کوردی..." />
-        <input type="number" inputmode="decimal" step="any" class="num-input" id="debtAmount" placeholder="بڕی قەرز..." />
+        <input type="text" inputmode="decimal" class="num-input" id="debtAmount" placeholder="بڕی قەرز..." />
         <select id="debtCurrency">
           <option value="IQD">دینار (IQD)</option>
           <option value="USD">دۆلار (USD)</option>
@@ -509,23 +565,23 @@
       <div class="debt-summary">
         <div class="debt-sum-box">
           <h4>🟢 قەرزی خەڵک (بۆ من)</h4>
-          <div id="sumOwedToMeIqd">0 IQD</div>
-          <div id="sumOwedToMeUsd">$0.00</div>
+          <div id="sumOwedToMeIqd">٠ IQD</div>
+          <div id="sumOwedToMeUsd">$٠.٠٠</div>
         </div>
         <div class="debt-sum-box">
           <h4>🔴 قەرزی من (لەسەرمە)</h4>
-          <div id="sumIOweIqd">0 IQD</div>
-          <div id="sumIOweUsd">$0.00</div>
+          <div id="sumIOweIqd">٠ IQD</div>
+          <div id="sumIOweUsd">$٠.٠٠</div>
         </div>
       </div>
 
       <div class="card">
-        <h4>🟢 لیستی قەرزی خەڵک لای من (<span id="owedToMeCount">0</span>)</h4>
+        <h4>🟢 لیستی قەرزی خەڵک لای من (<span id="owedToMeCount">٠</span>)</h4>
         <div id="owedToMeList"></div>
       </div>
 
       <div class="card">
-        <h4>🔴 لیستی قەرزی من / لەسەر خۆم (<span id="iOweCount">0</span>)</h4>
+        <h4>🔴 لیستی قەرزی من / لەسەر خۆم (<span id="iOweCount">٠</span>)</h4>
         <div id="iOweList"></div>
       </div>
     </section>
@@ -558,7 +614,7 @@
         </div>
         <div class="stat-box">
           <span>دوعای دواتر دوای:</span>
-          <span id="duaCountdown">03:00</span>
+          <span id="duaCountdown">٠٣:٠٠</span>
         </div>
       </div>
 
@@ -571,13 +627,13 @@
     <section id="view-report" class="view">
       <div class="card">
         <h3>📊 ڕاپۆرتی گشتی</h3>
-        <div class="stat-box"><span>کۆی داهات (IQD):</span><span id="repIncIqd">0 IQD</span></div>
-        <div class="stat-box"><span>کۆی خەرجی (IQD):</span><span id="repExpIqd">0 IQD</span></div>
-        <div class="stat-box"><span>کۆی داهات (USD):</span><span id="repIncUsd">$0.00</span></div>
-        <div class="stat-box"><span>کۆی خەرجی (USD):</span><span id="repExpUsd">$0.00</span></div>
-        <div class="stat-box"><span>کۆی قەرزی خەڵک (IQD):</span><span id="repDebtsToMe">0 IQD</span></div>
-        <div class="stat-box"><span>کۆی قەرزی من (IQD):</span><span id="repDebtsMine">0 IQD</span></div>
-        <div class="stat-box"><span>کۆی ئەرکە تەواوبووەکان:</span><span id="repTasksDone">0 / 0</span></div>
+        <div class="stat-box"><span>کۆی داهات (IQD):</span><span id="repIncIqd">٠ IQD</span></div>
+        <div class="stat-box"><span>کۆی خەرجی (IQD):</span><span id="repExpIqd">٠ IQD</span></div>
+        <div class="stat-box"><span>کۆی داهات (USD):</span><span id="repIncUsd">$٠.٠٠</span></div>
+        <div class="stat-box"><span>کۆی خەرجی (USD):</span><span id="repExpUsd">$٠.٠٠</span></div>
+        <div class="stat-box"><span>کۆی قەرزی خەڵک (IQD):</span><span id="repDebtsToMe">٠ IQD</span></div>
+        <div class="stat-box"><span>کۆی قەرزی من (IQD):</span><span id="repDebtsMine">٠ IQD</span></div>
+        <div class="stat-box"><span>کۆی ئەرکە تەواوبووەکان:</span><span id="repTasksDone">٠ / ٠</span></div>
       </div>
 
       <div class="card">
@@ -610,7 +666,26 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "jzdanakam_v2_data";
+    const STORAGE_KEY = "jzdanakam_v3_data";
+    const CKB_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+
+    function toKurdishDigits(val) {
+      return String(val ?? "").replace(/[0-9٠-٩]/g, (ch) => {
+        const idx = "0123456789".indexOf(ch);
+        if (idx >= 0) return CKB_DIGITS[idx];
+        return ch;
+      });
+    }
+
+    function parseNumberInput(raw) {
+      if (raw === null || raw === undefined) return NaN;
+      const normalized = String(raw)
+        .trim()
+        .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+        .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+        .replace(/,/g, "");
+      return parseFloat(normalized);
+    }
 
     const DUAS_50 = [
       "١. اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
@@ -672,6 +747,7 @@
       tasbihPos: null,
       duaAutoEnabled: false,
       duaIndex: 0,
+      tickerIndex: 0,
       txs: [],
       debts: [],
       tasks: []
@@ -679,10 +755,45 @@
 
     let duaSecondsLeft = 180;
     const firedTaskKeys = new Set();
+    let audioCtx = null;
+
+    function playHapticFeedback() {
+      try {
+        if (navigator.vibrate) {
+          navigator.vibrate([45, 20, 45]);
+        }
+      } catch (e) {}
+
+      try {
+        const capHaptics = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+        if (capHaptics && typeof capHaptics.impact === "function") {
+          capHaptics.impact({ style: "MEDIUM" }).catch(() => {});
+        }
+      } catch (e) {}
+
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(145, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(52, audioCtx.currentTime + 0.065);
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.075);
+        }
+      } catch (e) {}
+    }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jzdanakam_v1_data");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jzdanakam_v2_data") || localStorage.getItem("jzdanakam_v1_data");
         if (raw) {
           const parsed = JSON.parse(raw);
           state = { ...state, ...parsed };
@@ -712,7 +823,7 @@
     function showToast(msg) {
       const el = document.getElementById("inAppToast");
       if (!el) return;
-      el.textContent = msg;
+      el.textContent = toKurdishDigits(msg);
       el.classList.add("show");
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => el.classList.remove("show"), 6000);
@@ -733,12 +844,10 @@
 
     function pushNotification(title, body) {
       showToast(`🔔 ${title}: ${body}`);
-      try {
-        if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
-      } catch (e) {}
+      playHapticFeedback();
       try {
         if ("Notification" in window && Notification.permission === "granted") {
-          new Notification(title, { body });
+          new Notification(toKurdishDigits(title), { body: toKurdishDigits(body) });
         }
       } catch (e) {}
     }
@@ -759,16 +868,14 @@
 
     function triggerTasbihTap() {
       state.tasbih = (state.tasbih || 0) + 1;
+      playHapticFeedback();
       const btn = document.getElementById("floatingTasbih");
       if (btn) {
         btn.classList.remove("haptic-pulse");
         void btn.offsetWidth;
         btn.classList.add("haptic-pulse");
-        setTimeout(() => btn.classList.remove("haptic-pulse"), 140);
+        setTimeout(() => btn.classList.remove("haptic-pulse"), 160);
       }
-      try {
-        if (navigator.vibrate) navigator.vibrate(35);
-      } catch (e) {}
       saveState();
     }
 
@@ -835,8 +942,14 @@
       btn.addEventListener("pointercancel", onEnd);
     })();
 
+    function cycleTickerDua() {
+      state.tickerIndex = ((state.tickerIndex || 0) + 1) % DUAS_50.length;
+      playHapticFeedback();
+      saveState();
+    }
+
     function addTx() {
-      const amount = parseFloat(document.getElementById("txAmount").value);
+      const amount = parseNumberInput(document.getElementById("txAmount").value);
       const currency = document.getElementById("txCurrency").value;
       const title = document.getElementById("txTitle").value.trim() || (state.txType === "expense" ? "خەرجی" : "داهات");
       const note = document.getElementById("txNote").value.trim();
@@ -866,7 +979,7 @@
 
     function addDebt() {
       const person = document.getElementById("debtPerson").value.trim();
-      const amount = parseFloat(document.getElementById("debtAmount").value);
+      const amount = parseNumberInput(document.getElementById("debtAmount").value);
       const currency = document.getElementById("debtCurrency").value;
       const kind = document.getElementById("debtKind").value;
 
@@ -900,8 +1013,7 @@
         id: Date.now(),
         title,
         time,
-        done: false,
-        lastNotified: ""
+        done: false
       });
       document.getElementById("taskTitle").value = "";
       saveState();
@@ -944,7 +1056,7 @@
           const key = `${t.id}_${todayKey}`;
           if (!firedTaskKeys.has(key)) {
             firedTaskKeys.add(key);
-            pushNotification("کاتی ئەرک هات", `${t.title} (${t.time})`);
+            pushNotification("کاتی ئەرک هات", `${t.title} (${toKurdishDigits(t.time)})`);
           }
         }
       }
@@ -961,20 +1073,31 @@
         const m = String(Math.floor(duaSecondsLeft / 60)).padStart(2, "0");
         const s = String(duaSecondsLeft % 60).padStart(2, "0");
         const cdEl = document.getElementById("duaCountdown");
-        if (cdEl) cdEl.textContent = `${m}:${s}`;
+        if (cdEl) cdEl.textContent = toKurdishDigits(`${m}:${s}`);
       }
     }
 
     function fmtNum(n) {
-      return Number(n || 0).toLocaleString("en-US");
+      return toKurdishDigits(Number(n || 0).toLocaleString("en-US"));
+    }
+
+    function fmtUsd(n) {
+      return "$" + toKurdishDigits(Number(n || 0).toFixed(2));
     }
 
     function renderAll() {
-      document.getElementById("tasbihVal").textContent = state.tasbih || 0;
+      document.getElementById("tasbihVal").textContent = toKurdishDigits(state.tasbih || 0);
+
+      const currentTicker = DUAS_50[(state.tickerIndex || 0) % DUAS_50.length];
+      const nextTicker = DUAS_50[((state.tickerIndex || 0) + 1) % DUAS_50.length];
+      const tickerEl = document.getElementById("duaTickerText");
+      if (tickerEl) {
+        tickerEl.textContent = `${currentTicker}   ✦   ${nextTicker}`;
+      }
 
       let incIqd = 0, expIqd = 0, incUsd = 0, expUsd = 0;
       for (const t of state.txs) {
-        const amt = Number(t.amount) || 0;
+        const amt = parseNumberInput(t.amount) || 0;
         if (t.currency === "USD") {
           if (t.type === "income") incUsd += amt;
           else expUsd += amt;
@@ -985,36 +1108,36 @@
       }
 
       document.getElementById("balIqd").textContent = fmtNum(incIqd - expIqd) + " IQD";
-      document.getElementById("balUsd").textContent = "$" + (incUsd - expUsd).toFixed(2);
-      document.getElementById("txCount").textContent = state.txs.length;
+      document.getElementById("balUsd").textContent = fmtUsd(incUsd - expUsd);
+      document.getElementById("txCount").textContent = toKurdishDigits(state.txs.length);
 
       const owedToMe = state.debts.filter(d => d.kind === "owed_to_me");
       const iOwe = state.debts.filter(d => d.kind !== "owed_to_me");
 
       let toMeIqd = 0, toMeUsd = 0, mineIqd = 0, mineUsd = 0;
       for (const d of owedToMe) {
-        if (d.currency === "USD") toMeUsd += Number(d.amount) || 0;
-        else toMeIqd += Number(d.amount) || 0;
+        if (d.currency === "USD") toMeUsd += parseNumberInput(d.amount) || 0;
+        else toMeIqd += parseNumberInput(d.amount) || 0;
       }
       for (const d of iOwe) {
-        if (d.currency === "USD") mineUsd += Number(d.amount) || 0;
-        else mineIqd += Number(d.amount) || 0;
+        if (d.currency === "USD") mineUsd += parseNumberInput(d.amount) || 0;
+        else mineIqd += parseNumberInput(d.amount) || 0;
       }
 
       document.getElementById("sumOwedToMeIqd").textContent = fmtNum(toMeIqd) + " IQD";
-      document.getElementById("sumOwedToMeUsd").textContent = "$" + toMeUsd.toFixed(2);
+      document.getElementById("sumOwedToMeUsd").textContent = fmtUsd(toMeUsd);
       document.getElementById("sumIOweIqd").textContent = fmtNum(mineIqd) + " IQD";
-      document.getElementById("sumIOweUsd").textContent = "$" + mineUsd.toFixed(2);
-      document.getElementById("owedToMeCount").textContent = owedToMe.length;
-      document.getElementById("iOweCount").textContent = iOwe.length;
+      document.getElementById("sumIOweUsd").textContent = fmtUsd(mineUsd);
+      document.getElementById("owedToMeCount").textContent = toKurdishDigits(owedToMe.length);
+      document.getElementById("iOweCount").textContent = toKurdishDigits(iOwe.length);
 
       document.getElementById("repIncIqd").textContent = fmtNum(incIqd) + " IQD";
       document.getElementById("repExpIqd").textContent = fmtNum(expIqd) + " IQD";
-      document.getElementById("repIncUsd").textContent = "$" + incUsd.toFixed(2);
-      document.getElementById("repExpUsd").textContent = "$" + expUsd.toFixed(2);
-      document.getElementById("repDebtsToMe").textContent = fmtNum(toMeIqd) + " IQD / $" + toMeUsd.toFixed(2);
-      document.getElementById("repDebtsMine").textContent = fmtNum(mineIqd) + " IQD / $" + mineUsd.toFixed(2);
-      document.getElementById("repTasksDone").textContent = state.tasks.filter(t => t.done).length + " / " + state.tasks.length;
+      document.getElementById("repIncUsd").textContent = fmtUsd(incUsd);
+      document.getElementById("repExpUsd").textContent = fmtUsd(expUsd);
+      document.getElementById("repDebtsToMe").textContent = fmtNum(toMeIqd) + " IQD / " + fmtUsd(toMeUsd);
+      document.getElementById("repDebtsMine").textContent = fmtNum(mineIqd) + " IQD / " + fmtUsd(mineUsd);
+      document.getElementById("repTasksDone").textContent = toKurdishDigits(state.tasks.filter(t => t.done).length) + " / " + toKurdishDigits(state.tasks.length);
 
       const duaBtn = document.getElementById("duaTimerBtn");
       const duaStatus = document.getElementById("duaTimerStatus");
@@ -1026,12 +1149,12 @@
       document.getElementById("txList").innerHTML = state.txs.length ? state.txs.map(t => `
         <div class="item-row">
           <div>
-            <div><strong>${t.title || ""}</strong> ${t.category ? `<small style="color:var(--primary)">[${t.category}]</small>` : ""} ${t.note ? `<small style="color:var(--muted)">(${t.note})</small>` : ""}</div>
-            <small style="color:var(--muted)">${t.date || ""} • ${t.currency || "IQD"}</small>
+            <div><strong>${toKurdishDigits(t.title || "")}</strong> ${t.category ? `<small style="color:var(--primary)">[${toKurdishDigits(t.category)}]</small>` : ""} ${t.note ? `<small style="color:var(--muted)">(${toKurdishDigits(t.note)})</small>` : ""}</div>
+            <small style="color:var(--muted)">${toKurdishDigits(t.date || "")} • ${t.currency || "IQD"}</small>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="${t.type === "income" ? "badge-inc" : "badge-exp"}">
-              ${t.type === "income" ? "+" : "-"}${t.currency === "USD" ? "$" + Number(t.amount).toFixed(2) : fmtNum(t.amount)}
+              ${t.type === "income" ? "+" : "-"}${t.currency === "USD" ? fmtUsd(t.amount) : fmtNum(t.amount)}
             </span>
             <button class="del-btn" onclick="delTx(${t.id})">سڕینەوە</button>
           </div>
@@ -1041,11 +1164,11 @@
       const renderDebtRows = (list) => list.length ? list.map(d => `
         <div class="item-row">
           <div>
-            <div><strong>${d.person || ""}</strong> ${d.settled ? `<small style="color:var(--success)">(یەکلایی بووەتەوە)</small>` : ""}</div>
-            <small style="color:var(--muted)">${d.date || ""}</small>
+            <div><strong>${toKurdishDigits(d.person || "")}</strong> ${d.settled ? `<small style="color:var(--success)">(یەکلایی بووەتەوە)</small>` : ""}</div>
+            <small style="color:var(--muted)">${toKurdishDigits(d.date || "")}</small>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <strong>${d.currency === "USD" ? "$" + Number(d.amount).toFixed(2) : fmtNum(d.amount) + " IQD"}</strong>
+            <strong>${d.currency === "USD" ? fmtUsd(d.amount) : fmtNum(d.amount) + " IQD"}</strong>
             <button class="del-btn" onclick="delDebt(${d.id})">سڕینەوە</button>
           </div>
         </div>
@@ -1057,8 +1180,8 @@
       document.getElementById("taskList").innerHTML = state.tasks.length ? state.tasks.map(t => `
         <div class="item-row">
           <div>
-            <span class="${t.done ? "done-text" : ""}"><strong>${t.title}</strong></span>
-            ${t.time ? `<div><small style="color:var(--primary)">⏰ کات: ${t.time}</small></div>` : ""}
+            <span class="${t.done ? "done-text" : ""}"><strong>${toKurdishDigits(t.title)}</strong></span>
+            ${t.time ? `<div><small style="color:var(--primary)">⏰ کات: ${toKurdishDigits(t.time)}</small></div>` : ""}
           </div>
           <div style="display:flex;gap:6px;">
             <button class="check-btn" onclick="toggleTask(${t.id})">${t.done ? "گەڕاندنەوە" : "تەواو"}</button>
@@ -1095,7 +1218,7 @@
             newDebts.push({
               id: item.id || Date.now() + Math.random(),
               person: item.title || item.person || "بێ ناو",
-              amount: Number(item.amount) || 0,
+              amount: parseNumberInput(item.amount) || 0,
               currency: item.currency || "IQD",
               kind: item.type === "debt_given" ? "owed_to_me" : "i_owe",
               settled: Boolean(item.settled),
@@ -1105,7 +1228,7 @@
             newTxs.push({
               id: item.id || Date.now() + Math.random(),
               type: item.type === "income" ? "income" : "expense",
-              amount: Number(item.amount) || 0,
+              amount: parseNumberInput(item.amount) || 0,
               currency: item.currency || "IQD",
               title: item.title || "",
               category: item.category || "",
@@ -1124,7 +1247,7 @@
         tasks: newTasks
       };
       saveState();
-      alert(`هێنرایەوە: ${newTxs.length} خەرجی/داهات و ${newDebts.length} قەرز.`);
+      alert(toKurdishDigits(`هێنرایەوە: ${newTxs.length} خەرجی/داهات و ${newDebts.length} قەرز.`));
     }
 
     function importData(e) {
@@ -1153,11 +1276,11 @@
           const data = await res.json();
           const iqd = data.rates && data.rates.IQD;
           if (iqd) {
-            document.getElementById("erbilRate").textContent = "100$ ≈ " + Math.round(iqd * 100).toLocaleString("en-US") + " IQD";
+            document.getElementById("erbilRate").textContent = "١٠٠$ ≈ " + toKurdishDigits(Math.round(iqd * 100).toLocaleString("en-US")) + " IQD";
           }
         }
       } catch {
-        document.getElementById("erbilRate").textContent = "100$ ≈ 150,000 IQD";
+        document.getElementById("erbilRate").textContent = "١٠٠$ ≈ ١٥٠,٠٠٠ IQD";
       }
 
       try {
@@ -1165,12 +1288,12 @@
         if (gRes.ok) {
           const gData = await gRes.json();
           if (gData && gData.price) {
-            document.getElementById("goldRate").textContent = "$" + Number(gData.price).toFixed(2);
+            document.getElementById("goldRate").textContent = "$" + toKurdishDigits(Number(gData.price).toFixed(2));
             return;
           }
         }
       } catch {}
-      document.getElementById("goldRate").textContent = "$2,650.00 (ئۆفلاین/پاشەکەوت)";
+      document.getElementById("goldRate").textContent = "$٢,٦٥٠.٠٠ (ئۆفلاین/پاشەکەوت)";
     }
 
     loadState();
