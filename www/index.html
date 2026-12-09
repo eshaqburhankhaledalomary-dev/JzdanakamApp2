@@ -145,7 +145,7 @@
     .bal-val {
       font-size: 18px;
       font-weight: 800;
-      direction: rtl;
+      direction: ltr;
       text-align: right;
     }
 
@@ -240,16 +240,11 @@
       margin-bottom: 8px;
     }
 
-    .text-kurdish {
-      direction: rtl;
-      text-align: right;
-      unicode-bidi: plaintext;
-    }
-
     .num-input {
-      direction: rtl;
+      direction: ltr;
       text-align: left;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
     .type-btn {
@@ -483,7 +478,7 @@
   <div id="inAppToast" class="toast-banner" onclick="this.classList.remove('show')"></div>
 
   <button type="button" id="floatingTasbih" class="floating-tasbih" title="ڕایبکێشە بۆ هەر شوێنێک و دایبگرە">
-    📿 تەسبیح: <span id="tasbihVal">٠</span>
+    📿 تەسبیح: <span id="tasbihVal">0</span>
   </button>
 
   <main class="container">
@@ -493,11 +488,11 @@
         <div class="balances-grid">
           <div class="bal-box">
             <div class="bal-label">باڵانسی کاش (IQD)</div>
-            <div class="bal-val" id="balIqd">٠ IQD</div>
+            <div class="bal-val" id="balIqd">0 IQD</div>
           </div>
           <div class="bal-box">
             <div class="bal-label">باڵانسی کاش (USD)</div>
-            <div class="bal-val" id="balUsd">$٠.٠٠</div>
+            <div class="bal-val" id="balUsd">$0.00</div>
           </div>
         </div>
         <div class="market-line">
@@ -505,7 +500,7 @@
           <strong id="goldRate">بار دەبێت...</strong>
         </div>
         <div class="market-line">
-          <span>💵 بازاڕی هەولێر (١٠٠$):</span>
+          <span>💵 بازاڕی هەولێر (100$):</span>
           <strong id="erbilRate">بار دەبێت...</strong>
         </div>
       </div>
@@ -527,21 +522,21 @@
           <button type="button" class="type-btn" id="btnInc" onclick="setTxType('income')">🟢 داهات</button>
         </div>
 
-        <input type="text" inputmode="decimal" class="num-input" id="txAmount" placeholder="بڕی پارە (بۆ نموونە: ٢٥٠٠٠)" />
+        <input type="text" inputmode="decimal" class="num-input" id="txAmount" placeholder="بڕی پارە (بۆ نموونە: 25,000 یان ٢٥٠٠٠)" />
 
         <select id="txCurrency">
           <option value="IQD">دینار (IQD)</option>
           <option value="USD">دۆلار (USD)</option>
         </select>
 
-        <input type="text" lang="ckb" class="text-kurdish" id="txTitle" placeholder="بابەت / ناوی خەرجی یان داهات بە کوردی..." />
-        <input type="text" lang="ckb" class="text-kurdish" id="txNote" placeholder="تێبینی (ئارەزوومەندانە)..." />
+        <input type="text" id="txTitle" placeholder="بابەت / ناوی خەرجی یان داهات..." />
+        <input type="text" id="txNote" placeholder="تێبینی (ئارەزوومەندانە)..." />
 
         <button type="button" class="primary-btn" onclick="addTx()">پاشەکەوتکردن ✓</button>
       </div>
 
       <div class="card">
-        <h3>🧾 دوایین تۆمارەکان (<span id="txCount">٠</span>)</h3>
+        <h3>🧾 دوایین تۆمارەکان (<span id="txCount">0</span>)</h3>
         <div id="txList"></div>
       </div>
     </section>
@@ -549,8 +544,8 @@
     <section id="view-debts" class="view">
       <div class="card">
         <h3>🤝 تۆمارکردنی قەرز</h3>
-        <input type="text" lang="ckb" class="text-kurdish" id="debtPerson" placeholder="ناوی کەسەکە بە کوردی..." />
-        <input type="text" inputmode="decimal" class="num-input" id="debtAmount" placeholder="بڕی قەرز..." />
+        <input type="text" id="debtPerson" placeholder="ناوی کەسەکە..." />
+        <input type="text" inputmode="decimal" class="num-input" id="debtAmount" placeholder="بڕی قەرز (بۆ نموونە: 10,000 یان ١٠٠٠٠)..." />
         <select id="debtCurrency">
           <option value="IQD">دینار (IQD)</option>
           <option value="USD">دۆلار (USD)</option>
@@ -565,23 +560,23 @@
       <div class="debt-summary">
         <div class="debt-sum-box">
           <h4>🟢 قەرزی خەڵک (بۆ من)</h4>
-          <div id="sumOwedToMeIqd">٠ IQD</div>
-          <div id="sumOwedToMeUsd">$٠.٠٠</div>
+          <div id="sumOwedToMeIqd">0 IQD</div>
+          <div id="sumOwedToMeUsd">$0.00</div>
         </div>
         <div class="debt-sum-box">
           <h4>🔴 قەرزی من (لەسەرمە)</h4>
-          <div id="sumIOweIqd">٠ IQD</div>
-          <div id="sumIOweUsd">$٠.٠٠</div>
+          <div id="sumIOweIqd">0 IQD</div>
+          <div id="sumIOweUsd">$0.00</div>
         </div>
       </div>
 
       <div class="card">
-        <h4>🟢 لیستی قەرزی خەڵک لای من (<span id="owedToMeCount">٠</span>)</h4>
+        <h4>🟢 لیستی قەرزی خەڵک لای من (<span id="owedToMeCount">0</span>)</h4>
         <div id="owedToMeList"></div>
       </div>
 
       <div class="card">
-        <h4>🔴 لیستی قەرزی من / لەسەر خۆم (<span id="iOweCount">٠</span>)</h4>
+        <h4>🔴 لیستی قەرزی من / لەسەر خۆم (<span id="iOweCount">0</span>)</h4>
         <div id="iOweList"></div>
       </div>
     </section>
@@ -589,7 +584,7 @@
     <section id="view-tasks" class="view">
       <div class="card">
         <h3>✅ زیادکردنی ئەرک بە کاتی نۆتیفیکەیشن</h3>
-        <input type="text" lang="ckb" class="text-kurdish" id="taskTitle" placeholder="ئەرکەکە بە کوردی بنووسە..." />
+        <input type="text" id="taskTitle" placeholder="ئەرکەکە بنووسە..." />
         <label style="display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px;">کاتژمێر و خولەکی نۆتیفیکەیشن:</label>
         <input type="time" class="num-input" id="taskTime" />
         <button type="button" class="primary-btn" onclick="addTask()">زیادکردنی ئەرک و کات +</button>
@@ -603,23 +598,23 @@
 
     <section id="view-duas" class="view">
       <div class="card">
-        <h3>🤲 ٥٠ دوعا — ناردنی هەر ٣ خولەک جارێک</h3>
+        <h3>🤲 50 دوعا — ناردنی هەر 3 خولەک جارێک</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <button type="button" class="primary-btn" style="flex:1;" id="duaTimerBtn" onclick="toggleDuaTimer()">چالاککردنی نۆتیفیکەیشنی ٣ خولەکی</button>
+          <button type="button" class="primary-btn" style="flex:1;" id="duaTimerBtn" onclick="toggleDuaTimer()">چالاککردنی نۆتیفیکەیشنی 3 خولەکی</button>
           <button type="button" class="secondary-btn" onclick="sendRandomDuaNow()">ناردنی دوعایەک ئێستا</button>
         </div>
         <div class="stat-box">
-          <span>دۆخی ناردنی ٣ خولەک جارێک:</span>
+          <span>دۆخی ناردنی 3 خولەک جارێک:</span>
           <span id="duaTimerStatus">ناچالاک</span>
         </div>
         <div class="stat-box">
           <span>دوعای دواتر دوای:</span>
-          <span id="duaCountdown">٠٣:٠٠</span>
+          <span id="duaCountdown">03:00</span>
         </div>
       </div>
 
       <div class="card">
-        <h3>📖 لیستی ٥٠ دوعاکە</h3>
+        <h3>📖 لیستی 50 دوعاکە</h3>
         <div id="duasList"></div>
       </div>
     </section>
@@ -627,13 +622,13 @@
     <section id="view-report" class="view">
       <div class="card">
         <h3>📊 ڕاپۆرتی گشتی</h3>
-        <div class="stat-box"><span>کۆی داهات (IQD):</span><span id="repIncIqd">٠ IQD</span></div>
-        <div class="stat-box"><span>کۆی خەرجی (IQD):</span><span id="repExpIqd">٠ IQD</span></div>
-        <div class="stat-box"><span>کۆی داهات (USD):</span><span id="repIncUsd">$٠.٠٠</span></div>
-        <div class="stat-box"><span>کۆی خەرجی (USD):</span><span id="repExpUsd">$٠.٠٠</span></div>
-        <div class="stat-box"><span>کۆی قەرزی خەڵک (IQD):</span><span id="repDebtsToMe">٠ IQD</span></div>
-        <div class="stat-box"><span>کۆی قەرزی من (IQD):</span><span id="repDebtsMine">٠ IQD</span></div>
-        <div class="stat-box"><span>کۆی ئەرکە تەواوبووەکان:</span><span id="repTasksDone">٠ / ٠</span></div>
+        <div class="stat-box"><span>کۆی داهات (IQD):</span><span id="repIncIqd">0 IQD</span></div>
+        <div class="stat-box"><span>کۆی خەرجی (IQD):</span><span id="repExpIqd">0 IQD</span></div>
+        <div class="stat-box"><span>کۆی داهات (USD):</span><span id="repIncUsd">$0.00</span></div>
+        <div class="stat-box"><span>کۆی خەرجی (USD):</span><span id="repExpUsd">$0.00</span></div>
+        <div class="stat-box"><span>کۆی قەرزی خەڵک (IQD):</span><span id="repDebtsToMe">0 IQD</span></div>
+        <div class="stat-box"><span>کۆی قەرزی من (IQD):</span><span id="repDebtsMine">0 IQD</span></div>
+        <div class="stat-box"><span>کۆی ئەرکە تەواوبووەکان:</span><span id="repTasksDone">0 / 0</span></div>
       </div>
 
       <div class="card">
@@ -657,7 +652,7 @@
         <span class="ico">✅</span><span>ئەرکەکان</span>
       </button>
       <button class="nav-btn" data-view="duas" onclick="switchView('duas', this)">
-        <span class="ico">🤲</span><span>٥٠ دوعا</span>
+        <span class="ico">🤲</span><span>50 دوعا</span>
       </button>
       <button class="nav-btn" data-view="report" onclick="switchView('report', this)">
         <span class="ico">📊</span><span>ڕاپۆرت</span>
@@ -667,77 +662,93 @@
 
   <script>
     const STORAGE_KEY = "jzdanakam_v3_data";
-    const CKB_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
 
-    function toKurdishDigits(val) {
-      return String(val ?? "").replace(/[0-9٠-٩]/g, (ch) => {
-        const idx = "0123456789".indexOf(ch);
-        if (idx >= 0) return CKB_DIGITS[idx];
-        return ch;
-      });
+    function normalizeDigitsToEnglish(str) {
+      return String(str ?? "")
+        .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+        .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
+    }
+
+    function formatEnglishWithComma(raw) {
+      const cleaned = normalizeDigitsToEnglish(raw).replace(/[^0-9.,]/g, "");
+      const parts = cleaned.split(".");
+      const intPart = parts[0].replace(/,/g, "");
+      const decPart = parts.length > 1 ? "." + parts.slice(1).join("").replace(/,/g, "") : "";
+      if (!intPart && !decPart) return "";
+      const formattedInt = intPart ? Number(intPart).toLocaleString("en-US") : "0";
+      return formattedInt + decPart;
     }
 
     function parseNumberInput(raw) {
-      if (raw === null || raw === undefined) return NaN;
-      const normalized = String(raw)
-        .trim()
-        .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
-        .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
-        .replace(/,/g, "");
-      return parseFloat(normalized);
+      const cleaned = normalizeDigitsToEnglish(raw).replace(/,/g, "").trim();
+      return parseFloat(cleaned);
+    }
+
+    function bindAutoEnglishCommaInputs() {
+      const ids = ["txAmount", "debtAmount"];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        el.addEventListener("input", () => {
+          const formatted = formatEnglishWithComma(el.value);
+          if (el.value !== formatted) {
+            el.value = formatted;
+          }
+        });
+      }
     }
 
     const DUAS_50 = [
-      "١. اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
-      "٢. رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.",
-      "٣. اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ.",
-      "٤. يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.",
-      "٥. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ.",
-      "٦. اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ.",
-      "٧. رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي.",
-      "٨. اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي.",
-      "٩. أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ.",
-      "١٠. اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ.",
-      "١١. اللَّهُمَّ بَارِكْ لِي فِي رِزْقِي وَوَقْتِي وَأَهْلِي وَمَالِي.",
-      "١٢. اللَّهُمَّ اجْعَلْ قَلْبِي مُطْمَئِنًّا بِذِكْرِكَ وَشُكْرِكَ.",
-      "١٣. اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى.",
-      "١٤. رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً.",
-      "١٥. اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي.",
-      "١٦. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ وَتَحَوُّلِ عَافِيَتِكَ.",
-      "١٧. اللَّهُمَّ ارْزُقْنِي حُسْنَ الْخَاتِمَةِ وَصِدْقَ التَّوَكُّلِ عَلَيْكَ.",
-      "١٨. اللَّهُمَّ اجْعَلْ لِي مِنْ كُلِّ هَمٍّ فَرَجًا وَمِنْ كُلِّ ضِيقٍ مَخْرَجًا.",
-      "١٩. اللَّهُمَّ نَوِّرْ قَلْبِي وَبَصَرِي وَبَصِيرَتِي بِنُورِكَ.",
-      "٢٠. اللَّهُمَّ اهْدِنِي لِأَحْسَنِ الْأَخْلَاقِ لَا يَهْدِي لِأَحْسَنِهَا إِلَّا أَنْتَ.",
-      "٢١. رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ.",
-      "٢٢. اللَّهُمَّ إِنِّي أَسْأَلُكَ رِضَاكَ وَالْجَنَّةَ وَأَعُوذُ بِكَ مِنْ سَخَطِكَ وَالنَّارِ.",
-      "٢٣. اللَّهُمَّ سَخِّرْ لِي الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ.",
-      "٢٤. اللَّهُمَّ اجْعَلْ عَمَلِي كُلَّهُ صَالِحًا وَاجْعَلْهُ لِوَجْهِكَ خَالِصًا.",
-      "٢٥. اللَّهُمَّ أَصْلِحْ دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي وَدُنْيَايَ وَآخِرَتِي.",
-      "٢٦. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ وَقَلْبٍ لَا يَخْشَعُ.",
-      "٢٧. اللَّهُمَّ قَوِّنِي عَلَى طَاعَتِكَ وَجَنِّبْنِي مَعَاصِيَكَ.",
-      "٢٨. اللَّهُمَّ امْلَأْ قَلْبِي رَحْمَةً وَسَكِينَةً وَسَلَامًا.",
-      "٢٩. اللَّهُمَّ ارزُقْنِي صَبْرًا جَمِيلًا وَفَرَجًا قَرِيبًا.",
-      "٣٠. اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ.",
-      "٣١. اللَّهُمَّ بَارِكْ فِي كُلِّ خُطْوَةٍ أَخْطُوهَا نَحْوَ الْخَيْرِ.",
-      "٣٢. اللَّهُمَّ احْمِنِي مِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ وَمِنْ كُلِّ سُوءٍ.",
-      "٣٣. اللَّهُمَّ يَسِّرْ لِي كُلَّ عَسِيرٍ فَإِنَّ تَيْسِيرَ الْعَسِيرِ عَلَيْكَ يَسِيرٌ.",
-      "٣٤. اللَّهُمَّ اجْعَلْ لِسَانِي رَطْبًا بِذِكْرِكَ دَائِمًا.",
-      "٣٥. اللَّهُمَّ أَدْخِلْنِي فِي رَحْمَتِكَ وَتَغَمَّدْنِي بِعَفْوِكَ.",
-      "٣٦. اللَّهُمَّ ارْزُقْنِي بَرَكَةً فِي الْعُمُرِ وَالْعَمَلِ وَالرِّزْقِ.",
-      "٣٧. اللَّهُمَّ اجْعَلْنِي شَاكِرًا لِنِعْمَتِكَ مُثْنِيًا بِهَا عَلَيْكَ.",
-      "٣٨. اللَّهُمَّ طَهِّرْ قَلْبِي مِنَ النِّفَاقِ وَعَمَلِي مِنَ الرِّيَاءِ.",
-      "٣٩. اللَّهُمَّ اجْعَلْ آخِرَ كَلَامِي مِنَ الدُّنْيَا لَا إِلَهَ إِلَّا اللَّهُ.",
-      "٤٠. اللَّهُمَّ ارحَمْ مَوْتَانَا وَاشْفِ مَرْضَانَا وَعَافِ مُبْتَلَانَا.",
-      "٤١. اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِنَا وَأَصْلِحْ ذَاتَ بَيْنِنَا.",
-      "٤٢. اللَّهُمَّ اجْعَلْنِي مِنْ عِبَادِكَ الصَّالِحِينَ الْمُقَرَّبِينَ.",
-      "٤٣. اللَّهُمَّ اكْتُبْ لِي السَّعَادَةَ فِي الدُّنْيَا وَالْآخِرَةِ.",
-      "٤٤. اللَّهُمَّ أَعِذْنِي مِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ.",
-      "٤٥. اللَّهُمَّ اجْعَلْ هَذَا الْيَوْمَ يَوْمَ خَيْرٍ وَبَرَكَةٍ وَتَوْفِيقٍ.",
-      "٤٦. اللَّهُمَّ افْتَحْ عَلَيَّ أَبْوَابَ رَحْمَتِكَ وَفَضْلِكَ.",
-      "٤٧. اللَّهُمَّ حَبِّبْ إِلَيَّ الْإِيمَانَ وَزَيِّنْهُ فِي قَلْبِي.",
-      "٤٨. اللَّهُمَّ اجْعَلْنِي مِمَّنْ يُسْتَجَابُ دُعَاؤُهُمْ وَتُقْبَلُ تَوْبَتُهُمْ.",
-      "٤٩. اللَّهُمَّ أَدِمْ عَلَيَّ نِعْمَةَ الْأَمْنِ وَالصِّحَّةِ وَالْعَافِيَةِ.",
-      "٥٠. سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ."
+      "1. اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
+      "2. رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.",
+      "3. اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ.",
+      "4. يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.",
+      "5. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ.",
+      "6. اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ.",
+      "7. رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي.",
+      "8. اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي.",
+      "9. أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ.",
+      "10. اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ.",
+      "11. اللَّهُمَّ بَارِكْ لِي فِي رِزْقِي وَوَقْتِي وَأَهْلِي وَمَالِي.",
+      "12. اللَّهُمَّ اجْعَلْ قَلْبِي مُطْمَئِنًّا بِذِكْرِكَ وَشُكْرِكَ.",
+      "13. اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى.",
+      "14. رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً.",
+      "15. اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي.",
+      "16. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ وَتَحَوُّلِ عَافِيَتِكَ.",
+      "17. اللَّهُمَّ ارْزُقْنِي حُسْنَ الْخَاتِمَةِ وَصِدْقَ التَّوَكُّلِ عَلَيْكَ.",
+      "18. اللَّهُمَّ اجْعَلْ لِي مِنْ كُلِّ هَمٍّ فَرَجًا وَمِنْ كُلِّ ضِيقٍ مَخْرَجًا.",
+      "19. اللَّهُمَّ نَوِّرْ قَلْبِي وَبَصَرِي وَبَصِيرَتِي بِنُورِكَ.",
+      "20. اللَّهُمَّ اهْدِنِي لِأَحْسَنِ الْأَخْلَاقِ لَا يَهْدِي لِأَحْسَنِهَا إِلَّا أَنْتَ.",
+      "21. رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ.",
+      "22. اللَّهُمَّ إِنِّي أَسْأَلُكَ رِضَاكَ وَالْجَنَّةَ وَأَعُوذُ بِكَ مِنْ سَخَطِكَ وَالنَّارِ.",
+      "23. اللَّهُمَّ سَخِّرْ لِي الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ.",
+      "24. اللَّهُمَّ اجْعَلْ عَمَلِي كُلَّهُ صَالِحًا وَاجْعَلْهُ لِوَجْهِكَ خَالِصًا.",
+      "25. اللَّهُمَّ أَصْلِحْ دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي وَدُنْيَايَ وَآخِرَتِي.",
+      "26. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ وَقَلْبٍ لَا يَخْشَعُ.",
+      "27. اللَّهُمَّ قَوِّنِي عَلَى طَاعَتِكَ وَجَنِّبْنِي مَعَاصِيَكَ.",
+      "28. اللَّهُمَّ امْلَأْ قَلْبِي رَحْمَةً وَسَكِينَةً وَسَلَامًا.",
+      "29. اللَّهُمَّ ارزُقْنِي صَبْرًا جَمِيلًا وَفَرَجًا قَرِيبًا.",
+      "30. اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ.",
+      "31. اللَّهُمَّ بَارِكْ فِي كُلِّ خُطْوَةٍ أَخْطُوهَا نَحْوَ الْخَيْرِ.",
+      "32. اللَّهُمَّ احْمِنِي مِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ وَمِنْ كُلِّ سُوءٍ.",
+      "33. اللَّهُمَّ يَسِّرْ لِي كُلَّ عَسِيرٍ فَإِنَّ تَيْسِيرَ الْعَسِيرِ عَلَيْكَ يَسِيرٌ.",
+      "34. اللَّهُمَّ اجْعَلْ لِسَانِي رَطْبًا بِذِكْرِكَ دَائِمًا.",
+      "35. اللَّهُمَّ أَدْخِلْنِي فِي رَحْمَتِكَ وَتَغَمَّدْنِي بِعَفْوِكَ.",
+      "36. اللَّهُمَّ ارْزُقْنِي بَرَكَةً فِي الْعُمُرِ وَالْعَمَلِ وَالرِّزْقِ.",
+      "37. اللَّهُمَّ اجْعَلْنِي شَاكِرًا لِنِعْمَتِكَ مُثْنِيًا بِهَا عَلَيْكَ.",
+      "38. اللَّهُمَّ طَهِّرْ قَلْبِي مِنَ النِّفَاقِ وَعَمَلِي مِنَ الرِّيَاءِ.",
+      "39. اللَّهُمَّ اجْعَلْ آخِرَ كَلَامِي مِنَ الدُّنْيَا لَا إِلَهَ إِلَّا اللَّهُ.",
+      "40. اللَّهُمَّ ارحَمْ مَوْتَانَا وَاشْفِ مَرْضَانَا وَعَافِ مُبْتَلَانَا.",
+      "41. اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِنَا وَأَصْلِحْ ذَاتَ بَيْنِنَا.",
+      "42. اللَّهُمَّ اجْعَلْنِي مِنْ عِبَادِكَ الصَّالِحِينَ الْمُقَرَّبِينَ.",
+      "43. اللَّهُمَّ اكْتُبْ لِي السَّعَادَةَ فِي الدُّنْيَا وَالْآخِرَةِ.",
+      "44. اللَّهُمَّ أَعِذْنِي مِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ.",
+      "45. اللَّهُمَّ اجْعَلْ هَذَا الْيَوْمَ يَوْمَ خَيْرٍ وَبَرَكَةٍ وَتَوْفِيقٍ.",
+      "46. اللَّهُمَّ افْتَحْ عَلَيَّ أَبْوَابَ رَحْمَتِكَ وَفَضْلِكَ.",
+      "47. اللَّهُمَّ حَبِّبْ إِلَيَّ الْإِيمَانَ وَزَيِّنْهُ فِي قَلْبِي.",
+      "48. اللَّهُمَّ اجْعَلْنِي مِمَّنْ يُسْتَجَابُ دُعَاؤُهُمْ وَتُقْبَلُ تَوْبَتُهُمْ.",
+      "49. اللَّهُمَّ أَدِمْ عَلَيَّ نِعْمَةَ الْأَمْنِ وَالصِّحَّةِ وَالْعَافِيَةِ.",
+      "50. سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ."
     ];
 
     let state = {
@@ -823,7 +834,7 @@
     function showToast(msg) {
       const el = document.getElementById("inAppToast");
       if (!el) return;
-      el.textContent = toKurdishDigits(msg);
+      el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => el.classList.remove("show"), 6000);
@@ -847,7 +858,7 @@
       playHapticFeedback();
       try {
         if ("Notification" in window && Notification.permission === "granted") {
-          new Notification(toKurdishDigits(title), { body: toKurdishDigits(body) });
+          new Notification(title, { body });
         }
       } catch (e) {}
     }
@@ -1056,7 +1067,7 @@
           const key = `${t.id}_${todayKey}`;
           if (!firedTaskKeys.has(key)) {
             firedTaskKeys.add(key);
-            pushNotification("کاتی ئەرک هات", `${t.title} (${toKurdishDigits(t.time)})`);
+            pushNotification("کاتی ئەرک هات", `${t.title} (${t.time})`);
           }
         }
       }
@@ -1067,26 +1078,26 @@
           duaSecondsLeft = 180;
           const text = DUAS_50[state.duaIndex % DUAS_50.length];
           state.duaIndex = (state.duaIndex + 1) % DUAS_50.length;
-          pushNotification("دوعای هەر ٣ خولەک", text);
+          pushNotification("دوعای هەر 3 خولەک", text);
           saveState();
         }
         const m = String(Math.floor(duaSecondsLeft / 60)).padStart(2, "0");
         const s = String(duaSecondsLeft % 60).padStart(2, "0");
         const cdEl = document.getElementById("duaCountdown");
-        if (cdEl) cdEl.textContent = toKurdishDigits(`${m}:${s}`);
+        if (cdEl) cdEl.textContent = `${m}:${s}`;
       }
     }
 
     function fmtNum(n) {
-      return toKurdishDigits(Number(n || 0).toLocaleString("en-US"));
+      return Number(n || 0).toLocaleString("en-US");
     }
 
     function fmtUsd(n) {
-      return "$" + toKurdishDigits(Number(n || 0).toFixed(2));
+      return "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function renderAll() {
-      document.getElementById("tasbihVal").textContent = toKurdishDigits(state.tasbih || 0);
+      document.getElementById("tasbihVal").textContent = fmtNum(state.tasbih || 0);
 
       const currentTicker = DUAS_50[(state.tickerIndex || 0) % DUAS_50.length];
       const nextTicker = DUAS_50[((state.tickerIndex || 0) + 1) % DUAS_50.length];
@@ -1109,7 +1120,7 @@
 
       document.getElementById("balIqd").textContent = fmtNum(incIqd - expIqd) + " IQD";
       document.getElementById("balUsd").textContent = fmtUsd(incUsd - expUsd);
-      document.getElementById("txCount").textContent = toKurdishDigits(state.txs.length);
+      document.getElementById("txCount").textContent = fmtNum(state.txs.length);
 
       const owedToMe = state.debts.filter(d => d.kind === "owed_to_me");
       const iOwe = state.debts.filter(d => d.kind !== "owed_to_me");
@@ -1128,8 +1139,8 @@
       document.getElementById("sumOwedToMeUsd").textContent = fmtUsd(toMeUsd);
       document.getElementById("sumIOweIqd").textContent = fmtNum(mineIqd) + " IQD";
       document.getElementById("sumIOweUsd").textContent = fmtUsd(mineUsd);
-      document.getElementById("owedToMeCount").textContent = toKurdishDigits(owedToMe.length);
-      document.getElementById("iOweCount").textContent = toKurdishDigits(iOwe.length);
+      document.getElementById("owedToMeCount").textContent = fmtNum(owedToMe.length);
+      document.getElementById("iOweCount").textContent = fmtNum(iOwe.length);
 
       document.getElementById("repIncIqd").textContent = fmtNum(incIqd) + " IQD";
       document.getElementById("repExpIqd").textContent = fmtNum(expIqd) + " IQD";
@@ -1137,20 +1148,20 @@
       document.getElementById("repExpUsd").textContent = fmtUsd(expUsd);
       document.getElementById("repDebtsToMe").textContent = fmtNum(toMeIqd) + " IQD / " + fmtUsd(toMeUsd);
       document.getElementById("repDebtsMine").textContent = fmtNum(mineIqd) + " IQD / " + fmtUsd(mineUsd);
-      document.getElementById("repTasksDone").textContent = toKurdishDigits(state.tasks.filter(t => t.done).length) + " / " + toKurdishDigits(state.tasks.length);
+      document.getElementById("repTasksDone").textContent = fmtNum(state.tasks.filter(t => t.done).length) + " / " + fmtNum(state.tasks.length);
 
       const duaBtn = document.getElementById("duaTimerBtn");
       const duaStatus = document.getElementById("duaTimerStatus");
       if (duaBtn && duaStatus) {
-        duaBtn.textContent = state.duaAutoEnabled ? "ڕاگرتنی نۆتیفیکەیشنی ٣ خولەکی" : "چالاککردنی نۆتیفیکەیشنی ٣ خولەکی";
-        duaStatus.textContent = state.duaAutoEnabled ? "چالاکە (هەر ٣ خولەک)" : "ناچالاک";
+        duaBtn.textContent = state.duaAutoEnabled ? "ڕاگرتنی نۆتیفیکەیشنی 3 خولەکی" : "چالاککردنی نۆتیفیکەیشنی 3 خولەکی";
+        duaStatus.textContent = state.duaAutoEnabled ? "چالاکە (هەر 3 خولەک)" : "ناچالاک";
       }
 
       document.getElementById("txList").innerHTML = state.txs.length ? state.txs.map(t => `
         <div class="item-row">
           <div>
-            <div><strong>${toKurdishDigits(t.title || "")}</strong> ${t.category ? `<small style="color:var(--primary)">[${toKurdishDigits(t.category)}]</small>` : ""} ${t.note ? `<small style="color:var(--muted)">(${toKurdishDigits(t.note)})</small>` : ""}</div>
-            <small style="color:var(--muted)">${toKurdishDigits(t.date || "")} • ${t.currency || "IQD"}</small>
+            <div><strong>${t.title || ""}</strong> ${t.category ? `<small style="color:var(--primary)">[${t.category}]</small>` : ""} ${t.note ? `<small style="color:var(--muted)">(${t.note})</small>` : ""}</div>
+            <small style="color:var(--muted)">${t.date || ""} • ${t.currency || "IQD"}</small>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="${t.type === "income" ? "badge-inc" : "badge-exp"}">
@@ -1164,8 +1175,8 @@
       const renderDebtRows = (list) => list.length ? list.map(d => `
         <div class="item-row">
           <div>
-            <div><strong>${toKurdishDigits(d.person || "")}</strong> ${d.settled ? `<small style="color:var(--success)">(یەکلایی بووەتەوە)</small>` : ""}</div>
-            <small style="color:var(--muted)">${toKurdishDigits(d.date || "")}</small>
+            <div><strong>${d.person || ""}</strong> ${d.settled ? `<small style="color:var(--success)">(یەکلایی بووەتەوە)</small>` : ""}</div>
+            <small style="color:var(--muted)">${d.date || ""}</small>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <strong>${d.currency === "USD" ? fmtUsd(d.amount) : fmtNum(d.amount) + " IQD"}</strong>
@@ -1180,8 +1191,8 @@
       document.getElementById("taskList").innerHTML = state.tasks.length ? state.tasks.map(t => `
         <div class="item-row">
           <div>
-            <span class="${t.done ? "done-text" : ""}"><strong>${toKurdishDigits(t.title)}</strong></span>
-            ${t.time ? `<div><small style="color:var(--primary)">⏰ کات: ${toKurdishDigits(t.time)}</small></div>` : ""}
+            <span class="${t.done ? "done-text" : ""}"><strong>${t.title}</strong></span>
+            ${t.time ? `<div><small style="color:var(--primary)">⏰ کات: ${t.time}</small></div>` : ""}
           </div>
           <div style="display:flex;gap:6px;">
             <button class="check-btn" onclick="toggleTask(${t.id})">${t.done ? "گەڕاندنەوە" : "تەواو"}</button>
@@ -1247,7 +1258,7 @@
         tasks: newTasks
       };
       saveState();
-      alert(toKurdishDigits(`هێنرایەوە: ${newTxs.length} خەرجی/داهات و ${newDebts.length} قەرز.`));
+      alert(`هێنرایەوە: ${newTxs.length} خەرجی/داهات و ${newDebts.length} قەرز.`);
     }
 
     function importData(e) {
@@ -1276,11 +1287,11 @@
           const data = await res.json();
           const iqd = data.rates && data.rates.IQD;
           if (iqd) {
-            document.getElementById("erbilRate").textContent = "١٠٠$ ≈ " + toKurdishDigits(Math.round(iqd * 100).toLocaleString("en-US")) + " IQD";
+            document.getElementById("erbilRate").textContent = "100$ ≈ " + Math.round(iqd * 100).toLocaleString("en-US") + " IQD";
           }
         }
       } catch {
-        document.getElementById("erbilRate").textContent = "١٠٠$ ≈ ١٥٠,٠٠٠ IQD";
+        document.getElementById("erbilRate").textContent = "100$ ≈ 150,000 IQD";
       }
 
       try {
@@ -1288,15 +1299,16 @@
         if (gRes.ok) {
           const gData = await gRes.json();
           if (gData && gData.price) {
-            document.getElementById("goldRate").textContent = "$" + toKurdishDigits(Number(gData.price).toFixed(2));
+            document.getElementById("goldRate").textContent = "$" + Number(gData.price).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             return;
           }
         }
       } catch {}
-      document.getElementById("goldRate").textContent = "$٢,٦٥٠.٠٠ (ئۆفلاین/پاشەکەوت)";
+      document.getElementById("goldRate").textContent = "$2,650.00 (ئۆفلاین/پاشەکەوت)";
     }
 
     loadState();
+    bindAutoEnglishCommaInputs();
     renderAll();
     loadRates();
     setInterval(checkTasksAndDuaSchedule, 1000);
