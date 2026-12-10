@@ -38,10 +38,11 @@ jobs:
           if [ -z "$ICON_SRC" ]; then
             echo "Warning: icon.png not found in repository."
           else
+            echo "Using icon source: $ICON_SRC"
             APPICON_DIR="ios/App/App/Assets.xcassets/AppIcon.appiconset"
             mkdir -p "$APPICON_DIR"
             rm -f "$APPICON_DIR"/*.png
-            sips -s format png -z 1024 1024 "$ICON_SRC" --out "$APPICON_DIR/AppIcon-1024.png" >/dev/null 2>&1 || cp "$ICON_SRC" "$APPICON_DIR/AppIcon-1024.png"
+            cp "$ICON_SRC" "$APPICON_DIR/AppIcon-1024.png"
 
             python3 -c 'import json; data={"images":[{"filename":"AppIcon-1024.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}; open("ios/App/App/Assets.xcassets/AppIcon.appiconset/Contents.json","w").write(json.dumps(data, indent=2))'
 
