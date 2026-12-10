@@ -17,7 +17,6 @@
                 c.height = 512;
                 const ctx = c.getContext('2d');
 
-                // Vibrant Blue -> Green -> Magenta/Purple Gradient Background
                 const bg = ctx.createLinearGradient(0, 0, 512, 512);
                 bg.addColorStop(0, '#2563eb');
                 bg.addColorStop(0.45, '#10b981');
@@ -26,14 +25,12 @@
                 ctx.fillStyle = bg;
                 ctx.fillRect(0, 0, 512, 512);
 
-                // Soft Radial Glow in Center
                 const glow = ctx.createRadialGradient(240, 250, 30, 240, 250, 230);
                 glow.addColorStop(0, 'rgba(59, 130, 246, 0.85)');
                 glow.addColorStop(1, 'rgba(30, 27, 75, 0)');
                 ctx.fillStyle = glow;
                 ctx.fillRect(0, 0, 512, 512);
 
-                // Golden Tasbih Beads Arc
                 const cx = 256, cy = 262, r = 152;
                 const startAng = Math.PI * 0.62;
                 const endAng = Math.PI * 2.38;
@@ -62,7 +59,6 @@
                     ctx.fill();
                 }
 
-                // Tasbih Tassel
                 ctx.shadowBlur = 4;
                 ctx.fillStyle = '#fbbf24';
                 ctx.beginPath();
@@ -73,12 +69,10 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Wallet Body (White Outlined Rounded Box)
                 ctx.shadowColor = 'rgba(15, 23, 42, 0.45)';
                 ctx.shadowBlur = 16;
                 ctx.shadowOffsetY = 8;
 
-                // Wallet Fill
                 const wGrad = ctx.createLinearGradient(145, 160, 355, 340);
                 wGrad.addColorStop(0, '#3b82f6');
                 wGrad.addColorStop(1, '#1d4ed8');
@@ -87,7 +81,6 @@
                 ctx.roundRect(148, 175, 206, 166, 28);
                 ctx.fill();
 
-                // Top Flap Line
                 ctx.strokeStyle = '#ffffff';
                 ctx.lineWidth = 11;
                 ctx.lineCap = 'round';
@@ -101,7 +94,6 @@
                 ctx.lineTo(334, 202);
                 ctx.stroke();
 
-                // Wallet Clasp
                 ctx.fillStyle = '#2563eb';
                 ctx.beginPath();
                 ctx.roundRect(306, 236, 58, 44, 22);
@@ -113,7 +105,6 @@
                 ctx.arc(328, 258, 6, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Golden Coin in Center
                 ctx.shadowBlur = 10;
                 const coinGrad = ctx.createRadialGradient(236, 250, 4, 245, 260, 34);
                 coinGrad.addColorStop(0, '#fef08a');
@@ -127,7 +118,6 @@
                 ctx.strokeStyle = '#fef9c3';
                 ctx.stroke();
 
-                // Blue Diamond Inside Coin
                 ctx.shadowBlur = 0;
                 ctx.fillStyle = '#0284c7';
                 ctx.beginPath();
@@ -975,6 +965,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            cursor: pointer;
         }
 
         .game-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
@@ -1075,14 +1066,12 @@
 </head>
 <body>
 
-    <!-- Floating Draggable Tasbih Orb -->
     <div id="floatingTasbih">
         <button class="ft-reset" id="ftResetBtn" title="سفرکردنەوە">↺</button>
         <div class="ft-count" id="tasbihCount">0</div>
         <div class="ft-lbl">📿 تەسبیح</div>
     </div>
 
-    <!-- Zikr Every 3 Minutes In-App Notification Toast -->
     <div id="zikrToast">
         <div>
             <div style="font-size:10.5px; color:#fde047; font-weight:800;">📿 زیکری هەموو ٣ خولەک جارێک</div>
@@ -1091,7 +1080,6 @@
         <button onclick="document.getElementById('zikrToast').style.display='none'" style="background:#fde047; color:#0f172a; border:none; border-radius:10px; padding:6px 11px; font-weight:900; cursor:pointer; flex-shrink:0;">باشە ✓</button>
     </div>
 
-    <!-- In-App Daily 9:30 AM Task Notification Banner -->
     <div id="taskAlertToast">
         <div>
             <div style="font-size:11px; color:#fde047; font-weight:800;">🕤 ئاگادارکردنەوەی ڕۆژانەی سەعات ٩:٣٠</div>
@@ -1100,7 +1088,6 @@
         <button onclick="document.getElementById('taskAlertToast').style.display='none'" style="background:#fde047; color:#0f172a; border:none; border-radius:10px; padding:7px 12px; font-weight:900; cursor:pointer; flex-shrink:0;">باشە ✓</button>
     </div>
 
-    <!-- PIN Overlay -->
     <div id="pinOverlay">
         <div style="font-size:44px; margin-bottom:10px;">🔐</div>
         <div id="pinPrompt" style="font-size:18px; font-weight:800;">کۆدی نهێنی Jzdanakam بنووسە</div>
@@ -1126,7 +1113,6 @@
         </div>
     </div>
 
-    <!-- Edit Modal (Expenses & Debts) -->
     <div id="editModal" onclick="if(event.target===this) closeEditModal()">
         <div class="modal-card">
             <div class="card-header" style="margin-bottom:12px;">
@@ -1192,7 +1178,6 @@
         </div>
     </div>
 
-    <!-- Edit Task Modal -->
     <div id="editTaskModal" onclick="if(event.target===this) closeEditTaskModal()">
         <div class="modal-card">
             <div class="card-header" style="margin-bottom:12px;">
@@ -1227,7 +1212,6 @@
         </div>
     </div>
 
-    <!-- Official Debt Receipt Modal -->
     <div id="receiptModal" onclick="if(event.target===this) closeReceipt()">
         <div class="receipt-card">
             <div class="receipt-head">
@@ -1243,7 +1227,6 @@
         </div>
     </div>
 
-    <!-- Header -->
     <div class="hero-header">
         <div class="top-bar">
             <div class="brand">
@@ -1261,7 +1244,7 @@
         <div class="zikr-banner" onclick="playAlafasyZikr(true)">
             <div class="zikr-text" id="zikrText">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div>
             <div class="zikr-controls-row">
-                <span class="zikr-sub" id="zikrSoundStatus">🔊 دەنگی مەشاری العەفاسی</span>
+                <span class="zikr-sub" id="zikrSoundStatus">🔊 دەنگی زیکر</span>
                 <button class="zikr-notif-pill" id="zikr3MinBtn" onclick="event.stopPropagation(); toggleZikr3MinNotif()">🔔 نۆتیفیکەیشنی ٣ خولەک: ناچالاک</button>
             </div>
         </div>
@@ -1309,7 +1292,6 @@
     </div>
 
     <div class="container">
-        <!-- View 1: Home -->
         <div id="view-home" class="view active">
             <div class="card" style="padding:14px 18px;">
                 <div class="card-header" style="margin-bottom:6px;">
@@ -1394,7 +1376,6 @@
             </div>
         </div>
 
-        <!-- View 2: Debts -->
         <div id="view-debts" class="view">
             <div class="card">
                 <div class="card-header">📊 پوختەی گشتی قەرزەکان</div>
@@ -1472,7 +1453,6 @@
             </div>
         </div>
 
-        <!-- View 3: Daily Tasks -->
         <div id="view-tasks" class="view">
             <div class="card">
                 <div class="card-header">
@@ -1521,11 +1501,10 @@
             </div>
         </div>
 
-        <!-- View 4: Reports & Live Erbil Exchange Rates -->
         <div id="view-reports" class="view">
             <div class="card">
                 <div class="card-header">
-                    <span><span class="live-dot"></span>نرخی دراوەکان - بازاڕی هەولێر (قەمەر ئەلفەجر)</span>
+                    <span><span class="live-dot"></span>نرخی دراوەکان - بازاڕی هەولێر</span>
                     <button class="btn-outline-mini" style="flex:none; padding:4px 9px; font-size:10.5px; direction:ltr;" id="erbilUpdateTime" onclick="fetchErbilRates(true)">🔄 LIVE</button>
                 </div>
                 <div class="fx-table-header">
@@ -1550,4 +1529,23 @@
                         <div class="gold-oz-price" id="repGoldOz" style="font-size:20px;">...</div>
                         <div class="gold-delta-badge" id="repGoldDelta" style="margin-top:4px;"></div>
                     </div>
-    
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">📊 شیکاری خەرجییەکان بەپێی بەش (IQD)</div>
+                <div id="catBreakdown"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">💾 باکئەپ و گەڕاندنەوەی داتا</div>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn-save" style="padding:12px; font-size:13px;" onclick="exportBackup()">📥 هەناردنی فایلی Backup</button>
+                    <button class="btn-outline-mini" style="padding:12px; font-size:13px;" onclick="document.getElementById('backupInput').click()">📤 هێنانەوەی Backup</button>
+                </div>
+                <input type="file" id="backupInput" accept=".json" style="display:none;" onchange="importBackup(event)">
+            </div>
+        </div>
+
+        <div id="view-games" class="view">
+  
