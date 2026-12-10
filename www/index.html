@@ -1647,7 +1647,8 @@
 
     <script>
         const STORAGE_KEY = 'jzdanakam_pro_v5';
-        const NTFY_TOPIC = 'jzdanakam_eshar_9821';
+        const NTFY_SERVER = 'https://ntfy.sh';
+        const NTFY_TOPICS = ['Jzdanakam_eshaq_2001', 'jzdanakam_eshar_9821'];
 
         const ZIKRS = [
             { text: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ' },
@@ -1775,17 +1776,27 @@
             } catch (e) {}
         }
 
+        function toAsciiHeaderValue(str) {
+            return String(str || '').replace(/[^\x20-\x7E]/g, '').trim() || 'Jzdanakam';
+        }
+
         async function sendExternalPush(title, message) {
-            try {
-                await fetch(`https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}`, {
-                    method: 'POST',
-                    headers: {
-                        'Title': encodeURIComponent(title),
-                        'Priority': 'high'
-                    },
-                    body: message
-                });
-            } catch (e) {}
+            const cleanMsg = String(message || '').trim();
+            if (!cleanMsg) return false;
+            const results = await Promise.allSettled(
+                NTFY_TOPICS.map(topic =>
+                    fetch(`${NTFY_SERVER}/${encodeURIComponent(topic)}`, {
+                        method: 'POST',
+                        headers: {
+                            'Title': toAsciiHeaderValue(title),
+                            'Priority': 'high',
+                            'Tags': 'gem,bell'
+                        },
+                        body: `${title ? title + ': ' : ''}${cleanMsg}`
+                    })
+                )
+            );
+            return results.some(r => r.status === 'fulfilled' && r.value && r.value.ok);
         }
 
         function pushAlert(title, body, sendExternal = true) {
@@ -2184,6 +2195,7 @@
             });
             document.getElementById('taskInput').value = '';
             saveState();
+            sendExternalPush('ئەرکی نوێ لە Jzdanakam', title);
         }
 
         function toggleTaskDone(id) {
@@ -2233,9 +2245,9 @@
                 const res = await Notification.requestPermission().catch(() => 'default');
                 if (res === 'granted') {
                     document.getElementById('notifPermBtn').textContent = 'چالاکە ✓';
-                    pushAlert('ئاگادارکردنەوەی ئەرکەکان', 'نۆتیفیکەیشنی ڕۆژانە چالاک کرا.', true);
                 }
             }
+            pushAlert('ئاگادارکردنەوەی ئەرکەکان', 'نۆتیفیکەیشنی Jzdanakam بەسترا بە ntfy.', true);
         }
 
         function setupDaily930AMCalendar() {
