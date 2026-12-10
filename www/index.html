@@ -1548,4 +1548,1208 @@
         </div>
 
         <div id="view-games" class="view">
-  
+            <div class="game-tabs">
+                <button class="game-tab-btn active" onclick="switchGame('catcher', this)">💎 ڕاوکردنی پارە</button>
+                <button class="game-tab-btn" onclick="switchGame('memory', this)">🧠 یاری بیرەوەری</button>
+                <button class="game-tab-btn" onclick="switchGame('g2048', this)">🔢 2048</button>
+            </div>
+
+            <div id="game-catcher" class="game-panel active card">
+                <div class="card-header">
+                    <span>💎 ڕاوکردنی زێڕ و پارە</span>
+                    <span id="catcherScore" style="color:#f59e0b; font-weight:900;">خاڵ: 0</span>
+                </div>
+                <canvas id="catcherCanvas" width="360" height="340"></canvas>
+                <div style="display:flex; gap:8px; margin-top:10px;">
+                    <button class="btn-save" style="padding:11px;" onclick="startCatcherGame()">دەستپێکردن / نوێکردنەوە ▶</button>
+                </div>
+            </div>
+
+            <div id="game-memory" class="game-panel card">
+                <div class="card-header">
+                    <span>🧠 یاری بیرەوەری</span>
+                    <span id="memMoves" style="color:#7c3aed; font-weight:900;">هەوڵ: 0</span>
+                </div>
+                <div class="mem-grid" id="memGrid"></div>
+                <button class="btn-save" style="padding:11px; margin-top:12px;" onclick="initMemoryGame()">یاری نوێ ↻</button>
+            </div>
+
+            <div id="game-g2048" class="game-panel card">
+                <div class="card-header">
+                    <span>🔢 یاری 2048</span>
+                    <span id="g2048Score" style="color:#10b981; font-weight:900;">خاڵ: 0</span>
+                </div>
+                <div class="g2048-board" id="g2048Board"></div>
+                <div class="g2048-controls">
+                    <div></div>
+                    <button class="dir-btn" onclick="move2048('up')">↑</button>
+                    <div></div>
+                    <button class="dir-btn" onclick="move2048('left')">←</button>
+                    <button class="dir-btn" onclick="move2048('down')">↓</button>
+                    <button class="dir-btn" onclick="move2048('right')">→</button>
+                </div>
+                <button class="btn-save" style="padding:11px; margin-top:12px;" onclick="init2048Game()">دەستپێکردنەوەی 2048 ↻</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <button class="nav-btn active" data-nav="home" onclick="switchView('home', this)">
+            <span style="font-size:19px;">🏠</span>
+            <span>سەرەکی</span>
+        </button>
+        <button class="nav-btn" data-nav="debts" onclick="switchView('debts', this)">
+            <span class="nav-badge" id="debtBadge">0</span>
+            <span style="font-size:19px;">🤝</span>
+            <span>قەرزەکان</span>
+        </button>
+        <button class="nav-btn" data-nav="tasks" onclick="switchView('tasks', this)">
+            <span class="nav-badge" id="taskBadge">0</span>
+            <span style="font-size:19px;">✅</span>
+            <span>ئەرکەکان</span>
+        </button>
+        <button class="nav-btn" data-nav="reports" onclick="switchView('reports', this)">
+            <span style="font-size:19px;">📊</span>
+            <span>ڕاپۆرت</span>
+        </button>
+        <button class="nav-btn" data-nav="games" onclick="switchView('games', this)">
+            <span style="font-size:19px;">🎮</span>
+            <span>یاری</span>
+        </button>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'jzdanakam_pro_v5';
+        const NTFY_TOPIC = 'jzdanakam_eshar_9821';
+
+        const ZIKRS = [
+            { text: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ' },
+            { text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ' },
+            { text: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ' },
+            { text: 'لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ' },
+            { text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا' },
+            { text: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ' }
+        ];
+
+        const ERBIL_CURRENCIES = [
+            { code: 'USD', name: 'دۆلاری ئەمریکی ($100)', flag: '🇺🇸', ratePerUsd: 1 },
+            { code: 'EUR', name: 'یۆرۆ (€100)', flag: '🇪🇺', ratePerUsd: 0.92 },
+            { code: 'GBP', name: 'پاوەندی بەریتانی (£100)', flag: '🇬🇧', ratePerUsd: 0.79 },
+            { code: 'SAR', name: 'ڕیاڵی سعودی (100)', flag: '🇸🇦', ratePerUsd: 3.75 },
+            { code: 'AED', name: 'درهەمی ئیماراتی (100)', flag: '🇦🇪', ratePerUsd: 3.67 },
+            { code: 'TRY', name: 'لیرەی تورکی (100)', flag: '🇹🇷', ratePerUsd: 34.5 },
+            { code: 'IRR', name: 'تمەنی ئێرانی (100,000)', flag: '🇮🇷', ratePerUsd: 68000 }
+        ];
+
+        let state = {
+            transactions: [],
+            tasks: [],
+            monthlyBudgetIQD: 0,
+            pin: null,
+            dark: false,
+            tasbihCount: 0,
+            tasbihPos: null,
+            zikr3MinNotif: false,
+            soundEnabled: true,
+            erbilUsdBuy: 150250,
+            erbilUsdSell: 150500
+        };
+
+        let currentCashType = 'expense';
+        let currentDebtType = 'debt_given';
+        let currentCat = 'خواردن و بازاڕ';
+        let cashFilter = 'all';
+        let pinBuffer = '';
+        let pinMode = 'unlock';
+        let currentReceiptTx = null;
+        let editingTxId = null;
+        let editingTaskId = null;
+        let zikrIdx = 0;
+        let lastGoldPrice = null;
+        let audioCtx = null;
+
+        function convertToEnglishDigits(str) {
+            if (typeof str !== 'string') str = String(str ?? '');
+            return str
+                .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+                .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+        }
+
+        function convertTextDigits(el) {
+            if (!el) return;
+            const converted = convertToEnglishDigits(el.value);
+            if (el.value !== converted) {
+                const pos = el.selectionStart;
+                el.value = converted;
+                if (pos !== null) el.setSelectionRange(pos, pos);
+            }
+        }
+
+        function formatAmountInput(el) {
+            if (!el) return;
+            let raw = convertToEnglishDigits(el.value).replace(/[^0-9.]/g, '');
+            const parts = raw.split('.');
+            if (parts.length > 2) raw = parts[0] + '.' + parts.slice(1).join('');
+            const [intPart, decPart] = raw.split('.');
+            if (!intPart && !decPart) {
+                el.value = '';
+                return;
+            }
+            const formattedInt = intPart ? Number(intPart).toLocaleString('en-US') : '0';
+            el.value = decPart !== undefined ? formattedInt + '.' + decPart : formattedInt;
+        }
+
+        function parseNum(val) {
+            if (typeof val === 'number') return val;
+            const clean = convertToEnglishDigits(String(val ?? '')).replace(/,/g, '').trim();
+            const n = parseFloat(clean);
+            return isNaN(n) ? 0 : n;
+        }
+
+        function fmtIQD(n) {
+            return Math.round(Number(n || 0)).toLocaleString('en-US');
+        }
+
+        function fmtUSD(n) {
+            return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function triggerHapticAndSound(kind = 'tap') {
+            try {
+                if (navigator.vibrate) {
+                    navigator.vibrate(kind === 'strong' ? [60, 30, 60] : 30);
+                }
+            } catch (e) {}
+
+            try {
+                const capHaptics = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+                if (capHaptics && typeof capHaptics.impact === 'function') {
+                    capHaptics.impact({ style: kind === 'strong' ? 'HEAVY' : 'MEDIUM' }).catch(() => {});
+                }
+            } catch (e) {}
+
+            if (!state.soundEnabled) return;
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                if (!audioCtx) audioCtx = new AudioContext();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(kind === 'strong' ? 520 : 380, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.06);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.065);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.07);
+            } catch (e) {}
+        }
+
+        async function sendExternalPush(title, message) {
+            try {
+                await fetch(`https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}`, {
+                    method: 'POST',
+                    headers: {
+                        'Title': encodeURIComponent(title),
+                        'Priority': 'high'
+                    },
+                    body: message
+                });
+            } catch (e) {}
+        }
+
+        function pushAlert(title, body, sendExternal = true) {
+            triggerHapticAndSound('strong');
+            const toast = document.getElementById('zikrToast');
+            const txt = document.getElementById('zikrToastText');
+            if (toast && txt) {
+                txt.textContent = `${title}: ${body}`;
+                toast.style.display = 'flex';
+            }
+            try {
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    new Notification(title, { body });
+                }
+            } catch (e) {}
+            if (sendExternal) {
+                sendExternalPush(title, body);
+            }
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = { ...state, ...parsed };
+                }
+            } catch (e) {}
+            if (state.dark) document.body.classList.add('dark');
+            updateTopIcons();
+            applyTasbihPos();
+            updateZikr3MinBtn();
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            render();
+        }
+
+        function updateTopIcons() {
+            document.getElementById('darkBtn').textContent = state.dark ? '☀️' : '🌙';
+            document.getElementById('lockBtn').textContent = state.pin ? '🔒' : '🔓';
+            const soundBtn = document.getElementById('soundBtn');
+            if (soundBtn) {
+                soundBtn.classList.toggle('sound-active', Boolean(state.soundEnabled));
+                soundBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
+            }
+            const zikrSub = document.getElementById('zikrSoundStatus');
+            if (zikrSub) {
+                zikrSub.textContent = state.soundEnabled ? '🔊 دەنگ و هەزەی زیکر چالاکە' : '🔇 دەنگی زیکر بێدەنگە';
+            }
+        }
+
+        function toggleDarkMode() {
+            state.dark = !state.dark;
+            document.body.classList.toggle('dark', state.dark);
+            updateTopIcons();
+            saveState();
+        }
+
+        function toggleZikrSound() {
+            state.soundEnabled = !state.soundEnabled;
+            updateTopIcons();
+            saveState();
+        }
+
+        function updateZikr3MinBtn() {
+            const btn = document.getElementById('zikr3MinBtn');
+            if (!btn) return;
+            if (state.zikr3MinNotif) {
+                btn.classList.add('active');
+                btn.textContent = '🔔 نۆتیفیکەیشنی ٣ خولەک: چالاکە';
+            } else {
+                btn.classList.remove('active');
+                btn.textContent = '🔔 نۆتیفیکەیشنی ٣ خولەک: ناچالاک';
+            }
+        }
+
+        async function toggleZikr3MinNotif() {
+            if (!state.zikr3MinNotif && 'Notification' in window && Notification.permission !== 'granted') {
+                await Notification.requestPermission().catch(() => {});
+            }
+            state.zikr3MinNotif = !state.zikr3MinNotif;
+            updateZikr3MinBtn();
+            saveState();
+            if (state.zikr3MinNotif) {
+                const z = ZIKRS[zikrIdx % ZIKRS.length];
+                pushAlert('زیکری هەر ٣ خولەک چالاک کرا', z.text, true);
+            }
+        }
+
+        function playAlafasyZikr(manual = false) {
+            if (manual) zikrIdx = (zikrIdx + 1) % ZIKRS.length;
+            const z = ZIKRS[zikrIdx % ZIKRS.length];
+            const el = document.getElementById('zikrText');
+            if (el) {
+                el.classList.add('fade-out');
+                setTimeout(() => {
+                    el.textContent = z.text;
+                    el.classList.remove('fade-out');
+                }, 220);
+            }
+            triggerHapticAndSound('tap');
+            if (state.zikr3MinNotif && !manual) {
+                pushAlert('زیکری هەر ٣ خولەک', z.text, true);
+            }
+        }
+
+        function applyTasbihPos() {
+            const orb = document.getElementById('floatingTasbih');
+            if (!orb || !state.tasbihPos) return;
+            orb.style.left = state.tasbihPos.left + 'px';
+            orb.style.top = state.tasbihPos.top + 'px';
+            orb.style.bottom = 'auto';
+            orb.style.right = 'auto';
+        }
+
+        (function initFloatingTasbih() {
+            const orb = document.getElementById('floatingTasbih');
+            const resetBtn = document.getElementById('ftResetBtn');
+            if (!orb) return;
+
+            let dragging = false;
+            let moved = false;
+            let sx = 0, sy = 0, origL = 0, origT = 0;
+
+            if (resetBtn) {
+                resetBtn.addEventListener('pointerdown', (e) => {
+                    e.stopPropagation();
+                });
+                resetBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    state.tasbihCount = 0;
+                    triggerHapticAndSound('strong');
+                    saveState();
+                });
+            }
+
+            orb.addEventListener('pointerdown', (e) => {
+                if (e.target === resetBtn) return;
+                e.preventDefault();
+                orb.setPointerCapture(e.pointerId);
+                const rect = orb.getBoundingClientRect();
+                dragging = true;
+                moved = false;
+                sx = e.clientX;
+                sy = e.clientY;
+                origL = rect.left;
+                origT = rect.top;
+            });
+
+            orb.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                const dx = e.clientX - sx;
+                const dy = e.clientY - sy;
+                if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+                if (!moved) return;
+                const maxL = Math.max(8, window.innerWidth - orb.offsetWidth - 8);
+                const maxT = Math.max(60, window.innerHeight - orb.offsetHeight - 80);
+                const nl = Math.min(maxL, Math.max(8, origL + dx));
+                const nt = Math.min(maxT, Math.max(60, origT + dy));
+                orb.style.left = nl + 'px';
+                orb.style.top = nt + 'px';
+                orb.style.bottom = 'auto';
+                orb.style.right = 'auto';
+                state.tasbihPos = { left: nl, top: nt };
+            });
+
+            const finishPointer = () => {
+                if (!dragging) return;
+                dragging = false;
+                if (moved) {
+                    saveState();
+                } else {
+                    state.tasbihCount = (state.tasbihCount || 0) + 1;
+                    orb.classList.remove('soft-tap');
+                    void orb.offsetWidth;
+                    orb.classList.add('soft-tap');
+                    setTimeout(() => orb.classList.remove('soft-tap'), 180);
+                    triggerHapticAndSound('strong');
+                    saveState();
+                }
+            };
+
+            orb.addEventListener('pointerup', finishPointer);
+            orb.addEventListener('pointercancel', finishPointer);
+        })();
+
+        function switchView(name, btn) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            const v = document.getElementById('view-' + name);
+            if (v) v.classList.add('active');
+            if (btn) btn.classList.add('active');
+            if (name === 'games') startCatcherGame();
+        }
+
+        function setCashType(type, btn) {
+            currentCashType = type;
+            document.querySelectorAll('#view-home .type-pill').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.getElementById('categorySection').style.display = type === 'expense' ? 'block' : 'none';
+            document.getElementById('titleLabel').textContent = type === 'expense' ? 'بابەت / ناوی خەرجی' : 'سەرچاوە / ناوی داهات';
+        }
+
+        function setCat(chip) {
+            currentCat = chip.getAttribute('data-cat');
+            document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+        }
+
+        function setCashFilter(f, btn) {
+            cashFilter = f;
+            document.querySelectorAll('.q-tab').forEach(t => t.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            render();
+        }
+
+        function saveCashTx() {
+            const amt = parseNum(document.getElementById('amount').value);
+            const currency = document.getElementById('currency').value;
+            const title = convertToEnglishDigits(document.getElementById('title').value).trim() || (currentCashType === 'expense' ? 'خەرجی' : 'داهات');
+            const date = document.getElementById('txDate').value || new Date().toISOString().slice(0, 10);
+            const note = convertToEnglishDigits(document.getElementById('note').value).trim();
+
+            if (amt <= 0) return alert('تکایە بڕێکی دروستی پارە بنووسە.');
+
+            state.transactions.unshift({
+                id: Date.now(),
+                type: currentCashType,
+                category: currentCashType === 'expense' ? currentCat : 'داهات',
+                amount: amt,
+                currency,
+                title,
+                date,
+                note,
+                settled: false
+            });
+
+            document.getElementById('amount').value = '';
+            document.getElementById('title').value = '';
+            document.getElementById('note').value = '';
+            triggerHapticAndSound('tap');
+            saveState();
+        }
+
+        function setDebtType(type, btn) {
+            currentDebtType = type;
+            document.querySelectorAll('#view-debts .type-pill').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        }
+
+        function saveDebtTx() {
+            const amt = parseNum(document.getElementById('debtAmount').value);
+            const currency = document.getElementById('debtCurrency').value;
+            const person = convertToEnglishDigits(document.getElementById('debtPerson').value).trim();
+            const date = document.getElementById('debtDate').value || new Date().toISOString().slice(0, 10);
+            const note = convertToEnglishDigits(document.getElementById('debtNote').value).trim();
+
+            if (!person) return alert('ناوی کەسەکە بنووسە.');
+            if (amt <= 0) return alert('بڕی قەرز بنووسە.');
+
+            state.transactions.unshift({
+                id: Date.now(),
+                type: currentDebtType,
+                category: 'قەرز',
+                amount: amt,
+                currency,
+                title: person,
+                date,
+                note,
+                settled: false
+            });
+
+            document.getElementById('debtAmount').value = '';
+            document.getElementById('debtPerson').value = '';
+            document.getElementById('debtNote').value = '';
+            triggerHapticAndSound('tap');
+            saveState();
+        }
+
+        function settleDebt(id) {
+            const tx = state.transactions.find(t => t.id === id);
+            if (!tx) return;
+            tx.settled = true;
+            tx.settledDate = new Date().toISOString().slice(0, 10);
+            saveState();
+        }
+
+        function reopenDebt(id) {
+            const tx = state.transactions.find(t => t.id === id);
+            if (!tx) return;
+            tx.settled = false;
+            saveState();
+        }
+
+        function deleteTx(id) {
+            state.transactions = state.transactions.filter(t => t.id !== id);
+            saveState();
+        }
+
+        function openEditModal(id) {
+            const tx = state.transactions.find(t => t.id === id);
+            if (!tx) return;
+            editingTxId = id;
+            document.getElementById('editType').value = tx.type;
+            document.getElementById('editCategory').value = tx.category || 'هی تر';
+            document.getElementById('editAmount').value = tx.currency === 'USD' ? Number(tx.amount).toLocaleString('en-US') : fmtIQD(tx.amount);
+            document.getElementById('editCurrency').value = tx.currency || 'IQD';
+            document.getElementById('editTitle').value = tx.title || '';
+            document.getElementById('editDate').value = tx.date || '';
+            document.getElementById('editNote').value = tx.note || '';
+            onEditTypeChange();
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        function onEditTypeChange() {
+            const t = document.getElementById('editType').value;
+            document.getElementById('editCatRow').style.display = t === 'expense' ? 'block' : 'none';
+            document.getElementById('editTitleLabel').textContent = (t === 'debt_given' || t === 'debt_taken') ? 'ناوی کەسەکە' : 'بابەت / ناو';
+        }
+
+        function saveEditedTx() {
+            const tx = state.transactions.find(t => t.id === editingTxId);
+            if (!tx) return;
+            const amt = parseNum(document.getElementById('editAmount').value);
+            if (amt <= 0) return alert('بڕی پارە بنووسە.');
+            tx.type = document.getElementById('editType').value;
+            tx.category = tx.type === 'expense' ? document.getElementById('editCategory').value : (tx.type === 'income' ? 'داهات' : 'قەرز');
+            tx.amount = amt;
+            tx.currency = document.getElementById('editCurrency').value;
+            tx.title = convertToEnglishDigits(document.getElementById('editTitle').value).trim() || tx.title;
+            tx.date = document.getElementById('editDate').value || tx.date;
+            tx.note = convertToEnglishDigits(document.getElementById('editNote').value).trim();
+            closeEditModal();
+            saveState();
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+            editingTxId = null;
+        }
+
+        function openReceipt(id) {
+            const tx = state.transactions.find(t => t.id === id);
+            if (!tx) return;
+            currentReceiptTx = tx;
+            document.getElementById('recId').textContent = 'ژمارەی پسوڵە: #' + String(tx.id).slice(-6);
+            const amtStr = tx.currency === 'USD' ? fmtUSD(tx.amount) : fmtIQD(tx.amount) + ' IQD';
+            const kindStr = tx.type === 'debt_given' ? 'قەرز لای خەڵک' : 'قەرز لەسەرم';
+            const statusStr = tx.settled ? 'پاکتاوکراو ✓' : 'چالاک';
+            document.getElementById('receiptBody').innerHTML = `
+                <div class="receipt-row"><span>جۆری قەرز:</span><strong>${kindStr}</strong></div>
+                <div class="receipt-row"><span>ناوی کەسەکە:</span><strong>${tx.title}</strong></div>
+                <div class="receipt-row"><span>بڕی قەرز:</span><strong>${amtStr}</strong></div>
+                <div class="receipt-row"><span>بەروار:</span><strong>${tx.date || ''}</strong></div>
+                <div class="receipt-row"><span>دۆخ:</span><strong>${statusStr}</strong></div>
+                ${tx.note ? `<div class="receipt-row"><span>تێبینی:</span><strong>${tx.note}</strong></div>` : ''}
+            `;
+            document.getElementById('receiptModal').style.display = 'flex';
+        }
+
+        function closeReceipt() {
+            document.getElementById('receiptModal').style.display = 'none';
+            currentReceiptTx = null;
+        }
+
+        function shareReceiptText() {
+            if (!currentReceiptTx) return;
+            const tx = currentReceiptTx;
+            const amtStr = tx.currency === 'USD' ? fmtUSD(tx.amount) : fmtIQD(tx.amount) + ' IQD';
+            const txt = `پسوڵەی قەرز - Jzdanakam\nکەس: ${tx.title}\nبڕ: ${amtStr}\nبەروار: ${tx.date || ''}\nتێبینی: ${tx.note || '-'}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).catch(() => {});
+            }
+            alert('پسوڵەکە کۆپی کرا:\n\n' + txt);
+        }
+
+        function setMonthlyBudget() {
+            const val = prompt('سنووری خەرجیی مانگانە بە دینار (IQD) بنووسە (0 بۆ لابردن):', state.monthlyBudgetIQD || '');
+            if (val === null) return;
+            state.monthlyBudgetIQD = Math.max(0, parseNum(val));
+            saveState();
+        }
+
+        function addTask() {
+            const title = convertToEnglishDigits(document.getElementById('taskInput').value).trim();
+            const prio = document.getElementById('taskPrio').value;
+            if (!title) return;
+            state.tasks.unshift({
+                id: Date.now(),
+                title,
+                prio,
+                done: false,
+                date: new Date().toISOString().slice(0, 10)
+            });
+            document.getElementById('taskInput').value = '';
+            saveState();
+        }
+
+        function toggleTaskDone(id) {
+            const t = state.tasks.find(x => x.id === id);
+            if (!t) return;
+            t.done = !t.done;
+            saveState();
+        }
+
+        function deleteTask(id) {
+            state.tasks = state.tasks.filter(x => x.id !== id);
+            saveState();
+        }
+
+        function clearCompletedTasks() {
+            state.tasks = state.tasks.filter(x => !x.done);
+            saveState();
+        }
+
+        function openEditTaskModal(id) {
+            const t = state.tasks.find(x => x.id === id);
+            if (!t) return;
+            editingTaskId = id;
+            document.getElementById('editTaskTitle').value = t.title;
+            document.getElementById('editTaskPrio').value = t.prio || 'normal';
+            document.getElementById('editTaskDate').value = t.date || new Date().toISOString().slice(0, 10);
+            document.getElementById('editTaskModal').style.display = 'flex';
+        }
+
+        function saveEditedTask() {
+            const t = state.tasks.find(x => x.id === editingTaskId);
+            if (!t) return;
+            t.title = convertToEnglishDigits(document.getElementById('editTaskTitle').value).trim() || t.title;
+            t.prio = document.getElementById('editTaskPrio').value;
+            t.date = document.getElementById('editTaskDate').value || t.date;
+            closeEditTaskModal();
+            saveState();
+        }
+
+        function closeEditTaskModal() {
+            document.getElementById('editTaskModal').style.display = 'none';
+            editingTaskId = null;
+        }
+
+        async function enableTaskNotifications() {
+            if ('Notification' in window) {
+                const res = await Notification.requestPermission().catch(() => 'default');
+                if (res === 'granted') {
+                    document.getElementById('notifPermBtn').textContent = 'چالاکە ✓';
+                    pushAlert('ئاگادارکردنەوەی ئەرکەکان', 'نۆتیفیکەیشنی ڕۆژانە چالاک کرا.', true);
+                }
+            }
+        }
+
+        function setupDaily930AMCalendar() {
+            const ics = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Jzdanakam//DailyTask//EN',
+                'BEGIN:VEVENT',
+                'UID:jzdanakam-daily-930@local',
+                'DTSTAMP:20261210T063000Z',
+                'DTSTART:20261211T093000',
+                'RRULE:FREQ=DAILY',
+                'SUMMARY:Jzdanakam - ئەرکەکانی ڕۆژانە (9:30)',
+                'DESCRIPTION:پشکنینی ئەرکەکانی ڕۆژانە لە ئەپی Jzdanakam',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+            const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'jzdanakam-930am.ics';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function managePin() {
+            if (state.pin) {
+                if (confirm('کۆدی نهێنی لاببرێت؟')) {
+                    state.pin = null;
+                    updateTopIcons();
+                    saveState();
+                }
+            } else {
+                pinMode = 'set';
+                pinBuffer = '';
+                document.getElementById('pinPrompt').textContent = 'کۆدێکی نهێنی ٤ ژمارەیی دابنێ';
+                document.getElementById('pinCancelBtn').style.display = 'inline-block';
+                document.getElementById('pinOverlay').style.display = 'flex';
+                renderPinDots();
+            }
+        }
+
+        function closePinModal() {
+            pinBuffer = '';
+            document.getElementById('pinOverlay').style.display = 'none';
+        }
+
+        function pressPin(d) {
+            if (pinBuffer.length >= 4) return;
+            pinBuffer += d;
+            renderPinDots();
+            if (pinBuffer.length === 4) {
+                setTimeout(() => {
+                    if (pinMode === 'set') {
+                        state.pin = pinBuffer;
+                        pinBuffer = '';
+                        document.getElementById('pinOverlay').style.display = 'none';
+                        updateTopIcons();
+                        saveState();
+                    } else {
+                        if (pinBuffer === state.pin) {
+                            pinBuffer = '';
+                            document.getElementById('pinOverlay').style.display = 'none';
+                        } else {
+                            alert('کۆدی نهێنی هەڵەیە!');
+                            pinBuffer = '';
+                            renderPinDots();
+                        }
+                    }
+                }, 140);
+            }
+        }
+
+        function clearPin() {
+            pinBuffer = '';
+            renderPinDots();
+        }
+
+        function renderPinDots() {
+            const dots = document.querySelectorAll('#pinDots .pin-dot');
+            dots.forEach((dot, idx) => dot.classList.toggle('filled', idx < pinBuffer.length));
+        }
+
+        function editErbilManualOrSync() {
+            const buyVal = prompt('نرخی کڕینی $100 بە دینار (IQD) لە هەولێر:', state.erbilUsdBuy);
+            if (buyVal === null) return;
+            const sellVal = prompt('نرخی فرۆشتنی $100 بە دینار (IQD) لە هەولێر:', state.erbilUsdSell);
+            if (sellVal === null) return;
+            const b = parseNum(buyVal);
+            const s = parseNum(sellVal);
+            if (b > 0) state.erbilUsdBuy = b;
+            if (s > 0) state.erbilUsdSell = s;
+            saveState();
+        }
+
+        function renderErbilRatesTable() {
+            const listEl = document.getElementById('erbilRatesList');
+            if (!listEl) return;
+            const base100Buy = state.erbilUsdBuy || 150250;
+            const base100Sell = state.erbilUsdSell || 150500;
+            listEl.innerHTML = ERBIL_CURRENCIES.map(c => {
+                if (c.code === 'USD') {
+                    return `<div class="fx-row"><div class="fx-curr"><span>${c.flag}</span><span>${c.name}</span></div><div class="fx-val buy">${fmtIQD(base100Buy)}</div><div class="fx-val sell">${fmtIQD(base100Sell)}</div></div>`;
+                }
+                if (c.code === 'IRR') {
+                    const b = Math.round((base100Buy / 68000) * 1000);
+                    const s = Math.round((base100Sell / 68000) * 1000);
+                    return `<div class="fx-row"><div class="fx-curr"><span>${c.flag}</span><span>${c.name}</span></div><div class="fx-val buy">${fmtIQD(b)}</div><div class="fx-val sell">${fmtIQD(s)}</div></div>`;
+                }
+                const b = Math.round((base100Buy / c.ratePerUsd));
+                const s = Math.round((base100Sell / c.ratePerUsd));
+                return `<div class="fx-row"><div class="fx-curr"><span>${c.flag}</span><span>${c.name}</span></div><div class="fx-val buy">${fmtIQD(b)}</div><div class="fx-val sell">${fmtIQD(s)}</div></div>`;
+            }).join('');
+        }
+
+        async function fetchGoldOunce() {
+            try {
+                const res = await fetch('https://api.gold-api.com/price/XAU');
+                if (!res.ok) throw new Error('gold');
+                const data = await res.json();
+                const price = Number(data.price);
+                if (!price) return;
+                const formatted = '$' + price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                document.getElementById('topGoldOz').textContent = formatted;
+                document.getElementById('repGoldOz').textContent = formatted;
+                const nowStr = new Date().toLocaleTimeString('en-US', { hour12: false });
+                document.getElementById('goldUpdateTime').textContent = nowStr;
+
+                const banner = document.getElementById('goldBanner');
+                const deltaEl = document.getElementById('goldDeltaBadge');
+                const repDeltaEl = document.getElementById('repGoldDelta');
+                if (lastGoldPrice !== null && price !== lastGoldPrice) {
+                    const diff = price - lastGoldPrice;
+                    const up = diff > 0;
+                    const txt = (up ? '+' : '') + diff.toFixed(2);
+                    [deltaEl, repDeltaEl].forEach(el => {
+                        if (!el) return;
+                        el.textContent = txt;
+                        el.className = 'gold-delta-badge ' + (up ? 'up' : 'down');
+                    });
+                    banner.classList.remove('up-glow', 'down-glow');
+                    banner.classList.add(up ? 'up-glow' : 'down-glow');
+                    setTimeout(() => banner.classList.remove('up-glow', 'down-glow'), 1800);
+                }
+                lastGoldPrice = price;
+            } catch (e) {
+                document.getElementById('topGoldOz').textContent = '$2,650.00';
+                document.getElementById('repGoldOz').textContent = '$2,650.00';
+            }
+        }
+
+        async function fetchErbilRates(manual = false) {
+            try {
+                const res = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.rates && data.rates.IQD) {
+                        const mid = Math.round(data.rates.IQD * 100);
+                        if (!manual && !state.erbilCustom) {
+                            state.erbilUsdBuy = mid - 125;
+                            state.erbilUsdSell = mid + 125;
+                        }
+                    }
+                }
+            } catch (e) {}
+            document.getElementById('topErbilBuy').textContent = 'کڕین: ' + fmtIQD(state.erbilUsdBuy);
+            document.getElementById('topErbilSell').textContent = 'فرۆشتن: ' + fmtIQD(state.erbilUsdSell);
+            document.getElementById('erbilUpdateTime').textContent = '🔄 ' + new Date().toLocaleTimeString('en-US', { hour12: false });
+            renderErbilRatesTable();
+        }
+
+        function render() {
+            document.getElementById('tasbihCount').textContent = fmtIQD(state.tasbihCount || 0);
+
+            let balIQD = 0, balUSD = 0;
+            let dGivenIQD = 0, dGivenUSD = 0, dTakenIQD = 0, dTakenUSD = 0;
+            let monthExpIQD = 0;
+            const currentYM = new Date().toISOString().slice(0, 7);
+            const catTotals = {};
+
+            for (const tx of state.transactions) {
+                const amt = parseNum(tx.amount);
+                if (tx.type === 'income') {
+                    if (tx.currency === 'USD') balUSD += amt;
+                    else balIQD += amt;
+                } else if (tx.type === 'expense') {
+                    if (tx.currency === 'USD') balUSD -= amt;
+                    else {
+                        balIQD -= amt;
+                        if ((tx.date || '').startsWith(currentYM)) monthExpIQD += amt;
+                        const cat = tx.category || 'هی تر';
+                        catTotals[cat] = (catTotals[cat] || 0) + amt;
+                    }
+                } else if (tx.type === 'debt_given' && !tx.settled) {
+                    if (tx.currency === 'USD') dGivenUSD += amt;
+                    else dGivenIQD += amt;
+                } else if (tx.type === 'debt_taken' && !tx.settled) {
+                    if (tx.currency === 'USD') dTakenUSD += amt;
+                    else dTakenIQD += amt;
+                }
+            }
+
+            document.getElementById('balIQD').textContent = fmtIQD(balIQD) + ' IQD';
+            document.getElementById('balUSD').textContent = fmtUSD(balUSD);
+
+            document.getElementById('totDebtGivenIQD').textContent = fmtIQD(dGivenIQD) + ' د.ع';
+            document.getElementById('totDebtGivenUSD').textContent = fmtUSD(dGivenUSD);
+            document.getElementById('totDebtTakenIQD').textContent = fmtIQD(dTakenIQD) + ' د.ع';
+            document.getElementById('totDebtTakenUSD').textContent = fmtUSD(dTakenUSD);
+
+            const budgetBox = document.getElementById('budgetContent');
+            if (state.monthlyBudgetIQD > 0) {
+                const pct = Math.min(100, Math.round((monthExpIQD / state.monthlyBudgetIQD) * 100));
+                const fillClass = pct >= 100 ? 'over' : (pct >= 80 ? 'warn' : '');
+                budgetBox.innerHTML = `
+                    <div class="budget-track"><div class="budget-fill ${fillClass}" style="width:${pct}%"></div></div>
+                    <div class="budget-meta"><span>خەرجی ئەم مانگە: ${fmtIQD(monthExpIQD)} IQD</span><span>سنوور: ${fmtIQD(state.monthlyBudgetIQD)} IQD (${pct}%)</span></div>
+                `;
+            } else {
+                budgetBox.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">سنووری خەرجی دانەنراوە.</div>`;
+            }
+
+            const months = [...new Set(state.transactions.map(t => (t.date || '').slice(0, 7)).filter(Boolean))].sort().reverse();
+            const mSel = document.getElementById('monthFilter');
+            const prevM = mSel.value;
+            mSel.innerHTML = '<option value="all">هەموو مانگەکان</option>' + months.map(m => `<option value="${m}">${m}</option>`).join('');
+            if (months.includes(prevM)) mSel.value = prevM;
+
+            const q = convertToEnglishDigits(document.getElementById('searchBox').value).trim().toLowerCase();
+            const selM = mSel.value;
+
+            const cashTxs = state.transactions.filter(t => {
+                if (t.type !== 'expense' && t.type !== 'income') return false;
+                if (cashFilter !== 'all' && t.type !== cashFilter) return false;
+                if (selM !== 'all' && !(t.date || '').startsWith(selM)) return false;
+                if (q) {
+                    const hay = `${t.title || ''} ${t.note || ''} ${t.category || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            document.getElementById('countBadge').textContent = `${cashTxs.length} تۆمار`;
+            document.getElementById('recentList').innerHTML = cashTxs.length ? cashTxs.map(t => `
+                <div class="tx-row">
+                    <div class="tx-left">
+                        <div class="tx-badge" style="background:${t.type === 'income' ? 'var(--success-bg)' : 'var(--danger-bg)'}">${t.type === 'income' ? '🟢' : '🔴'}</div>
+                        <div>
+                            <div class="tx-name">${t.title}</div>
+                            <div class="tx-sub">${t.category || ''} • ${t.date || ''} ${t.note ? '• ' + t.note : ''}</div>
+                        </div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-val" style="color:${t.type === 'income' ? 'var(--success)' : 'var(--danger)'}">${t.type === 'income' ? '+' : '-'}${t.currency === 'USD' ? fmtUSD(t.amount) : fmtIQD(t.amount)}</div>
+                        <button class="act-btn edit" onclick="openEditModal(${t.id})">✏️</button>
+                        <button class="act-btn del" onclick="deleteTx(${t.id})">✕</button>
+                    </div>
+                </div>
+            `).join('') : '<div class="empty">هیچ تۆمارێک نەدۆزرایەوە.</div>';
+
+            const activeGiven = state.transactions.filter(t => t.type === 'debt_given' && !t.settled);
+            const activeTaken = state.transactions.filter(t => t.type === 'debt_taken' && !t.settled);
+            const settledDebts = state.transactions.filter(t => (t.type === 'debt_given' || t.type === 'debt_taken') && t.settled);
+
+            const renderDebtCard = (d, isSettled) => {
+                const amtStr = d.currency === 'USD' ? fmtUSD(d.amount) : fmtIQD(d.amount) + ' د.ع';
+                return `
+                    <div class="debt-item ${d.type === 'debt_given' ? 'given' : 'taken'}">
+                        <div class="debt-top">
+                            <div>
+                                <div class="tx-name">${d.title}</div>
+                                <div class="tx-sub">${d.date || ''} ${d.note ? '• ' + d.note : ''}</div>
+                            </div>
+                            <div class="tx-val">${amtStr}</div>
+                        </div>
+                        <div class="debt-btns">
+                            ${!isSettled
+                                ? `<button class="btn-mini" style="background:var(--success)" onclick="settleDebt(${d.id})">پاکتاوکردن ✓</button>`
+                                : `<button class="btn-mini" style="background:var(--blue)" onclick="reopenDebt(${d.id})">کردنەوە ↺</button>`}
+                            <button class="btn-receipt-mini" onclick="openReceipt(${d.id})">پسوڵە</button>
+                            <button class="btn-outline-mini" onclick="openEditModal(${d.id})">✏️</button>
+                            <button class="btn-outline-mini" style="color:var(--danger)" onclick="deleteTx(${d.id})">✕</button>
+                        </div>
+                    </div>
+                `;
+            };
+
+            document.getElementById('listDebtGiven').innerHTML = activeGiven.length ? activeGiven.map(d => renderDebtCard(d, false)).join('') : '<div class="empty">هیچ قەرزێکی چالاک لای خەڵک نییە.</div>';
+            document.getElementById('listDebtTaken').innerHTML = activeTaken.length ? activeTaken.map(d => renderDebtCard(d, false)).join('') : '<div class="empty">هیچ قەرزێکی چالاک لەسەرت نییە.</div>';
+            document.getElementById('settledDebtCount').textContent = settledDebts.length;
+            document.getElementById('listSettledDebts').innerHTML = settledDebts.length ? settledDebts.map(d => renderDebtCard(d, true)).join('') : '<div class="empty">هیچ قەرزێکی پاکتاوکراو نییە.</div>';
+
+            const activeDebtsTotal = activeGiven.length + activeTaken.length;
+            const dBadge = document.getElementById('debtBadge');
+            if (dBadge) {
+                dBadge.style.display = activeDebtsTotal > 0 ? 'inline-block' : 'none';
+                dBadge.textContent = activeDebtsTotal;
+            }
+
+            const doneTasks = state.tasks.filter(t => t.done).length;
+            const totalTasks = state.tasks.length;
+            const tPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+            document.getElementById('taskProgressLabel').textContent = `${doneTasks} / ${totalTasks} تەواوکراو`;
+            document.getElementById('taskProgressBar').style.width = tPct + '%';
+
+            const pendingTasks = totalTasks - doneTasks;
+            const tBadge = document.getElementById('taskBadge');
+            if (tBadge) {
+                tBadge.style.display = pendingTasks > 0 ? 'inline-block' : 'none';
+                tBadge.textContent = pendingTasks;
+            }
+
+            document.getElementById('tasksList').innerHTML = state.tasks.length ? state.tasks.map(t => `
+                <div class="task-item prio-${t.prio || 'normal'} ${t.done ? 'done' : ''}">
+                    <button class="task-check" onclick="toggleTaskDone(${t.id})">${t.done ? '✓' : ''}</button>
+                    <div class="task-body" onclick="toggleTaskDone(${t.id})">
+                        <div class="task-title">${t.title}</div>
+                        <div class="task-meta"><span>${t.date || ''}</span></div>
+                    </div>
+                    <button class="act-btn edit" onclick="openEditTaskModal(${t.id})">✏️</button>
+                    <button class="act-btn del" onclick="deleteTask(${t.id})">✕</button>
+                </div>
+            `).join('') : '<div class="empty">هیچ ئەرکێک زیاد نەکراوە.</div>';
+
+            const catBox = document.getElementById('catBreakdown');
+            const cats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+            const maxCat = cats.length ? cats[0][1] : 1;
+            catBox.innerHTML = cats.length ? cats.map(([name, sum]) => {
+                const w = Math.max(6, Math.round((sum / maxCat) * 100));
+                return `
+                    <div class="cat-bar-item">
+                        <div class="cat-bar-head"><span>${name}</span><span>${fmtIQD(sum)} IQD</span></div>
+                        <div class="cat-track"><div class="cat-fill" style="width:${w}%"></div></div>
+                    </div>
+                `;
+            }).join('') : '<div class="empty">هیچ خەرجییەک بە دینار تۆمار نەکراوە.</div>';
+        }
+
+        function exportBackup() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'jzdanakam-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importBackup(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    state = { ...state, ...parsed };
+                    saveState();
+                    alert('داتاکان بە سەرکەوتوویی هێنرانەوە ✓');
+                } catch (err) {
+                    alert('فایلەکە دروست نییە.');
+                }
+                e.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function switchGame(name, btn) {
+            document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.game-tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('game-' + name).classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        let catcherTimer = null, catcherScore = 0, playerX = 155, drops = [];
+        function startCatcherGame() {
+            clearInterval(catcherTimer);
+            const canvas = document.getElementById('catcherCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            catcherScore = 0;
+            playerX = canvas.width / 2 - 30;
+            drops = [];
+            document.getElementById('catcherScore').textContent = 'خاڵ: 0';
+
+            canvas.onpointermove = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
+                playerX = Math.max(0, Math.min(canvas.width - 60, x - 30));
+            };
+
+            catcherTimer = setInterval(() => {
+                if (Math.random() < 0.14) {
+                    drops.push({ x: Math.random() * (canvas.width - 24), y: -20, spd: 2.5 + Math.random() * 2 });
+                }
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#fbbf24';
+                ctx.fillRect(playerX, canvas.height - 24, 60, 12);
+
+                for (let i = drops.length - 1; i >= 0; i--) {
+                    const d = drops[i];
+                    d.y += d.spd;
+                    ctx.font = '22px sans-serif';
+                    ctx.fillText('💎', d.x, d.y);
+                    if (d.y > canvas.height - 34 && d.x > playerX - 15 && d.x < playerX + 60) {
+                        catcherScore += 10;
+                        document.getElementById('catcherScore').textContent = 'خاڵ: ' + catcherScore;
+                        drops.splice(i, 1);
+                    } else if (d.y > canvas.height + 20) {
+                        drops.splice(i, 1);
+                    }
+                }
+            }, 30);
+        }
+
+        let memFlipped = [], memMatched = [], memMoves = 0;
+        const memIcons = ['💎', '🪙', '📿', '💰', '👑', '🌟', '💎', '🪙', '📿', '💰', '👑', '🌟'];
+        function initMemoryGame() {
+            memFlipped = []; memMatched = []; memMoves = 0;
+            document.getElementById('memMoves').textContent = 'هەوڵ: 0';
+            const deck = [...memIcons].sort(() => Math.random() - 0.5);
+            const grid = document.getElementById('memGrid');
+            grid.innerHTML = deck.map((sym, idx) => `<div class="mem-card" data-idx="${idx}" data-sym="${sym}" onclick="flipMem(this)">؟</div>`).join('');
+        }
+        function flipMem(card) {
+            if (memFlipped.length >= 2 || memFlipped.includes(card) || memMatched.includes(card)) return;
+            card.textContent = card.dataset.sym;
+            card.classList.add('flipped');
+            memFlipped.push(card);
+            if (memFlipped.length === 2) {
+                memMoves++;
+                document.getElementById('memMoves').textContent = 'هەوڵ: ' + memMoves;
+                const [a, b] = memFlipped;
+                if (a.dataset.sym === b.dataset.sym) {
+                    a.classList.add('matched'); b.classList.add('matched');
+                    memMatched.push(a, b);
+                    memFlipped = [];
+                } else {
+                    setTimeout(() => {
+                        a.textContent = '؟'; b.textContent = '؟';
+                        a.classList.remove('flipped'); b.classList.remove('flipped');
+                        memFlipped = [];
+                    }, 600);
+                }
+            }
+        }
+
+        let board2048 = [], score2048 = 0;
+        function init2048Game() {
+            board2048 = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+            score2048 = 0;
+            addTile2048(); addTile2048();
+            render2048();
+        }
+        function addTile2048() {
+            const empty = [];
+            for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (!board2048[r][c]) empty.push([r, c]);
+            if (!empty.length) return;
+            const [r, c] = empty[Math.floor(Math.random() * empty.length)];
+            board2048[r][c] = Math.random() < 0.9 ? 2 : 4;
+        }
+        function slideLine(line) {
+            const arr = line.filter(v => v);
+            for (let i = 0; i < arr.length - 1; i++) {
+                if (arr[i] === arr[i + 1]) {
+                    arr[i] *= 2;
+                    score2048 += arr[i];
+                    arr[i + 1] = 0;
+                }
+            }
+            const res = arr.filter(v => v);
+            while (res.length < 4) res.push(0);
+            return res;
+        }
+        function move2048(dir) {
+            const prev = JSON.stringify(board2048);
+            if (dir === 'left') {
+                board2048 = board2048.map(slideLine);
+            } else if (dir === 'right') {
+                board2048 = board2048.map(r => slideLine([...r].reverse()).reverse());
+            } else if (dir === 'up') {
+                for (let c = 0; c < 4; c++) {
+                    const col = slideLine([0, 1, 2, 3].map(r => board2048[r][c]));
+                    for (let r = 0; r < 4; r++) board2048[r][c] = col[r];
+                }
+            } else if (dir === 'down') {
+                for (let c = 0; c < 4; c++) {
+                    const col = slideLine([3, 2, 1, 0].map(r => board2048[r][c])).reverse();
+                    for (let r = 0; r < 4; r++) board2048[r][c] = col[r];
+                }
+            }
+            if (JSON.stringify(board2048) !== prev) {
+                addTile2048();
+                render2048();
+            }
+        }
+        function render2048() {
+            document.getElementById('g2048Score').textContent = 'خاڵ: ' + score2048;
+            const el = document.getElementById('g2048Board');
+            el.innerHTML = board2048.flat().map(v => `<div class="g2048-cell" data-v="${v}">${v || ''}</div>`).join('');
+        }
+
+        function setTodayDate() {
+            const d = new Date();
+            document.getElementById('todayDate').textContent = d.toLocaleDateString('en-CA');
+            document.getElementById('txDate').value = d.toISOString().slice(0, 10);
+            document.getElementById('debtDate').value = d.toISOString().slice(0, 10);
+        }
+
+        loadState();
+        setTodayDate();
+        render();
+        initMemoryGame();
+        init2048Game();
+        fetchGoldOunce();
+        fetchErbilRates(false);
+
+        if (state.pin) {
+            pinMode = 'unlock';
+            pinBuffer = '';
+            document.getElementById('pinCancelBtn').style.display = 'none';
+            document.getElementById('pinOverlay').style.display = 'flex';
+            renderPinDots();
+        }
+
+        setInterval(() => playAlafasyZikr(false), 180000);
+        setInterval(fetchGoldOunce, 10000);
+        setInterval(() => fetchErbilRates(false), 60000);
+
+        setInterval(() => {
+            const now = new Date();
+            if (now.getHours() === 9 && now.getMinutes() === 30 && now.getSeconds() === 0) {
+                const openTasks = state.tasks.filter(t => !t.done);
+                if (openTasks.length) {
+                    const msg = openTasks.map(t => t.title).join('، ');
+                    document.getElementById('toastTaskTitle').textContent = msg;
+                    document.getElementById('taskAlertToast').style.display = 'flex';
+                    pushAlert('ئەرکەکانی سەعات ٩:٣٠', msg, true);
+                }
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
