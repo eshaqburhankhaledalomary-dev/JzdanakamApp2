@@ -13,167 +13,100 @@
         (function generateAppIcon() {
             try {
                 const c = document.createElement('canvas');
-                c.width = 512;
-                c.height = 512;
+                c.width = 1024;
+                c.height = 1024;
                 const ctx = c.getContext('2d');
 
-                const bg = ctx.createLinearGradient(0, 0, 512, 512);
-                bg.addColorStop(0, '#1d4ed8');
-                bg.addColorStop(0.55, '#4f46e5');
-                bg.addColorStop(1, '#6d28d9');
+                const bg = ctx.createLinearGradient(0, 0, 1024, 1024);
+                bg.addColorStop(0, '#0f2033');
+                bg.addColorStop(0.55, '#091322');
+                bg.addColorStop(1, '#050b14');
                 ctx.fillStyle = bg;
-                ctx.fillRect(0, 0, 512, 512);
+                ctx.fillRect(0, 0, 1024, 1024);
 
-                const glow = ctx.createRadialGradient(256, 256, 20, 256, 256, 250);
-                glow.addColorStop(0, 'rgba(99, 102, 241, 0.55)');
-                glow.addColorStop(1, 'rgba(30, 27, 75, 0)');
+                const glow = ctx.createRadialGradient(512, 480, 40, 512, 480, 440);
+                glow.addColorStop(0, 'rgba(37, 99, 235, 0.25)');
+                glow.addColorStop(1, 'rgba(5, 11, 20, 0)');
                 ctx.fillStyle = glow;
-                ctx.fillRect(0, 0, 512, 512);
+                ctx.fillRect(0, 0, 1024, 1024);
 
-                ctx.fillStyle = '#e0e7ff';
-                ctx.beginPath();
-                ctx.arc(112, 200, 5, 0, Math.PI * 2);
-                ctx.arc(395, 108, 7, 0, Math.PI * 2);
-                ctx.arc(418, 224, 4, 0, Math.PI * 2);
-                ctx.fill();
+                function drawCard(x, y, w, h, angleDeg, c1, c2, chipColor) {
+                    ctx.save();
+                    ctx.translate(x + w / 2, y + h / 2);
+                    ctx.rotate((angleDeg * Math.PI) / 180);
+                    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+                    ctx.shadowBlur = 24;
+                    ctx.shadowOffsetY = 8;
+                    const grad = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+                    grad.addColorStop(0, c1);
+                    grad.addColorStop(1, c2);
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.roundRect(-w / 2, -h / 2, w, h, 34);
+                    ctx.fill();
 
-                ctx.save();
-                ctx.shadowColor = 'rgba(0,0,0,0.35)';
-                ctx.shadowBlur = 14;
-                const c1 = ctx.createRadialGradient(275, 118, 8, 285, 130, 54);
-                c1.addColorStop(0, '#fef08a');
-                c1.addColorStop(0.65, '#f59e0b');
-                c1.addColorStop(1, '#b45309');
-                ctx.fillStyle = c1;
-                ctx.beginPath();
-                ctx.arc(285, 130, 52, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.strokeStyle = '#fde68a';
-                ctx.lineWidth = 4;
-                ctx.stroke();
-                ctx.restore();
+                    ctx.fillStyle = chipColor;
+                    ctx.beginPath();
+                    ctx.roundRect(w / 2 - 145, -h / 2 + 48, 86, 62, 12);
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(w / 2 - 125, -h / 2 + 62, 46, 34);
+                    ctx.restore();
+                }
 
-                ctx.save();
-                ctx.fillStyle = '#38bdf8';
-                ctx.beginPath();
-                ctx.roundRect(235, 132, 138, 74, 12);
-                ctx.fill();
-                ctx.restore();
-
-                ctx.save();
-                ctx.shadowColor = 'rgba(56, 189, 248, 0.65)';
-                ctx.shadowBlur = 22;
-                ctx.beginPath();
-                ctx.moveTo(182, 148);
-                ctx.lineTo(246, 148);
-                ctx.lineTo(270, 174);
-                ctx.lineTo(214, 228);
-                ctx.lineTo(158, 174);
-                ctx.closePath();
-                const dGrad = ctx.createLinearGradient(158, 148, 270, 228);
-                dGrad.addColorStop(0, '#e0f2fe');
-                dGrad.addColorStop(0.5, '#7dd3fc');
-                dGrad.addColorStop(1, '#c084fc');
-                ctx.fillStyle = dGrad;
-                ctx.fill();
-                ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = 3;
-                ctx.stroke();
-                ctx.restore();
+                drawCard(250, 145, 520, 320, -14, '#e6b85c', '#9e6b20', '#f7d683');
+                drawCard(265, 210, 520, 320, -4, '#3b82f6', '#1d4ed8', '#93c5fd');
+                drawCard(275, 275, 520, 320, 6, '#2dd4bf', '#0d9488', '#99f6e4');
 
                 ctx.save();
-                ctx.shadowColor = 'rgba(15, 23, 42, 0.5)';
-                ctx.shadowBlur = 22;
-                ctx.shadowOffsetY = 10;
-                const wGrad = ctx.createLinearGradient(125, 185, 385, 395);
-                wGrad.addColorStop(0, '#3b82f6');
-                wGrad.addColorStop(0.55, '#4f46e5');
-                wGrad.addColorStop(1, '#7e22ce');
+                ctx.shadowColor = 'rgba(0,0,0,0.65)';
+                ctx.shadowBlur = 32;
+                ctx.shadowOffsetY = 18;
+                const wGrad = ctx.createLinearGradient(170, 390, 820, 840);
+                wGrad.addColorStop(0, '#2c537e');
+                wGrad.addColorStop(0.55, '#1b3658');
+                wGrad.addColorStop(1, '#10223b');
                 ctx.fillStyle = wGrad;
                 ctx.beginPath();
-                ctx.roundRect(126, 186, 254, 206, 36);
+                ctx.roundRect(175, 405, 630, 430, 64);
                 ctx.fill();
-                ctx.strokeStyle = 'rgba(224, 231, 255, 0.55)';
-                ctx.lineWidth = 3;
-                ctx.stroke();
 
-                ctx.setLineDash([8, 8]);
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = 'rgba(235, 195, 115, 0.55)';
+                ctx.lineWidth = 4;
+                ctx.setLineDash([12, 10]);
                 ctx.beginPath();
-                ctx.roundRect(138, 198, 230, 182, 28);
+                ctx.roundRect(197, 427, 586, 386, 50);
                 ctx.stroke();
                 ctx.setLineDash([]);
 
-                ctx.fillStyle = '#5b21b6';
+                ctx.fillStyle = '#172e4c';
                 ctx.beginPath();
-                ctx.roundRect(334, 256, 66, 62, 24);
+                ctx.roundRect(655, 545, 185, 150, 44);
                 ctx.fill();
-                ctx.strokeStyle = 'rgba(224, 231, 255, 0.55)';
+                ctx.strokeStyle = 'rgba(235, 195, 115, 0.45)';
                 ctx.lineWidth = 3;
                 ctx.stroke();
 
-                const knobGrad = ctx.createRadialGradient(358, 282, 3, 362, 287, 16);
-                knobGrad.addColorStop(0, '#f5d0fe');
-                knobGrad.addColorStop(0.6, '#818cf8');
-                knobGrad.addColorStop(1, '#1e1b4b');
-                ctx.fillStyle = knobGrad;
+                const btnGrad = ctx.createRadialGradient(712, 612, 6, 720, 620, 34);
+                btnGrad.addColorStop(0, '#fde68a');
+                btnGrad.addColorStop(0.65, '#d97706');
+                btnGrad.addColorStop(1, '#78350f');
+                ctx.fillStyle = btnGrad;
                 ctx.beginPath();
-                ctx.arc(362, 287, 15, 0, Math.PI * 2);
+                ctx.arc(720, 620, 32, 0, Math.PI * 2);
                 ctx.fill();
-                ctx.restore();
 
-                ctx.save();
-                ctx.shadowColor = 'rgba(0,0,0,0.35)';
-                ctx.shadowBlur = 12;
-                const c2 = ctx.createRadialGradient(288, 184, 6, 298, 196, 46);
-                c2.addColorStop(0, '#fef08a');
-                c2.addColorStop(0.65, '#f59e0b');
-                c2.addColorStop(1, '#b45309');
-                ctx.fillStyle = c2;
+                ctx.strokeStyle = '#e5b55c';
+                ctx.lineWidth = 10;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
                 ctx.beginPath();
-                ctx.arc(298, 196, 45, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.strokeStyle = '#fde68a';
-                ctx.lineWidth = 3.5;
+                ctx.moveTo(735, 695);
+                ctx.lineTo(735, 745);
+                ctx.quadraticCurveTo(735, 772, 708, 772);
+                ctx.lineTo(682, 772);
                 ctx.stroke();
-                ctx.restore();
-
-                const beads = [
-                    [110, 256], [104, 278], [106, 300], [116, 320], [134, 336],
-                    [156, 344], [180, 344], [204, 338], [226, 326], [246, 310],
-                    [264, 290], [280, 268], [294, 244], [308, 222], [322, 206]
-                ];
-                beads.forEach(([bx, by], idx) => {
-                    const rad = idx >= 11 ? 10 : 12.5;
-                    const bGrad = ctx.createRadialGradient(bx - 3, by - 3, 1.5, bx, by, rad);
-                    bGrad.addColorStop(0, '#fef08a');
-                    bGrad.addColorStop(0.6, '#d97706');
-                    bGrad.addColorStop(1, '#78350f');
-                    ctx.save();
-                    ctx.shadowColor = 'rgba(0,0,0,0.4)';
-                    ctx.shadowBlur = 7;
-                    ctx.fillStyle = bGrad;
-                    ctx.beginPath();
-                    ctx.arc(bx, by, rad, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-                });
-
-                ctx.save();
-                ctx.fillStyle = '#38bdf8';
-                ctx.beginPath();
-                ctx.roundRect(236, 318, 18, 12, 4);
-                ctx.fill();
-
-                ctx.fillStyle = '#eab308';
-                ctx.beginPath();
-                ctx.moveTo(234, 330);
-                ctx.lineTo(256, 330);
-                ctx.lineTo(246, 392);
-                ctx.lineTo(222, 386);
-                ctx.closePath();
-                ctx.fill();
                 ctx.restore();
 
                 const dataUrl = c.toDataURL('image/png');
@@ -613,8 +546,8 @@
             border-color: rgba(56, 189, 248, 0.55);
         }
 
-        .gold-live-banner.up-glow { border-color: #10b981; background: rgba(16, 185, 129, 0.25); }
-        .gold-live-banner.down-glow { border-color: #f43f5e; background: rgba(244, 63, 94, 0.25); }
+        .gold-live-banner.up-glow, .erbil-usd-banner.up-glow { border-color: #10b981; background: rgba(16, 185, 129, 0.25); }
+        .gold-live-banner.down-glow, .erbil-usd-banner.down-glow { border-color: #f43f5e; background: rgba(244, 63, 94, 0.25); }
 
         .gold-title-side { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; color: #fef3c7; white-space: nowrap; }
         .live-dot { display: inline-block; width: 7px; height: 7px; background: #34d399; border-radius: 50%; box-shadow: 0 0 6px #34d399; animation: pulse 1s infinite; flex-shrink: 0; }
@@ -1305,10 +1238,10 @@
                 </div>
             </div>
 
-            <div class="erbil-usd-banner" onclick="editErbilManualOrSync()">
+            <div class="erbil-usd-banner" id="fxBanner" onclick="editErbilManualOrSync()">
                 <div class="gold-title-side" style="color:#e0f2fe;">
                     <span class="live-dot" style="background:#38bdf8; box-shadow:0 0 6px #38bdf8;"></span>
-                    <span>💵 هەولێر ($100):</span>
+                    <span>💵 $100:</span>
                 </div>
                 <div class="erbil-pills">
                     <span class="erbil-pill buy" id="topErbilBuy">کڕین: ...</span>
@@ -1531,7 +1464,7 @@
         <div id="view-reports" class="view">
             <div class="card">
                 <div class="card-header">
-                    <span><span class="live-dot"></span>نرخی دراوەکان - بازاڕی هەولێر</span>
+                    <span><span class="live-dot"></span>نرخی دراوەکان</span>
                     <button class="btn-outline-mini" style="flex:none; padding:5px 9px; font-size:11px; direction:ltr;" id="erbilUpdateTime" onclick="fetchErbilRates(true)">🔄 LIVE</button>
                 </div>
                 <div class="fx-table-header">
@@ -1649,6 +1582,8 @@
         const STORAGE_KEY = 'jzdanakam_pro_v5';
         const NTFY_SERVER = 'https://ntfy.sh';
         const NTFY_TOPICS = ['Jzdanakam_eshaq_2001', 'jzdanakam_eshar_9821'];
+        const EXCHANGE_RATES_URL = 'https://qamaralfajr.com/production/exchange_rates.php';
+        const FX_POLL_MS = 2000;
 
         const ZIKRS = [
             { text: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ' },
@@ -1659,14 +1594,14 @@
             { text: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ' }
         ];
 
-        const ERBIL_CURRENCIES = [
-            { code: 'USD', name: 'دۆلاری ئەمریکی ($100)', flag: '🇺🇸', ratePerUsd: 1 },
-            { code: 'EUR', name: 'یۆرۆ (€100)', flag: '🇪🇺', ratePerUsd: 0.92 },
-            { code: 'GBP', name: 'پاوەندی بەریتانی (£100)', flag: '🇬🇧', ratePerUsd: 0.79 },
-            { code: 'SAR', name: 'ڕیاڵی سعودی (100)', flag: '🇸🇦', ratePerUsd: 3.75 },
-            { code: 'AED', name: 'درهەمی ئیماراتی (100)', flag: '🇦🇪', ratePerUsd: 3.67 },
-            { code: 'TRY', name: 'لیرەی تورکی (100)', flag: '🇹🇷', ratePerUsd: 34.5 },
-            { code: 'IRR', name: 'تمەنی ئێرانی (100,000)', flag: '🇮🇷', ratePerUsd: 68000 }
+        const FX_CURRENCIES = [
+            { code: 'USD', name: '$100', flag: '🇺🇸', ratePerUsd: 1 },
+            { code: 'EUR', name: '€100', flag: '🇪🇺', ratePerUsd: 0.92 },
+            { code: 'GBP', name: '£100', flag: '🇬🇧', ratePerUsd: 0.79 },
+            { code: 'SAR', name: 'SAR 100', flag: '🇸🇦', ratePerUsd: 3.75 },
+            { code: 'AED', name: 'AED 100', flag: '🇦🇪', ratePerUsd: 3.67 },
+            { code: 'TRY', name: 'TRY 100', flag: '🇹🇷', ratePerUsd: 34.5 },
+            { code: 'IRR', name: 'IRR 100,000', flag: '🇮🇷', ratePerUsd: 68000 }
         ];
 
         let state = {
@@ -1679,8 +1614,9 @@
             tasbihPos: null,
             zikr3MinNotif: false,
             soundEnabled: true,
-            erbilUsdBuy: 150250,
-            erbilUsdSell: 150500
+            erbilUsdBuy: 167950,
+            erbilUsdSell: 168100,
+            erbilCustom: false
         };
 
         let currentCashType = 'expense';
@@ -1694,6 +1630,9 @@
         let editingTaskId = null;
         let zikrIdx = 0;
         let lastGoldPrice = null;
+        let lastFxBuy = null;
+        let lastFxSell = null;
+        let fxInFlight = false;
         let audioCtx = null;
 
         function convertToEnglishDigits(str) {
@@ -2333,40 +2272,131 @@
         }
 
         function editErbilManualOrSync() {
-            const buyVal = prompt('نرخی کڕینی $100 بە دینار (IQD) لە هەولێر:', state.erbilUsdBuy);
+            const buyVal = prompt('نرخی کڕین ($100):', state.erbilUsdBuy);
             if (buyVal === null) return;
-            const sellVal = prompt('نرخی فرۆشتنی $100 بە دینار (IQD) لە هەولێر:', state.erbilUsdSell);
+            const sellVal = prompt('نرخی فرۆشتن ($100):', state.erbilUsdSell);
             if (sellVal === null) return;
             const b = parseNum(buyVal);
             const s = parseNum(sellVal);
             if (b > 0) state.erbilUsdBuy = b;
             if (s > 0) state.erbilUsdSell = s;
+            state.erbilCustom = true;
             saveState();
+            updateFxDisplay(new Date().toLocaleTimeString('en-US', { hour12: false }));
         }
 
         function renderErbilRatesTable() {
             const listEl = document.getElementById('erbilRatesList');
             if (!listEl) return;
-            const base100Buy = state.erbilUsdBuy || 150250;
-            const base100Sell = state.erbilUsdSell || 150500;
-            listEl.innerHTML = ERBIL_CURRENCIES.map(c => {
+            const base100Buy = Number(state.erbilUsdBuy) || 167950;
+            const base100Sell = Number(state.erbilUsdSell) || 168100;
+            const usdPer100 = (base100Buy + base100Sell) / 2;
+
+            listEl.innerHTML = FX_CURRENCIES.map(c => {
                 if (c.code === 'USD') {
                     return `<div class="fx-row"><div class="fx-curr"><span>${c.flag}</span><span>${c.name}</span></div><div class="fx-val buy">${fmtIQD(base100Buy)}</div><div class="fx-val sell">${fmtIQD(base100Sell)}</div></div>`;
                 }
                 if (c.code === 'IRR') {
-                    const b = Math.round((base100Buy / 68000) * 1000);
-                    const s = Math.round((base100Sell / 68000) * 1000);
+                    const b = Math.round((base100Buy / (usdPer100 * 0.45)) * 1000);
+                    const s = Math.round((base100Sell / (usdPer100 * 0.45)) * 1000);
                     return `<div class="fx-row"><div class="fx-curr"><span>${c.flag}</span><span>${c.name}</span></div><div class="fx-val buy">${fmtIQD(b)}</div><div class="fx-val sell">${fmtIQD(s)}</div></div>`;
                 }
-                const b = Math.round((base100Buy / c.ratePerUsd));
-                const s = Math.round((base100Sell / c.ratePerUsd));
+                const b = Math.round(base100Buy / c.ratePerUsd);
+                const s = Math.round(base100Sell / c.ratePerUsd);
                 return `<div class="fx-row"><div class="fx-curr"><span>${c.flag}</span><span>${c.name}</span></div><div class="fx-val buy">${fmtIQD(b)}</div><div class="fx-val sell">${fmtIQD(s)}</div></div>`;
             }).join('');
         }
 
+        function updateFxDisplay(timeStr) {
+            const buy = Number(state.erbilUsdBuy) || 167950;
+            const sell = Number(state.erbilUsdSell) || 168100;
+
+            document.getElementById('topErbilBuy').textContent = 'کڕین: ' + fmtIQD(buy);
+            document.getElementById('topErbilSell').textContent = 'فرۆشتن: ' + fmtIQD(sell);
+            document.getElementById('erbilUpdateTime').textContent = '🔄 ' + timeStr;
+
+            const banner = document.getElementById('fxBanner');
+            if (banner && (lastFxBuy !== null || lastFxSell !== null)) {
+                if (buy > (lastFxBuy ?? buy) || sell > (lastFxSell ?? sell)) {
+                    banner.classList.remove('down-glow');
+                    banner.classList.add('up-glow');
+                    setTimeout(() => banner.classList.remove('up-glow'), 900);
+                } else if (buy < (lastFxBuy ?? buy) || sell < (lastFxSell ?? sell)) {
+                    banner.classList.remove('up-glow');
+                    banner.classList.add('down-glow');
+                    setTimeout(() => banner.classList.remove('down-glow'), 900);
+                }
+            }
+            lastFxBuy = buy;
+            lastFxSell = sell;
+            renderErbilRatesTable();
+        }
+
+        function extractBuySellFromPayload(rawText) {
+            const cleanText = convertToEnglishDigits(String(rawText || ''));
+            try {
+                const json = JSON.parse(cleanText);
+                const flat = JSON.stringify(json);
+                const nums = flat.match(/\d{3}(?:,\d{3})*(?:\.\d+)?|\d{6}(?:\.\d+)?/g) || [];
+                const parsed = nums.map(n => parseNum(n)).filter(n => n >= 100000 && n <= 250000);
+                if (parsed.length >= 2) return { buy: parsed[0], sell: parsed[1] };
+                if (parsed.length === 1) return { buy: parsed[0], sell: parsed[0] };
+            } catch (e) {}
+
+            const textOnly = cleanText
+                .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+                .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+                .replace(/<[^>]+>/g, ' ')
+                .replace(/\s+/g, ' ');
+
+            const matches = textOnly.match(/\d{3},\d{3}(?:\.\d+)?|\d{6}(?:\.\d+)?/g) || [];
+            const nums = matches.map(n => parseNum(n)).filter(n => n >= 100000 && n <= 250000);
+            if (nums.length >= 2) {
+                return { buy: nums[0], sell: nums[1] };
+            }
+            if (nums.length === 1) {
+                return { buy: nums[0], sell: nums[0] };
+            }
+            return null;
+        }
+
+        async function fetchErbilRates(manual = false) {
+            if (fxInFlight) return;
+            fxInFlight = true;
+            const nowStr = new Date().toLocaleTimeString('en-US', { hour12: false });
+
+            try {
+                const sep = EXCHANGE_RATES_URL.includes('?') ? '&' : '?';
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 3500);
+                const res = await fetch(`${EXCHANGE_RATES_URL}${sep}_t=${Date.now()}`, {
+                    cache: 'no-store',
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+
+                if (res.ok) {
+                    const rawText = await res.text();
+                    const found = extractBuySellFromPayload(rawText);
+                    if (found && found.buy > 0 && found.sell > 0) {
+                        const changed = found.buy !== state.erbilUsdBuy || found.sell !== state.erbilUsdSell;
+                        state.erbilUsdBuy = found.buy;
+                        state.erbilUsdSell = found.sell;
+                        state.erbilCustom = false;
+                        if (changed) {
+                            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                        }
+                    }
+                }
+            } catch (e) {}
+
+            updateFxDisplay(nowStr);
+            fxInFlight = false;
+        }
+
         async function fetchGoldOunce() {
             try {
-                const res = await fetch('https://api.gold-api.com/price/XAU');
+                const res = await fetch(`https://api.gold-api.com/price/XAU?_t=${Date.now()}`, { cache: 'no-store' });
                 if (!res.ok) throw new Error('gold');
                 const data = await res.json();
                 const price = Number(data.price);
@@ -2398,26 +2428,6 @@
                 document.getElementById('topGoldOz').textContent = '$2,650.00';
                 document.getElementById('repGoldOz').textContent = '$2,650.00';
             }
-        }
-
-        async function fetchErbilRates(manual = false) {
-            try {
-                const res = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data && data.rates && data.rates.IQD) {
-                        const mid = Math.round(data.rates.IQD * 100);
-                        if (!manual && !state.erbilCustom) {
-                            state.erbilUsdBuy = mid - 125;
-                            state.erbilUsdSell = mid + 125;
-                        }
-                    }
-                }
-            } catch (e) {}
-            document.getElementById('topErbilBuy').textContent = 'کڕین: ' + fmtIQD(state.erbilUsdBuy);
-            document.getElementById('topErbilSell').textContent = 'فرۆشتن: ' + fmtIQD(state.erbilUsdSell);
-            document.getElementById('erbilUpdateTime').textContent = '🔄 ' + new Date().toLocaleTimeString('en-US', { hour12: false });
-            renderErbilRatesTable();
         }
 
         function render() {
@@ -2800,9 +2810,13 @@
             renderPinDots();
         }
 
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) fetchErbilRates(false);
+        });
+
         setInterval(() => playAlafasyZikr(false), 180000);
         setInterval(fetchGoldOunce, 10000);
-        setInterval(() => fetchErbilRates(false), 60000);
+        setInterval(() => fetchErbilRates(false), FX_POLL_MS);
 
         setInterval(() => {
             const now = new Date();
