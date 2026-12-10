@@ -1588,6 +1588,11 @@
         const EXCHANGE_RATES_URL = 'https://qamaralfajr.com/production/exchange_rates.php';
         const FX_POLL_MS = 2000;
 
+        const FX_PROXY_URLS = [
+            url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+            url => `https://corsproxy.io/?${encodeURIComponent(url)}`
+        ];
+
         const ZIKRS = [
             { text: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ' },
             { text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ' },
@@ -1636,7 +1641,21 @@
         let lastFxBuy = null;
         let lastFxSell = null;
         let fxInFlight = false;
+        let lastKnownLocalDate = '';
         let audioCtx = null;
+
+        function getLocalDateISO(dateObj = new Date()) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function getLocalMonthDay(dateObj = new Date()) {
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${m}-${d}`;
+        }
 
         function convertToEnglishDigits(str) {
             if (typeof str !== 'string') str = String(str ?? '');
@@ -1961,7 +1980,7 @@
             const amt = parseNum(document.getElementById('amount').value);
             const currency = document.getElementById('currency').value;
             const title = convertToEnglishDigits(document.getElementById('title').value).trim() || (currentCashType === 'expense' ? 'خەرجی' : 'داهات');
-            const date = document.getElementById('txDate').value || new Date().toISOString().slice(0, 10);
+            const date = document.getElementById('txDate').value || getLocalDateISO();
             const note = convertToEnglishDigits(document.getElementById('note').value).trim();
 
             if (amt <= 0) return alert('تکایە بڕێکی دروستی پارە بنووسە.');
@@ -1995,7 +2014,7 @@
             const amt = parseNum(document.getElementById('debtAmount').value);
             const currency = document.getElementById('debtCurrency').value;
             const person = convertToEnglishDigits(document.getElementById('debtPerson').value).trim();
-            const date = document.getElementById('debtDate').value || new Date().toISOString().slice(0, 10);
+            const date = document.getElementById('debtDate').value || getLocalDateISO();
             const note = convertToEnglishDigits(document.getElementById('debtNote').value).trim();
 
             if (!person) return alert('ناوی کەسەکە بنووسە.');
@@ -2024,7 +2043,7 @@
             const tx = state.transactions.find(t => t.id === id);
             if (!tx) return;
             tx.settled = true;
-            tx.settledDate = new Date().toISOString().slice(0, 10);
+            tx.settledDate = getLocalDateISO();
             saveState();
         }
 
@@ -2049,7 +2068,7 @@
             document.getElementById('editAmount').value = tx.currency === 'USD' ? Number(tx.amount).toLocaleString('en-US') : fmtIQD(tx.amount);
             document.getElementById('editCurrency').value = tx.currency || 'IQD';
             document.getElementById('editTitle').value = tx.title || '';
-            document.getElementById('editDate').value = tx.date || '';
+            document.getElementById('editDate').value = tx.date || getLocalDateISO();
             document.getElementById('editNote').value = tx.note || '';
             onEditTypeChange();
             document.getElementById('editModal').style.display = 'flex';
@@ -2133,7 +2152,7 @@
                 title,
                 prio,
                 done: false,
-                date: new Date().toISOString().slice(0, 10)
+                date: getLocalDateISO()
             });
             document.getElementById('taskInput').value = '';
             saveState();
@@ -2163,7 +2182,7 @@
             editingTaskId = id;
             document.getElementById('editTaskTitle').value = t.title;
             document.getElementById('editTaskPrio').value = t.prio || 'normal';
-            document.getElementById('editTaskDate').value = t.date || new Date().toISOString().slice(0, 10);
+            document.getElementById('editTaskDate').value = t.date || getLocalDateISO();
             document.getElementById('editTaskModal').style.display = 'flex';
         }
 
@@ -2193,14 +2212,15 @@
         }
 
         function setupDaily930AMCalendar() {
+            const isoNow = getLocalDateISO().replace(/-/g, '');
             const ics = [
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
                 'PRODID:-//Jzdanakam//DailyTask//EN',
                 'BEGIN:VEVENT',
                 'UID:jzdanakam-daily-930@local',
-                'DTSTAMP:20261210T063000Z',
-                'DTSTART:20261211T093000',
+                `DTSTAMP:${isoNow}T063000Z`,
+                `DTSTART:${isoNow}T093000`,
                 'RRULE:FREQ=DAILY',
                 'SUMMARY:Jzdanakam - ئەرکەکانی ڕۆژانە (9:30)',
                 'DESCRIPTION:پشکنینی ئەرکەکانی ڕۆژانە لە ئەپی Jzdanakam',
@@ -2363,24 +2383,34 @@
             return null;
         }
 
+        async function tryFetchRawText(targetUrl) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 3500);
+            try {
+                const res = await fetch(targetUrl, { cache: 'no-store', signal: controller.signal });
+                clearTimeout(timer);
+                if (!res.ok) return null;
+                return await res.text();
+            } catch (e) {
+                clearTimeout(timer);
+                return null;
+            }
+        }
+
         async function fetchErbilRates(manual = false) {
             if (fxInFlight) return { ok: false, reason: 'in_flight' };
             fxInFlight = true;
             const nowStr = new Date().toLocaleTimeString('en-US', { hour12: false });
-            let statusInfo = { ok: false, reason: 'error' };
+            let statusInfo = { ok: false, reason: 'cors_or_network' };
 
             try {
                 const sep = EXCHANGE_RATES_URL.includes('?') ? '&' : '?';
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 3500);
-                const res = await fetch(`${EXCHANGE_RATES_URL}${sep}_t=${Date.now()}`, {
-                    cache: 'no-store',
-                    signal: controller.signal
-                });
-                clearTimeout(timeoutId);
+                const directUrl = `${EXCHANGE_RATES_URL}${sep}_t=${Date.now()}`;
+                const candidates = [directUrl, ...FX_PROXY_URLS.map(fn => fn(directUrl))];
 
-                if (res.ok) {
-                    const rawText = await res.text();
+                for (const cand of candidates) {
+                    const rawText = await tryFetchRawText(cand);
+                    if (!rawText) continue;
                     const found = extractBuySellFromPayload(rawText);
                     if (found && found.buy > 0 && found.sell > 0) {
                         const changed = found.buy !== state.erbilUsdBuy || found.sell !== state.erbilUsdSell;
@@ -2391,14 +2421,11 @@
                             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
                         }
                         statusInfo = { ok: true, found };
-                    } else {
-                        statusInfo = { ok: false, reason: 'no_rate_parsed', sample: rawText.slice(0, 120) };
+                        break;
                     }
-                } else {
-                    statusInfo = { ok: false, reason: 'http_' + res.status };
                 }
             } catch (e) {
-                statusInfo = { ok: false, reason: e && e.name === 'AbortError' ? 'timeout' : 'cors_or_network' };
+                statusInfo = { ok: false, reason: 'cors_or_network' };
             }
 
             updateFxDisplay(nowStr);
@@ -2411,7 +2438,7 @@
             if (info.ok) {
                 alert(`پەیوەندی سەرکەوتوو بوو ✓\nکڕین: ${fmtIQD(info.found.buy)}\nفرۆشتن: ${fmtIQD(info.found.sell)}`);
             } else {
-                alert(`لینکەکە وەڵامی ڕاستەوخۆی نەدا (هۆکار: ${info.reason}).\nئەگەر لە وێبگەڕ دەکرێتەوە بەڵام لێرە نا، سێرڤەرەکە ڕێگریی CORSـی هەیە بۆ داواکاریی fetch لە WebView.`);
+                alert(`لینکەکە وەڵامی نەدا (هۆکار: ${info.reason}).\nئەگەر سێرڤەرەکە هێدەری CORS نەدات و پرۆکسییەکانیش وەڵام نەدەنەوە، نرخە پاشەکەوتکراوەکان دەمێننەوە.`);
             }
         }
 
@@ -2457,7 +2484,7 @@
             let balIQD = 0, balUSD = 0;
             let dGivenIQD = 0, dGivenUSD = 0, dTakenIQD = 0, dTakenUSD = 0;
             let monthExpIQD = 0;
-            const currentYM = new Date().toISOString().slice(0, 7);
+            const currentYM = getLocalDateISO().slice(0, 7);
             const catTotals = {};
 
             for (const tx of state.transactions) {
@@ -2808,15 +2835,30 @@
             el.innerHTML = board2048.flat().map(v => `<div class="g2048-cell" data-v="${v}">${v || ''}</div>`).join('');
         }
 
-        function setTodayDate() {
-            const d = new Date();
-            document.getElementById('todayDate').textContent = d.toISOString().slice(5, 10);
-            document.getElementById('txDate').value = d.toISOString().slice(0, 10);
-            document.getElementById('debtDate').value = d.toISOString().slice(0, 10);
+        function setTodayDate(forceUpdateInputs = false) {
+            const now = new Date();
+            const isoToday = getLocalDateISO(now);
+            const mdToday = getLocalMonthDay(now);
+
+            document.getElementById('todayDate').textContent = mdToday;
+
+            const txEl = document.getElementById('txDate');
+            const debtEl = document.getElementById('debtDate');
+            if (txEl && (forceUpdateInputs || !txEl.value || txEl.value === lastKnownLocalDate)) {
+                txEl.value = isoToday;
+            }
+            if (debtEl && (forceUpdateInputs || !debtEl.value || debtEl.value === lastKnownLocalDate)) {
+                debtEl.value = isoToday;
+            }
+
+            if (lastKnownLocalDate && lastKnownLocalDate !== isoToday) {
+                render();
+            }
+            lastKnownLocalDate = isoToday;
         }
 
         loadState();
-        setTodayDate();
+        setTodayDate(true);
         render();
         initMemoryGame();
         init2048Game();
@@ -2832,9 +2874,13 @@
         }
 
         document.addEventListener('visibilitychange', () => {
-            if (!document.hidden) fetchErbilRates(false);
+            if (!document.hidden) {
+                setTodayDate(false);
+                fetchErbilRates(false);
+            }
         });
 
+        setInterval(() => setTodayDate(false), 60000);
         setInterval(() => playAlafasyZikr(false), 180000);
         setInterval(fetchGoldOunce, 10000);
         setInterval(() => fetchErbilRates(false), FX_POLL_MS);
