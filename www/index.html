@@ -205,7 +205,7 @@
             --text-muted: #64748b;
             --border: rgba(203, 213, 225, 0.7);
             --nav-bg: rgba(255, 255, 255, 0.92);
-            --shadow: 0 10px 24px -6px rgba(124, 58, 237, 0.12);
+            --shadow: 0 12px 28px -6px rgba(124, 58, 237, 0.12);
         }
 
         body.dark {
@@ -220,7 +220,7 @@
             --success-bg: rgba(16, 185, 129, 0.2);
             --blue-bg: rgba(14, 165, 233, 0.2);
             --gold-bg: rgba(245, 158, 11, 0.2);
-            --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.6);
+            --shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.6);
         }
 
         * {
@@ -235,7 +235,9 @@
             background: var(--bg-body);
             background-attachment: fixed;
             color: var(--text-main);
-            padding-bottom: 92px;
+            font-size: 14px;
+            line-height: 1.45;
+            padding-bottom: 102px;
             user-select: none;
             -webkit-user-select: none;
             min-height: 100vh;
@@ -245,14 +247,14 @@
 
         #floatingTasbih {
             position: fixed;
-            bottom: 92px;
-            left: 12px;
-            width: 54px;
-            height: 54px;
+            bottom: 104px;
+            left: 14px;
+            width: 64px;
+            height: 64px;
             border-radius: 50%;
             background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #8b5cf6 100%);
             border: 2px solid #ffffff;
-            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.45), inset 0 2px 5px rgba(255,255,255,0.65);
+            box-shadow: 0 10px 24px rgba(236, 72, 153, 0.45), inset 0 2px 5px rgba(255,255,255,0.65);
             color: #ffffff;
             z-index: 9500;
             display: flex;
@@ -262,28 +264,28 @@
             cursor: grab;
             touch-action: none;
             text-shadow: 0 1px 2px rgba(0,0,0,0.35);
-            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            transition: transform 0.16s ease, box-shadow 0.2s ease;
         }
 
         #floatingTasbih.soft-tap {
             transform: scale(0.9);
-            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.8), 0 0 0 5px rgba(253, 224, 71, 0.25);
+            box-shadow: 0 4px 14px rgba(251, 191, 36, 0.8), 0 0 0 6px rgba(253, 224, 71, 0.25);
         }
 
-        .ft-count { font-size: 14px; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; pointer-events: none; }
-        .ft-lbl { font-size: 8px; font-weight: 800; margin-top: 1px; pointer-events: none; }
+        .ft-count { font-size: 16px; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; pointer-events: none; }
+        .ft-lbl { font-size: 9px; font-weight: 800; margin-top: 1px; pointer-events: none; }
 
         .ft-reset {
             position: absolute;
             top: -4px;
             right: -4px;
-            width: 19px;
-            height: 19px;
+            width: 21px;
+            height: 21px;
             border-radius: 50%;
             background: #0f172a;
             color: #fbbf24;
             border: 1.5px solid #fbbf24;
-            font-size: 9.5px;
+            font-size: 10.5px;
             font-weight: 900;
             display: flex;
             align-items: center;
@@ -295,16 +297,16 @@
         #taskAlertToast, #zikrToast {
             position: fixed;
             top: max(58px, calc(env(safe-area-inset-top) + 10px));
-            left: 12px;
-            right: 12px;
-            max-width: 520px;
+            left: 14px;
+            right: 14px;
+            max-width: 560px;
             margin: 0 auto;
             background: linear-gradient(135deg, #4f46e5 0%, #ec4899 100%);
             color: white;
             border: 2px solid #fde047;
-            border-radius: 16px;
-            padding: 10px 12px;
-            box-shadow: 0 14px 30px rgba(0,0,0,0.45);
+            border-radius: 18px;
+            padding: 12px 14px;
+            box-shadow: 0 16px 36px rgba(0,0,0,0.45);
             z-index: 10000;
             display: none;
             align-items: center;
@@ -331,7 +333,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            padding: 18px;
         }
 
         #pinOverlay {
@@ -348,10 +350,10 @@
             background: var(--card-bg);
             color: var(--text-main);
             width: 100%;
-            max-width: 380px;
-            border-radius: 22px;
-            padding: 16px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            max-width: 400px;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 22px 45px rgba(0,0,0,0.5);
             border: 1.5px solid #8b5cf6;
         }
 
@@ -359,48 +361,48 @@
             background: #ffffff;
             color: #0f172a;
             width: 100%;
-            max-width: 370px;
-            border-radius: 22px;
-            padding: 18px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            max-width: 390px;
+            border-radius: 24px;
+            padding: 22px;
+            box-shadow: 0 22px 45px rgba(0,0,0,0.5);
             border: 2px solid #7c3aed;
         }
 
         .receipt-head {
             text-align: center;
             border-bottom: 2px dashed #cbd5e1;
-            padding-bottom: 10px;
-            margin-bottom: 10px;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
         }
 
         .receipt-row {
             display: flex;
             justify-content: space-between;
-            padding: 6px 0;
-            font-size: 12px;
+            padding: 7px 0;
+            font-size: 13px;
             border-bottom: 1px solid #f1f5f9;
         }
 
-        .pin-dots { display: flex; gap: 12px; margin: 18px 0 26px 0; }
-        .pin-dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #fde047; transition: all 0.2s; }
+        .pin-dots { display: flex; gap: 14px; margin: 20px 0 28px 0; }
+        .pin-dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid #fde047; transition: all 0.2s; }
         .pin-dot.filled { background: #fde047; transform: scale(1.15); box-shadow: 0 0 10px rgba(253, 224, 71, 0.7); }
 
-        .keypad { display: grid; grid-template-columns: repeat(3, 62px); gap: 12px; direction: ltr; }
+        .keypad { display: grid; grid-template-columns: repeat(3, 68px); gap: 14px; direction: ltr; }
         .key-btn {
-            width: 62px; height: 62px; border-radius: 50%;
+            width: 68px; height: 68px; border-radius: 50%;
             border: 1px solid rgba(255,255,255,0.28);
             background: rgba(255,255,255,0.14); color: white;
-            font-size: 20px; font-weight: 800; cursor: pointer;
+            font-size: 22px; font-weight: 800; cursor: pointer;
             backdrop-filter: blur(8px);
         }
         .key-btn:active { background: rgba(255,255,255,0.32); transform: scale(0.94); }
 
         .hero-header {
             background: linear-gradient(135deg, #4c1d95 0%, #2563eb 38%, #0d9488 75%, #059669 100%);
-            padding: max(58px, calc(env(safe-area-inset-top) + 12px)) 12px 14px 12px;
-            border-bottom-left-radius: 26px;
-            border-bottom-right-radius: 26px;
-            box-shadow: 0 14px 30px -10px rgba(76, 29, 149, 0.45);
+            padding: max(58px, calc(env(safe-area-inset-top) + 12px)) 14px 16px 14px;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+            box-shadow: 0 16px 34px -10px rgba(76, 29, 149, 0.45);
             color: white;
             position: relative;
             overflow: hidden;
@@ -411,7 +413,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 9px;
+            margin-bottom: 10px;
             gap: 6px;
             position: relative;
             z-index: 2;
@@ -420,8 +422,8 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 14px;
+            gap: 7px;
+            font-size: 16px;
             font-weight: 900;
             letter-spacing: -0.2px;
             text-shadow: 0 2px 5px rgba(0,0,0,0.25);
@@ -431,30 +433,30 @@
 
         .brand-icon {
             background: linear-gradient(135deg, #fde047 0%, #f97316 50%, #ec4899 100%);
-            width: 26px;
-            height: 26px;
-            border-radius: 8px;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 13px;
-            box-shadow: 0 3px 8px rgba(236, 72, 153, 0.4);
+            font-size: 15px;
+            box-shadow: 0 3px 10px rgba(236, 72, 153, 0.4);
             flex-shrink: 0;
         }
 
-        .header-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+        .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
         .icon-pill {
             background: rgba(255, 255, 255, 0.16);
             border: 1px solid rgba(255, 255, 255, 0.28);
             color: white;
-            width: 26px;
-            height: 26px;
-            border-radius: 8px;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 11.5px;
+            font-size: 13px;
             cursor: pointer;
             backdrop-filter: blur(6px);
             padding: 0;
@@ -468,9 +470,9 @@
         .date-pill {
             background: rgba(15, 23, 42, 0.35);
             border: 1px solid rgba(255, 255, 255, 0.24);
-            padding: 4px 6px;
-            border-radius: 8px;
-            font-size: 9px;
+            padding: 5px 8px;
+            border-radius: 9px;
+            font-size: 10.5px;
             font-weight: 800;
             direction: ltr;
             color: #fef08a;
@@ -480,25 +482,25 @@
         .zikr-banner {
             background: linear-gradient(90deg, rgba(236, 72, 153, 0.24) 0%, rgba(250, 204, 21, 0.24) 50%, rgba(56, 189, 248, 0.24) 100%);
             border: 1px solid rgba(253, 224, 71, 0.48);
-            border-radius: 14px;
-            padding: 7px 9px;
+            border-radius: 15px;
+            padding: 9px 11px;
             text-align: center;
-            min-height: 42px;
+            min-height: 48px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            margin-bottom: 9px;
+            margin-bottom: 10px;
             position: relative;
             z-index: 2;
         }
 
         .zikr-text {
-            font-size: 12px;
+            font-size: 13.5px;
             font-weight: 800;
             color: #fef9c3;
-            line-height: 1.35;
+            line-height: 1.4;
             transition: opacity 0.6s ease, transform 0.6s ease;
             opacity: 1;
         }
@@ -509,21 +511,21 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            margin-top: 3px;
+            gap: 8px;
+            margin-top: 4px;
             flex-wrap: wrap;
         }
 
-        .zikr-sub { font-size: 9px; color: #bae6fd; font-weight: 700; }
+        .zikr-sub { font-size: 10.5px; color: #bae6fd; font-weight: 700; }
 
         .zikr-notif-pill {
             background: rgba(15, 23, 42, 0.45);
             border: 1px solid rgba(253, 224, 71, 0.5);
             color: #fde047;
-            font-size: 9px;
+            font-size: 10.5px;
             font-weight: 800;
-            padding: 2px 7px;
-            border-radius: 8px;
+            padding: 3px 9px;
+            border-radius: 9px;
             cursor: pointer;
         }
 
@@ -536,7 +538,7 @@
         .wallet-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 7px;
+            gap: 8px;
             position: relative;
             z-index: 2;
         }
@@ -544,24 +546,24 @@
         .wallet-box.iqd-card {
             background: linear-gradient(135deg, rgba(16, 185, 129, 0.35) 0%, rgba(6, 78, 59, 0.45) 100%);
             border: 1px solid rgba(52, 211, 153, 0.5);
-            border-radius: 14px;
-            padding: 8px 10px;
+            border-radius: 16px;
+            padding: 10px 12px;
             backdrop-filter: blur(12px);
         }
 
         .wallet-box.usd-card {
             background: linear-gradient(135deg, rgba(59, 130, 246, 0.35) 0%, rgba(91, 33, 182, 0.45) 100%);
             border: 1px solid rgba(147, 197, 253, 0.5);
-            border-radius: 14px;
-            padding: 8px 10px;
+            border-radius: 16px;
+            padding: 10px 12px;
             backdrop-filter: blur(12px);
         }
 
         .wallet-label {
-            font-size: 9.5px;
+            font-size: 11px;
             color: #f8fafc;
             font-weight: 700;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -570,14 +572,14 @@
         .wallet-badge {
             background: rgba(15, 23, 42, 0.4);
             color: #fde047;
-            padding: 1px 5px;
-            border-radius: 6px;
-            font-size: 8.5px;
+            padding: 2px 7px;
+            border-radius: 7px;
+            font-size: 10px;
             font-weight: 900;
         }
 
         .wallet-value {
-            font-size: 13.5px;
+            font-size: 16px;
             font-weight: 900;
             direction: ltr;
             text-align: right;
@@ -587,8 +589,8 @@
         .market-tickers {
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            margin-top: 7px;
+            gap: 7px;
+            margin-top: 8px;
             position: relative;
             z-index: 2;
         }
@@ -596,14 +598,14 @@
         .gold-live-banner, .erbil-usd-banner {
             background: linear-gradient(90deg, rgba(245, 158, 11, 0.28) 0%, rgba(15, 23, 42, 0.48) 100%);
             border: 1px solid rgba(251, 191, 36, 0.5);
-            border-radius: 12px;
-            padding: 6px 9px;
+            border-radius: 14px;
+            padding: 8px 11px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             transition: all 0.25s ease;
             cursor: pointer;
-            gap: 5px;
+            gap: 6px;
         }
 
         .erbil-usd-banner {
@@ -614,53 +616,53 @@
         .gold-live-banner.up-glow { border-color: #10b981; background: rgba(16, 185, 129, 0.25); }
         .gold-live-banner.down-glow { border-color: #f43f5e; background: rgba(244, 63, 94, 0.25); }
 
-        .gold-title-side { display: flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: #fef3c7; white-space: nowrap; }
-        .live-dot { display: inline-block; width: 6.5px; height: 6.5px; background: #34d399; border-radius: 50%; box-shadow: 0 0 6px #34d399; animation: pulse 1s infinite; flex-shrink: 0; }
+        .gold-title-side { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; color: #fef3c7; white-space: nowrap; }
+        .live-dot { display: inline-block; width: 7px; height: 7px; background: #34d399; border-radius: 50%; box-shadow: 0 0 6px #34d399; animation: pulse 1s infinite; flex-shrink: 0; }
 
         @keyframes pulse {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.35; transform: scale(0.85); }
         }
 
-        .gold-price-side { display: flex; align-items: center; gap: 4px; direction: ltr; }
-        .gold-oz-price { font-size: 12.5px; font-weight: 900; color: #fde047; font-variant-numeric: tabular-nums; }
+        .gold-price-side { display: flex; align-items: center; gap: 5px; direction: ltr; }
+        .gold-oz-price { font-size: 14px; font-weight: 900; color: #fde047; font-variant-numeric: tabular-nums; }
         .gold-oz-price.price-up { color: #34d399; }
         .gold-oz-price.price-down { color: #fb7185; }
-        .gold-delta-badge { font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 5px; display: none; }
+        .gold-delta-badge { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 6px; display: none; }
         .gold-delta-badge.up { display: inline-block; background: rgba(16, 185, 129, 0.3); color: #34d399; }
         .gold-delta-badge.down { display: inline-block; background: rgba(244, 63, 94, 0.3); color: #fb7185; }
 
-        .erbil-pills { display: flex; align-items: center; gap: 4px; direction: ltr; }
+        .erbil-pills { display: flex; align-items: center; gap: 5px; direction: ltr; }
         .erbil-pill {
-            font-size: 9.5px;
+            font-size: 11px;
             font-weight: 900;
-            padding: 2px 5px;
-            border-radius: 7px;
+            padding: 2px 7px;
+            border-radius: 8px;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
         }
         .erbil-pill.buy { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
         .erbil-pill.sell { background: rgba(244, 63, 94, 0.25); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.45); }
 
-        .container { max-width: 540px; margin: 0 auto; padding: 10px; }
+        .container { max-width: 580px; margin: 0 auto; padding: 12px; }
 
         .card {
             background: var(--card-bg);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border-radius: 18px;
-            padding: 12px;
-            margin-bottom: 10px;
+            border-radius: 22px;
+            padding: 15px;
+            margin-bottom: 12px;
             box-shadow: var(--shadow);
             border: 1px solid var(--border);
             transition: background 0.3s ease;
         }
 
         .card-header {
-            font-size: 12.5px;
+            font-size: 14.5px;
             font-weight: 900;
             color: var(--text-main);
-            margin-bottom: 9px;
+            margin-bottom: 11px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -670,34 +672,34 @@
         .fx-table-header {
             display: grid;
             grid-template-columns: 1.4fr 1fr 1fr;
-            padding: 5px 8px;
-            font-size: 10px;
+            padding: 6px 10px;
+            font-size: 11.5px;
             font-weight: 800;
             color: var(--text-muted);
             border-bottom: 1px solid var(--border);
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
         .fx-row {
             display: grid;
             grid-template-columns: 1.4fr 1fr 1fr;
             align-items: center;
-            padding: 6px 8px;
-            border-radius: 10px;
+            padding: 8px 10px;
+            border-radius: 12px;
             background: var(--input-bg);
             border: 1px solid var(--border);
-            margin-bottom: 4px;
-            font-size: 11px;
+            margin-bottom: 5px;
+            font-size: 12.5px;
             font-weight: 800;
         }
         .fx-row:last-child { margin-bottom: 0; }
-        .fx-curr { display: flex; align-items: center; gap: 5px; }
+        .fx-curr { display: flex; align-items: center; gap: 6px; }
         .fx-val {
             text-align: center;
             direction: ltr;
             font-variant-numeric: tabular-nums;
-            padding: 2px 5px;
-            border-radius: 7px;
-            font-size: 10.5px;
+            padding: 3px 7px;
+            border-radius: 8px;
+            font-size: 12px;
             font-weight: 900;
             margin: 0 2px;
         }
@@ -705,39 +707,39 @@
         .fx-val.sell { background: var(--blue-bg); color: var(--blue); }
 
         .budget-track {
-            height: 8px;
+            height: 10px;
             background: var(--input-bg);
-            border-radius: 7px;
+            border-radius: 8px;
             overflow: hidden;
-            margin: 7px 0 5px 0;
+            margin: 8px 0 6px 0;
             border: 1px solid var(--border);
         }
 
-        .budget-fill { height: 100%; background: linear-gradient(90deg, #10b981, #06b6d4, #6366f1); border-radius: 7px; transition: width 0.35s ease; }
+        .budget-fill { height: 100%; background: linear-gradient(90deg, #10b981, #06b6d4, #6366f1); border-radius: 8px; transition: width 0.35s ease; }
         .budget-fill.warn { background: linear-gradient(90deg, #f59e0b, #f97316); }
         .budget-fill.over { background: linear-gradient(90deg, #f43f5e, #e11d48); }
-        .budget-meta { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: var(--text-muted); }
+        .budget-meta { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
 
         .type-grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 7px;
-            margin-bottom: 9px;
+            gap: 8px;
+            margin-bottom: 11px;
         }
 
         .type-pill {
-            padding: 9px 7px;
-            border-radius: 12px;
+            padding: 11px 8px;
+            border-radius: 14px;
             border: 1.5px solid var(--border);
             background: var(--input-bg);
             color: var(--text-muted);
-            font-size: 12px;
+            font-size: 13.5px;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 6px;
             transition: all 0.2s ease;
         }
 
@@ -768,18 +770,18 @@
         .cat-scroll {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            padding-bottom: 3px;
-            margin-bottom: 9px;
+            gap: 7px;
+            padding-bottom: 4px;
+            margin-bottom: 11px;
         }
 
         .cat-chip {
-            padding: 5px 9px;
-            border-radius: 10px;
+            padding: 7px 11px;
+            border-radius: 12px;
             border: 1.5px solid var(--border);
             background: var(--input-bg);
             color: var(--text-muted);
-            font-size: 10.5px;
+            font-size: 12px;
             font-weight: 800;
             white-space: nowrap;
             cursor: pointer;
@@ -791,19 +793,19 @@
         .cat-chip.active[data-cat="جلوبەرگ"] { background: #fce7f3; border-color: #ec4899; color: #be185d; }
         .cat-chip.active[data-cat="هی تر"] { background: #d1fae5; border-color: #10b981; color: #047857; }
 
-        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
-        .field { margin-bottom: 8px; }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .field { margin-bottom: 10px; }
 
-        label { display: block; font-size: 10.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
+        label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
 
         input, select {
             width: 100%;
-            padding: 9px 10px;
-            border-radius: 11px;
+            padding: 11px 12px;
+            border-radius: 13px;
             border: 1.5px solid var(--border);
             background: var(--input-bg);
             color: var(--text-main);
-            font-size: 12px;
+            font-size: 13.5px;
             font-weight: 700;
             outline: none;
             user-select: text;
@@ -813,7 +815,7 @@
         input:focus, select:focus { border-color: #8b5cf6; }
 
         #amount, #debtAmount, #editAmount {
-            font-size: 15px;
+            font-size: 17px;
             font-weight: 900;
             direction: ltr;
             text-align: right;
@@ -823,42 +825,42 @@
 
         .btn-save {
             width: 100%;
-            padding: 11px;
-            border-radius: 13px;
+            padding: 13px;
+            border-radius: 15px;
             border: none;
             background: linear-gradient(135deg, #7c3aed 0%, #2563eb 50%, #10b981 100%);
             color: white;
-            font-size: 12.5px;
+            font-size: 14px;
             font-weight: 900;
             cursor: pointer;
-            box-shadow: 0 7px 16px -6px rgba(124, 58, 237, 0.45);
+            box-shadow: 0 8px 20px -6px rgba(124, 58, 237, 0.45);
         }
 
         .btn-save:active { transform: scale(0.98); }
 
         .btn-save-debt {
             width: 100%;
-            padding: 11px;
-            border-radius: 13px;
+            padding: 13px;
+            border-radius: 15px;
             border: none;
             background: linear-gradient(135deg, #0284c7 0%, #6366f1 50%, #ec4899 100%);
             color: white;
-            font-size: 12.5px;
+            font-size: 14px;
             font-weight: 900;
             cursor: pointer;
-            box-shadow: 0 7px 16px -6px rgba(2, 132, 199, 0.4);
+            box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.4);
         }
 
-        .quick-tabs { display: flex; gap: 5px; margin-bottom: 8px; }
+        .quick-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
 
         .q-tab {
             flex: 1;
-            padding: 6px 5px;
-            border-radius: 9px;
+            padding: 8px 6px;
+            border-radius: 11px;
             border: 1px solid var(--border);
             background: var(--input-bg);
             color: var(--text-muted);
-            font-size: 10.5px;
+            font-size: 12px;
             font-weight: 800;
             cursor: pointer;
             text-align: center;
@@ -870,39 +872,39 @@
             border-color: transparent;
         }
 
-        .filter-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 6px; margin-bottom: 8px; }
-        .filter-row input, .filter-row select { padding: 7px 9px; font-size: 11px; border-radius: 9px; }
+        .filter-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 7px; margin-bottom: 10px; }
+        .filter-row input, .filter-row select { padding: 9px 10px; font-size: 12.5px; border-radius: 11px; }
 
-        .totals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-        .total-box { padding: 10px; border-radius: 12px; border: 1px solid var(--border); }
+        .totals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .total-box { padding: 12px; border-radius: 15px; border: 1px solid var(--border); }
         .total-box.d-giv { background: var(--blue-bg); border-color: rgba(2, 132, 199, 0.4); }
         .total-box.d-tak { background: var(--gold-bg); border-color: rgba(245, 158, 11, 0.4); }
-        .total-title { font-size: 10.5px; font-weight: 800; margin-bottom: 3px; }
-        .total-num { font-size: 12px; font-weight: 900; direction: ltr; text-align: right; margin-top: 2px; }
+        .total-title { font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+        .total-num { font-size: 13.5px; font-weight: 900; direction: ltr; text-align: right; margin-top: 2px; }
 
         .tx-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 8px 9px;
-            margin-bottom: 6px;
+            padding: 10px 11px;
+            margin-bottom: 7px;
             background: var(--input-bg);
-            border-radius: 12px;
+            border-radius: 14px;
             border: 1px solid var(--border);
-            gap: 6px;
+            gap: 7px;
         }
         .tx-row:last-child { margin-bottom: 0; }
 
-        .tx-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
-        .tx-badge { width: 30px; height: 30px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
-        .tx-name { font-size: 12px; font-weight: 800; word-break: break-word; }
-        .tx-sub { font-size: 9.5px; color: var(--text-muted); margin-top: 1px; }
-        .tx-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-        .tx-val { font-size: 12px; font-weight: 900; direction: ltr; margin-left: 2px; }
+        .tx-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+        .tx-badge { width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+        .tx-name { font-size: 13.5px; font-weight: 800; word-break: break-word; }
+        .tx-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+        .tx-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+        .tx-val { font-size: 13.5px; font-weight: 900; direction: ltr; margin-left: 2px; }
 
         .act-btn {
-            width: 24px; height: 24px; border-radius: 7px; border: 1px solid var(--border);
-            background: var(--card-bg); color: var(--text-muted); font-size: 10.5px; font-weight: 800;
+            width: 27px; height: 27px; border-radius: 8px; border: 1px solid var(--border);
+            background: var(--card-bg); color: var(--text-muted); font-size: 11.5px; font-weight: 800;
             cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
         }
 
@@ -912,14 +914,14 @@
         .notif-bar {
             background: var(--blue-bg);
             border: 1px solid rgba(2, 132, 199, 0.35);
-            border-radius: 11px;
-            padding: 7px 9px;
-            margin-bottom: 7px;
+            border-radius: 13px;
+            padding: 9px 11px;
+            margin-bottom: 8px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 6px;
-            font-size: 10.5px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--blue);
         }
@@ -928,19 +930,19 @@
             background: var(--gold-bg);
             border-color: rgba(217, 119, 6, 0.35);
             color: var(--gold);
-            margin-bottom: 9px;
+            margin-bottom: 11px;
         }
 
         .task-item {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
+            gap: 8px;
             background: var(--input-bg);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 9px 10px;
-            margin-bottom: 7px;
+            border-radius: 14px;
+            padding: 11px 12px;
+            margin-bottom: 8px;
         }
 
         .task-item.prio-high { border-right: 4px solid #f43f5e; }
@@ -949,76 +951,76 @@
         .task-item.done { opacity: 0.58; }
 
         .task-check {
-            width: 20px; height: 20px; border-radius: 6px;
+            width: 23px; height: 23px; border-radius: 7px;
             border: 2px solid #8b5cf6; background: var(--card-bg);
-            color: white; font-size: 11px; font-weight: 900;
+            color: white; font-size: 12.5px; font-weight: 900;
             display: flex; align-items: center; justify-content: center;
             cursor: pointer; flex-shrink: 0;
         }
 
         .task-item.done .task-check { background: linear-gradient(135deg, #10b981, #059669); border-color: #10b981; }
         .task-body { flex: 1; cursor: pointer; min-width: 0; }
-        .task-title { font-size: 12px; font-weight: 800; color: var(--text-main); word-break: break-word; }
+        .task-title { font-size: 13.5px; font-weight: 800; color: var(--text-main); word-break: break-word; }
         .task-item.done .task-title { text-decoration: line-through; color: var(--text-muted); }
-        .task-meta { font-size: 9.5px; color: var(--text-muted); margin-top: 2px; }
+        .task-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
         .debt-item {
             background: var(--input-bg);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 10px;
-            margin-bottom: 7px;
+            border-radius: 15px;
+            padding: 12px;
+            margin-bottom: 8px;
         }
         .debt-item.given { border-right: 4px solid #0284c7; }
         .debt-item.taken { border-right: 4px solid #f59e0b; }
         .debt-top { display: flex; justify-content: space-between; align-items: flex-start; }
-        .debt-btns { display: flex; gap: 4px; margin-top: 7px; }
+        .debt-btns { display: flex; gap: 5px; margin-top: 9px; }
 
-        .btn-mini { flex: 1.2; padding: 6px 5px; border-radius: 8px; border: none; font-size: 9.5px; font-weight: 800; cursor: pointer; color: white; }
-        .btn-outline-mini { flex: 0.9; padding: 6px 5px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-main); font-size: 9.5px; font-weight: 800; cursor: pointer; }
-        .btn-receipt-mini { flex: 0.8; padding: 6px 5px; border-radius: 8px; border: 1px solid #10b981; background: var(--success-bg); color: var(--success); font-size: 9.5px; font-weight: 800; cursor: pointer; }
+        .btn-mini { flex: 1.2; padding: 7px 6px; border-radius: 10px; border: none; font-size: 11px; font-weight: 800; cursor: pointer; color: white; }
+        .btn-outline-mini { flex: 0.9; padding: 7px 6px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-main); font-size: 11px; font-weight: 800; cursor: pointer; }
+        .btn-receipt-mini { flex: 0.8; padding: 7px 6px; border-radius: 10px; border: 1px solid #10b981; background: var(--success-bg); color: var(--success); font-size: 11px; font-weight: 800; cursor: pointer; }
 
-        .cat-bar-item { margin-bottom: 9px; }
-        .cat-bar-head { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800; margin-bottom: 3px; }
-        .cat-track { height: 6px; background: var(--input-bg); border-radius: 6px; overflow: hidden; }
-        .cat-fill { height: 100%; background: linear-gradient(90deg, #ec4899, #8b5cf6, #06b6d4); border-radius: 6px; }
+        .cat-bar-item { margin-bottom: 10px; }
+        .cat-bar-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+        .cat-track { height: 8px; background: var(--input-bg); border-radius: 7px; overflow: hidden; }
+        .cat-fill { height: 100%; background: linear-gradient(90deg, #ec4899, #8b5cf6, #06b6d4); border-radius: 7px; }
 
         .gold-report-box {
             background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(139, 92, 246, 0.15) 100%);
             border: 1px solid rgba(245, 158, 11, 0.5);
-            border-radius: 12px;
-            padding: 11px;
+            border-radius: 15px;
+            padding: 13px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
         }
 
-        .game-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 9px; }
-        .game-tab-btn { padding: 7px 4px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-muted); font-size: 10.5px; font-weight: 800; cursor: pointer; text-align: center; }
+        .game-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 11px; }
+        .game-tab-btn { padding: 9px 6px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-muted); font-size: 12px; font-weight: 800; cursor: pointer; text-align: center; }
         .game-tab-btn.active { border-color: #ec4899; background: linear-gradient(135deg, #fce7f3, #fef3c7); color: #be185d; }
         .game-panel { display: none; }
         .game-panel.active { display: block; }
 
-        #catcherCanvas { width: 100%; height: 250px; background: linear-gradient(180deg, #311042 0%, #1e1b4b 55%, #064e3b 100%); border-radius: 12px; display: block; touch-action: none; border: 1.5px solid #fbbf24; }
-        .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 7px; }
-        .mem-card { aspect-ratio: 1; border-radius: 10px; background: linear-gradient(135deg, #7c3aed, #ec4899); border: 1.5px solid #fde047; color: #fde047; font-size: 18px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        #catcherCanvas { width: 100%; height: 280px; background: linear-gradient(180deg, #311042 0%, #1e1b4b 55%, #064e3b 100%); border-radius: 14px; display: block; touch-action: none; border: 1.5px solid #fbbf24; }
+        .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+        .mem-card { aspect-ratio: 1; border-radius: 12px; background: linear-gradient(135deg, #7c3aed, #ec4899); border: 1.5px solid #fde047; color: #fde047; font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; }
         .mem-card.flipped, .mem-card.matched { background: var(--input-bg); border-color: #10b981; color: var(--text-main); }
         .mem-card.matched { background: var(--success-bg); opacity: 0.85; }
 
         .g2048-board {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 5px;
+            gap: 6px;
             background: linear-gradient(135deg, #4c1d95, #1e3a8a);
-            padding: 7px;
-            border-radius: 12px;
+            padding: 8px;
+            border-radius: 14px;
             direction: ltr;
             touch-action: none;
             user-select: none;
             -webkit-user-select: none;
         }
-        .g2048-cell { aspect-ratio: 1; border-radius: 9px; background: rgba(255,255,255,0.14); color: white; font-size: 16px; font-weight: 900; display: flex; align-items: center; justify-content: center; transition: transform 0.12s ease; }
+        .g2048-cell { aspect-ratio: 1; border-radius: 10px; background: rgba(255,255,255,0.14); color: white; font-size: 19px; font-weight: 900; display: flex; align-items: center; justify-content: center; transition: transform 0.12s ease; }
         .g2048-cell[data-v="2"] { background: #fef3c7; color: #0f172a; }
         .g2048-cell[data-v="4"] { background: #fde68a; color: #0f172a; }
         .g2048-cell[data-v="8"] { background: #fbbf24; color: #0f172a; }
@@ -1030,8 +1032,8 @@
         .g2048-cell[data-v="512"] { background: #3b82f6; color: white; }
         .g2048-cell[data-v="1024"] { background: #8b5cf6; color: white; }
         .g2048-cell[data-v="2048"] { background: #fde047; color: #022c22; }
-        .g2048-controls { display: grid; grid-template-columns: repeat(3, 48px); gap: 5px; justify-content: center; margin-top: 8px; direction: ltr; }
-        .dir-btn { height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text-main); font-size: 15px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+        .g2048-controls { display: grid; grid-template-columns: repeat(3, 54px); gap: 6px; justify-content: center; margin-top: 10px; direction: ltr; }
+        .dir-btn { height: 42px; border-radius: 11px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text-main); font-size: 17px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
         .dir-btn:active { background: #8b5cf6; color: white; }
 
         .nav-bar {
@@ -1044,7 +1046,7 @@
             -webkit-backdrop-filter: blur(18px);
             display: flex;
             justify-content: space-around;
-            padding: 5px 4px max(24px, calc(env(safe-area-inset-bottom) + 6px)) 4px;
+            padding: 6px 4px max(24px, calc(env(safe-area-inset-bottom) + 6px)) 4px;
             border-top: 1px solid var(--border);
             z-index: 99;
         }
@@ -1057,10 +1059,10 @@
             align-items: center;
             gap: 2px;
             color: var(--text-muted);
-            font-size: 9px;
+            font-size: 10.5px;
             font-weight: 800;
-            padding: 4px 6px;
-            border-radius: 10px;
+            padding: 5px 7px;
+            border-radius: 11px;
             cursor: pointer;
             position: relative;
         }
@@ -1077,7 +1079,7 @@
             left: 2px;
             background: #f43f5e;
             color: white;
-            font-size: 8px;
+            font-size: 9px;
             font-weight: 900;
             padding: 1px 4px;
             border-radius: 6px;
@@ -1086,7 +1088,7 @@
 
         .view { display: none; }
         .view.active { display: block; }
-        .empty { text-align: center; color: var(--text-muted); padding: 14px 8px; font-size: 11px; font-weight: 600; }
+        .empty { text-align: center; color: var(--text-muted); padding: 16px 8px; font-size: 12.5px; font-weight: 600; }
     </style>
 </head>
 <body>
@@ -1099,23 +1101,23 @@
 
     <div id="zikrToast">
         <div>
-            <div style="font-size:9.5px; color:#fde047; font-weight:800;">📿 زیکری هەموو ٣ خولەک جارێک</div>
-            <div id="zikrToastText" style="font-size:12px; font-weight:900; margin-top:2px;"></div>
+            <div style="font-size:11px; color:#fde047; font-weight:800;">📿 زیکری هەموو ٣ خولەک جارێک</div>
+            <div id="zikrToastText" style="font-size:13.5px; font-weight:900; margin-top:2px;"></div>
         </div>
-        <button onclick="document.getElementById('zikrToast').style.display='none'" style="background:#fde047; color:#0f172a; border:none; border-radius:8px; padding:5px 9px; font-weight:900; cursor:pointer; flex-shrink:0;">باشە ✓</button>
+        <button onclick="document.getElementById('zikrToast').style.display='none'" style="background:#fde047; color:#0f172a; border:none; border-radius:9px; padding:6px 11px; font-weight:900; cursor:pointer; flex-shrink:0;">باشە ✓</button>
     </div>
 
     <div id="taskAlertToast">
         <div>
-            <div style="font-size:9.5px; color:#fde047; font-weight:800;">🕤 ئاگادارکردنەوەی ڕۆژانەی سەعات ٩:٣٠</div>
-            <div id="toastTaskTitle" style="font-size:12px; font-weight:900; margin-top:2px;"></div>
+            <div style="font-size:11px; color:#fde047; font-weight:800;">🕤 ئاگادارکردنەوەی ڕۆژانەی سەعات ٩:٣٠</div>
+            <div id="toastTaskTitle" style="font-size:13.5px; font-weight:900; margin-top:2px;"></div>
         </div>
-        <button onclick="document.getElementById('taskAlertToast').style.display='none'" style="background:#fde047; color:#0f172a; border:none; border-radius:8px; padding:5px 9px; font-weight:900; cursor:pointer; flex-shrink:0;">باشە ✓</button>
+        <button onclick="document.getElementById('taskAlertToast').style.display='none'" style="background:#fde047; color:#0f172a; border:none; border-radius:9px; padding:6px 11px; font-weight:900; cursor:pointer; flex-shrink:0;">باشە ✓</button>
     </div>
 
     <div id="pinOverlay">
-        <div style="font-size:34px; margin-bottom:6px;">🔐</div>
-        <div id="pinPrompt" style="font-size:15px; font-weight:800;">کۆدی نهێنی Jzdanakam بنووسە</div>
+        <div style="font-size:38px; margin-bottom:8px;">🔐</div>
+        <div id="pinPrompt" style="font-size:16px; font-weight:800;">کۆدی نهێنی Jzdanakam بنووسە</div>
         <div class="pin-dots" id="pinDots">
             <div class="pin-dot"></div>
             <div class="pin-dot"></div>
@@ -1132,15 +1134,15 @@
             <button class="key-btn" onclick="pressPin('7')">7</button>
             <button class="key-btn" onclick="pressPin('8')">8</button>
             <button class="key-btn" onclick="pressPin('9')">9</button>
-            <button class="key-btn" style="font-size:12px;" onclick="clearPin()">سڕینەوە</button>
+            <button class="key-btn" style="font-size:13px;" onclick="clearPin()">سڕینەوە</button>
             <button class="key-btn" onclick="pressPin('0')">0</button>
-            <button class="key-btn" id="pinCancelBtn" style="font-size:12px; display:none;" onclick="closePinModal()">داخستن</button>
+            <button class="key-btn" id="pinCancelBtn" style="font-size:13px; display:none;" onclick="closePinModal()">داخستن</button>
         </div>
     </div>
 
     <div id="editModal" onclick="if(event.target===this) closeEditModal()">
         <div class="modal-card">
-            <div class="card-header" style="margin-bottom:8px;">
+            <div class="card-header" style="margin-bottom:10px;">
                 <span id="editModalTitle">✏️ دەستکاریکردنی تۆمار</span>
                 <button class="act-btn" onclick="closeEditModal()">✕</button>
             </div>
@@ -1196,16 +1198,16 @@
                 </div>
             </div>
 
-            <div style="display:flex; gap:6px; margin-top:8px;">
-                <button class="btn-save" style="padding:10px;" onclick="saveEditedTx()">پاشەکەوتکردن ✓</button>
-                <button class="btn-outline-mini" style="padding:10px; flex:0.45;" onclick="closeEditModal()">داخستن</button>
+            <div style="display:flex; gap:7px; margin-top:8px;">
+                <button class="btn-save" style="padding:11px;" onclick="saveEditedTx()">پاشەکەوتکردن ✓</button>
+                <button class="btn-outline-mini" style="padding:11px; flex:0.45;" onclick="closeEditModal()">داخستن</button>
             </div>
         </div>
     </div>
 
     <div id="editTaskModal" onclick="if(event.target===this) closeEditTaskModal()">
         <div class="modal-card">
-            <div class="card-header" style="margin-bottom:8px;">
+            <div class="card-header" style="margin-bottom:10px;">
                 <span>✏️ دەستکاریکردنی ئەرک</span>
                 <button class="act-btn" onclick="closeEditTaskModal()">✕</button>
             </div>
@@ -1230,9 +1232,9 @@
                 </div>
             </div>
 
-            <div style="display:flex; gap:6px; margin-top:8px;">
-                <button class="btn-save" style="padding:10px;" onclick="saveEditedTask()">پاشەکەوتکردن ✓</button>
-                <button class="btn-outline-mini" style="padding:10px; flex:0.45;" onclick="closeEditTaskModal()">داخستن</button>
+            <div style="display:flex; gap:7px; margin-top:8px;">
+                <button class="btn-save" style="padding:11px;" onclick="saveEditedTask()">پاشەکەوتکردن ✓</button>
+                <button class="btn-outline-mini" style="padding:11px; flex:0.45;" onclick="closeEditTaskModal()">داخستن</button>
             </div>
         </div>
     </div>
@@ -1240,14 +1242,14 @@
     <div id="receiptModal" onclick="if(event.target===this) closeReceipt()">
         <div class="receipt-card">
             <div class="receipt-head">
-                <div style="font-size:20px; margin-bottom:2px;">💎</div>
-                <div style="font-size:14px; font-weight:900; color:#4c1d95;">پسوڵەی قەرز - Jzdanakam</div>
-                <div style="font-size:9.5px; color:#64748b; margin-top:2px;" id="recId">ژمارەی پسوڵە: #0000</div>
+                <div style="font-size:22px; margin-bottom:3px;">💎</div>
+                <div style="font-size:15px; font-weight:900; color:#4c1d95;">پسوڵەی قەرز - Jzdanakam</div>
+                <div style="font-size:10.5px; color:#64748b; margin-top:2px;" id="recId">ژمارەی پسوڵە: #0000</div>
             </div>
             <div id="receiptBody"></div>
-            <div style="display:flex; gap:6px; margin-top:10px;">
-                <button class="btn-save" style="padding:9px; font-size:11.5px;" onclick="shareReceiptText()">📤 کۆپیکردنی پسوڵە</button>
-                <button class="btn-outline-mini" style="padding:9px; flex:0.5; background:#f1f5f9; color:#0f172a;" onclick="closeReceipt()">داخستن</button>
+            <div style="display:flex; gap:7px; margin-top:12px;">
+                <button class="btn-save" style="padding:10px; font-size:12.5px;" onclick="shareReceiptText()">📤 کۆپیکردنی پسوڵە</button>
+                <button class="btn-outline-mini" style="padding:10px; flex:0.5; background:#f1f5f9; color:#0f172a;" onclick="closeReceipt()">داخستن</button>
             </div>
         </div>
     </div>
@@ -1318,10 +1320,10 @@
 
     <div class="container">
         <div id="view-home" class="view active">
-            <div class="card" style="padding:10px 12px;">
-                <div class="card-header" style="margin-bottom:4px;">
+            <div class="card" style="padding:12px 14px;">
+                <div class="card-header" style="margin-bottom:5px;">
                     <span>🎯 سنووری خەرجیی ئەم مانگە (IQD)</span>
-                    <button class="btn-outline-mini" style="flex:none; padding:4px 8px; font-size:9.5px;" onclick="setMonthlyBudget()">✏️ سنوور</button>
+                    <button class="btn-outline-mini" style="flex:none; padding:5px 9px; font-size:11px;" onclick="setMonthlyBudget()">✏️ سنوور</button>
                 </div>
                 <div id="budgetContent"></div>
             </div>
@@ -1381,7 +1383,7 @@
             <div class="card">
                 <div class="card-header">
                     <span>🧾 تۆمارەکانی خەرجی و داهات</span>
-                    <span style="font-size:10.5px; color:var(--text-muted);" id="countBadge">0 تۆمار</span>
+                    <span style="font-size:12px; color:var(--text-muted);" id="countBadge">0 تۆمار</span>
                 </div>
 
                 <div class="quick-tabs">
@@ -1472,7 +1474,7 @@
             <div class="card">
                 <div class="card-header">
                     <span>✅ قەرزە پاکتاوکراوەکان</span>
-                    <span style="font-size:10.5px; color:var(--text-muted);" id="settledDebtCount">0</span>
+                    <span style="font-size:12px; color:var(--text-muted);" id="settledDebtCount">0</span>
                 </div>
                 <div id="listSettledDebts"></div>
             </div>
@@ -1482,20 +1484,20 @@
             <div class="card">
                 <div class="card-header">
                     <span>📝 زیادکردنی ئەرکی ڕۆژانە</span>
-                    <span style="font-size:10.5px; color:#10b981;" id="taskProgressLabel">0 / 0 تەواوکراو</span>
+                    <span style="font-size:12px; color:#10b981;" id="taskProgressLabel">0 / 0 تەواوکراو</span>
                 </div>
 
                 <div class="notif-bar" id="notifPermBar">
                     <span>🕤 ئاگادارکردنەوەی سەعات ٩:٣٠</span>
-                    <button class="btn-mini" style="flex:none; background:var(--blue); padding:5px 9px;" onclick="enableTaskNotifications()" id="notifPermBtn">چالاککردن</button>
+                    <button class="btn-mini" style="flex:none; background:var(--blue); padding:6px 10px;" onclick="enableTaskNotifications()" id="notifPermBtn">چالاککردن</button>
                 </div>
 
                 <div class="notif-bar daily-cal">
                     <span>📅 زەنگی ڕۆژانەی سەعات ٩:٣٠ بۆ ئایفۆن</span>
-                    <button class="btn-mini" style="flex:none; background:var(--gold); padding:5px 9px;" onclick="setupDaily930AMCalendar()">دانانی ڕۆژانە</button>
+                    <button class="btn-mini" style="flex:none; background:var(--gold); padding:6px 10px;" onclick="setupDaily930AMCalendar()">دانانی ڕۆژانە</button>
                 </div>
 
-                <div class="budget-track" style="margin-top:0; margin-bottom:9px;">
+                <div class="budget-track" style="margin-top:0; margin-bottom:10px;">
                     <div class="budget-fill" id="taskProgressBar" style="width:0%"></div>
                 </div>
 
@@ -1520,7 +1522,7 @@
             <div class="card">
                 <div class="card-header">
                     <span>📋 لیستی ئەرکەکانی ڕۆژانە</span>
-                    <button class="btn-outline-mini" style="flex:none; padding:4px 8px; font-size:9.5px; color:var(--danger);" onclick="clearCompletedTasks()">🧹 سڕینەوە</button>
+                    <button class="btn-outline-mini" style="flex:none; padding:5px 9px; font-size:11px; color:var(--danger);" onclick="clearCompletedTasks()">🧹 سڕینەوە</button>
                 </div>
                 <div id="tasksList"></div>
             </div>
@@ -1530,7 +1532,7 @@
             <div class="card">
                 <div class="card-header">
                     <span><span class="live-dot"></span>نرخی دراوەکان - بازاڕی هەولێر</span>
-                    <button class="btn-outline-mini" style="flex:none; padding:4px 8px; font-size:9.5px; direction:ltr;" id="erbilUpdateTime" onclick="fetchErbilRates(true)">🔄 LIVE</button>
+                    <button class="btn-outline-mini" style="flex:none; padding:5px 9px; font-size:11px; direction:ltr;" id="erbilUpdateTime" onclick="fetchErbilRates(true)">🔄 LIVE</button>
                 </div>
                 <div class="fx-table-header">
                     <div>دراو</div>
@@ -1543,16 +1545,16 @@
             <div class="card">
                 <div class="card-header">
                     <span><span class="live-dot"></span>نرخی جیهانی زێڕ</span>
-                    <span id="goldUpdateTime" style="font-size:10px; color:var(--text-muted); direction:ltr;">LIVE</span>
+                    <span id="goldUpdateTime" style="font-size:11.5px; color:var(--text-muted); direction:ltr;">LIVE</span>
                 </div>
                 <div class="gold-report-box" onclick="fetchGoldOunce()">
                     <div>
-                        <div style="font-size:12.5px; font-weight:800;">🥇 نرخی جیهانی زێڕ</div>
-                        <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">١ ئۆنسە (31.10 گرام)</div>
+                        <div style="font-size:14px; font-weight:800;">🥇 نرخی جیهانی زێڕ</div>
+                        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">١ ئۆنسە (31.10 گرام)</div>
                     </div>
                     <div style="text-align:left; direction:ltr;">
-                        <div class="gold-oz-price" id="repGoldOz" style="font-size:16px;">...</div>
-                        <div class="gold-delta-badge" id="repGoldDelta" style="margin-top:2px;"></div>
+                        <div class="gold-oz-price" id="repGoldOz" style="font-size:18px;">...</div>
+                        <div class="gold-delta-badge" id="repGoldDelta" style="margin-top:3px;"></div>
                     </div>
                 </div>
             </div>
@@ -1564,9 +1566,9 @@
 
             <div class="card">
                 <div class="card-header">💾 باکئەپ و گەڕاندنەوەی داتا</div>
-                <div style="display:flex; gap:6px;">
-                    <button class="btn-save" style="padding:10px; font-size:11.5px;" onclick="exportBackup()">📥 هەناردنی Backup</button>
-                    <button class="btn-outline-mini" style="padding:10px; font-size:11.5px;" onclick="document.getElementById('backupInput').click()">📤 هێنانەوەی Backup</button>
+                <div style="display:flex; gap:7px;">
+                    <button class="btn-save" style="padding:11px; font-size:13px;" onclick="exportBackup()">📥 هەناردنی Backup</button>
+                    <button class="btn-outline-mini" style="padding:11px; font-size:13px;" onclick="document.getElementById('backupInput').click()">📤 هێنانەوەی Backup</button>
                 </div>
                 <input type="file" id="backupInput" accept=".json" style="display:none;" onchange="importBackup(event)">
             </div>
@@ -1584,9 +1586,9 @@
                     <span>💎 ڕاوکردنی زێڕ و پارە</span>
                     <span id="catcherScore" style="color:#f59e0b; font-weight:900;">خاڵ: 0</span>
                 </div>
-                <canvas id="catcherCanvas" width="360" height="250"></canvas>
-                <div style="display:flex; gap:6px; margin-top:8px;">
-                    <button class="btn-save" style="padding:10px;" onclick="startCatcherGame()">دەستپێکردن / نوێکردنەوە ▶</button>
+                <canvas id="catcherCanvas" width="360" height="280"></canvas>
+                <div style="display:flex; gap:7px; margin-top:9px;">
+                    <button class="btn-save" style="padding:11px;" onclick="startCatcherGame()">دەستپێکردن / نوێکردنەوە ▶</button>
                 </div>
             </div>
 
@@ -1596,7 +1598,7 @@
                     <span id="memMoves" style="color:#7c3aed; font-weight:900;">هەوڵ: 0</span>
                 </div>
                 <div class="mem-grid" id="memGrid"></div>
-                <button class="btn-save" style="padding:10px; margin-top:9px;" onclick="initMemoryGame()">یاری نوێ ↻</button>
+                <button class="btn-save" style="padding:11px; margin-top:10px;" onclick="initMemoryGame()">یاری نوێ ↻</button>
             </div>
 
             <div id="game-g2048" class="game-panel card">
@@ -1613,32 +1615,32 @@
                     <button class="dir-btn" onclick="move2048('down')">↓</button>
                     <button class="dir-btn" onclick="move2048('right')">→</button>
                 </div>
-                <button class="btn-save" style="padding:10px; margin-top:9px;" onclick="init2048Game()">دەستپێکردنەوەی 2048 ↻</button>
+                <button class="btn-save" style="padding:11px; margin-top:10px;" onclick="init2048Game()">دەستپێکردنەوەی 2048 ↻</button>
             </div>
         </div>
     </div>
 
     <div class="nav-bar">
         <button class="nav-btn active" data-nav="home" onclick="switchView('home', this)">
-            <span style="font-size:16px;">🏠</span>
+            <span style="font-size:18px;">🏠</span>
             <span>سەرەکی</span>
         </button>
         <button class="nav-btn" data-nav="debts" onclick="switchView('debts', this)">
             <span class="nav-badge" id="debtBadge">0</span>
-            <span style="font-size:16px;">🤝</span>
+            <span style="font-size:18px;">🤝</span>
             <span>قەرزەکان</span>
         </button>
         <button class="nav-btn" data-nav="tasks" onclick="switchView('tasks', this)">
             <span class="nav-badge" id="taskBadge">0</span>
-            <span style="font-size:16px;">✅</span>
+            <span style="font-size:18px;">✅</span>
             <span>ئەرکەکان</span>
         </button>
         <button class="nav-btn" data-nav="reports" onclick="switchView('reports', this)">
-            <span style="font-size:16px;">📊</span>
+            <span style="font-size:18px;">📊</span>
             <span>ڕاپۆرت</span>
         </button>
         <button class="nav-btn" data-nav="games" onclick="switchView('games', this)">
-            <span style="font-size:16px;">🎮</span>
+            <span style="font-size:18px;">🎮</span>
             <span>یاری</span>
         </button>
     </div>
@@ -1942,7 +1944,7 @@
                 if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
                 if (!moved) return;
                 const maxL = Math.max(8, window.innerWidth - orb.offsetWidth - 8);
-                const maxT = Math.max(60, window.innerHeight - orb.offsetHeight - 75);
+                const maxT = Math.max(60, window.innerHeight - orb.offsetHeight - 80);
                 const nl = Math.min(maxL, Math.max(8, origL + dx));
                 const nt = Math.min(maxT, Math.max(60, origT + dy));
                 orb.style.left = nl + 'px';
@@ -2454,7 +2456,7 @@
                     <div class="budget-meta"><span>خەرجی ئەم مانگە: ${fmtIQD(monthExpIQD)} IQD</span><span>سنوور: ${fmtIQD(state.monthlyBudgetIQD)} IQD (${pct}%)</span></div>
                 `;
             } else {
-                budgetBox.innerHTML = `<div style="font-size:10.5px; color:var(--text-muted);">سنووری خەرجی دانەنراوە.</div>`;
+                budgetBox.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">سنووری خەرجی دانەنراوە.</div>`;
             }
 
             const months = [...new Set(state.transactions.map(t => (t.date || '').slice(0, 7)).filter(Boolean))].sort().reverse();
