@@ -2575,14 +2575,41 @@
             }).join('') : '<div class="empty">هیچ خەرجییەک بە دینار تۆمار نەکراوە.</div>';
         }
 
-        function exportBackup() {
-            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'jzdanakam-backup.json';
-            a.click();
-            URL.revokeObjectURL(url);
+        async function exportBackup() {
+            const jsonText = JSON.stringify(state, null, 2);
+            const fileName = 'jzdanakam-backup.json';
+
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(jsonText);
+                }
+            } catch (e) {}
+
+            try {
+                if (typeof File !== 'undefined' && navigator.canShare) {
+                    const file = new File([jsonText], fileName, { type: 'application/json' });
+                    if (navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            title: 'Jzdanakam Backup',
+                            text: 'فایلی باکئەپی ئەپی Jzdanakam',
+                            files: [file]
+                        });
+                        return;
+                    }
+                }
+            } catch (e) {}
+
+            try {
+                if (navigator.share) {
+                    await navigator.share({
+                        title: 'Jzdanakam Backup',
+                        text: jsonText
+                    });
+                    return;
+                }
+            } catch (e) {}
+
+            alert('داتای باکئەپ کۆپی کرا (لە Clipboard). دەتوانیت لە Notes یان فایلێکی .json پاشەکەوتی بکەیت:\n\n' + jsonText.slice(0, 600) + (jsonText.length > 600 ? '\n...' : ''));
         }
 
         function importBackup(e) {
