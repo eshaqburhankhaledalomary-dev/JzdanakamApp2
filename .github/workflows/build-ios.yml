@@ -18,13 +18,14 @@ jobs:
       - name: Install dependencies
         run: |
           npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/ios@latest
-          npm install -D @capacitor/assets
 
-      - name: Prepare iOS project and apply custom icon
+      - name: Prepare iOS project and force custom AppIcon
         run: |
           if [ ! -d "ios" ]; then
             npx cap add ios
           fi
+
+          npx cap sync ios
 
           ICON_SRC=""
           if [ -f "icon.png" ]; then
@@ -36,27 +37,27 @@ jobs:
           fi
 
           if [ -n "$ICON_SRC" ]; then
-            mkdir -p assets resources
-            cp "$ICON_SRC" assets/icon.png
-            cp "$ICON_SRC" resources/icon.png
-            npx capacitor-assets generate --ios --iconBackgroundColor '#1e1b4b' --iconBackgroundColorDark '#1e1b4b' || true
-
             APPICON_DIR="ios/App/App/Assets.xcassets/AppIcon.appiconset"
-            if [ -d "$APPICON_DIR" ]; then
-              for img in "$APPICON_DIR"/*.png; do
-                [ -e "$img" ] || continue
-                w=$(sips -g pixelWidth "$img" | awk '/pixelWidth:/{print $2}')
-                h=$(sips -g pixelHeight "$img" | awk '/pixelHeight:/{print $2}')
-                if [ -n "$w" ] && [ -n "$h" ]; then
-                  sips -z "$h" "$w" "$ICON_SRC" --out "$img" >/dev/null 2>&1 || cp "$ICON_SRC" "$img"
-                else
-                  cp "$ICON_SRC" "$img"
-                fi
-              done
-            fi
+            mkdir -p "$APPICON_DIR"
+            rm -f "$APPICON_DIR"/*.png
+            sips -s format png -z 1024 1024 "$ICON_SRC" --out "$APPICON_DIR/AppIcon-1024.png"
+            cat << 'EOF' > "$APPICON_DIR/Contents.json"
+          {
+            "images" : [
+              {
+                "filename" : "AppIcon-1024.png",
+                "idiom" : "universal",
+                "platform" : "ios",
+                "size" : "1024x1024"
+              }
+            ],
+            "info" : {
+              "author" : "xcode",
+              "version" : 1
+            }
+          }
+          EOF
           fi
-
-          npx cap sync ios
 
       - name: Build unsigned IPA
         run: |
