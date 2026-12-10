@@ -43,22 +43,7 @@ jobs:
             rm -f "$APPICON_DIR"/*.png
             sips -s format png -z 1024 1024 "$ICON_SRC" --out "$APPICON_DIR/AppIcon-1024.png" >/dev/null 2>&1 || cp "$ICON_SRC" "$APPICON_DIR/AppIcon-1024.png"
 
-            cat << 'EOF' > "$APPICON_DIR/Contents.json"
-{
-  "images" : [
-    {
-      "filename" : "AppIcon-1024.png",
-      "idiom" : "universal",
-      "platform" : "ios",
-      "size" : "1024x1024"
-    }
-  ],
-  "info" : {
-    "author" : "xcode",
-    "version" : 1
-  }
-}
-EOF
+            python3 -c 'import json; data={"images":[{"filename":"AppIcon-1024.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}; open("ios/App/App/Assets.xcassets/AppIcon.appiconset/Contents.json","w").write(json.dumps(data, indent=2))'
 
             INFO_PLIST="ios/App/App/Info.plist"
             if [ -f "$INFO_PLIST" ]; then
