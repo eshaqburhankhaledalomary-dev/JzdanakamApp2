@@ -28,35 +28,43 @@ jobs:
           npx cap sync ios
 
           ICON_SRC=""
-          if [ -f "icon.png" ]; then
-            ICON_SRC="icon.png"
-          elif [ -f "assets/icon.png" ]; then
-            ICON_SRC="assets/icon.png"
-          elif [ -f "resources/icon.png" ]; then
-            ICON_SRC="resources/icon.png"
-          fi
+          for candidate in "icon.png" "assets/icon.png" "resources/icon.png" "www/icon.png"; do
+            if [ -f "$candidate" ]; then
+              ICON_SRC="$candidate"
+              break
+            fi
+          done
 
-          if [ -n "$ICON_SRC" ]; then
+          if [ -z "$ICON_SRC" ]; then
+            echo "Warning: icon.png not found in repository."
+          else
             APPICON_DIR="ios/App/App/Assets.xcassets/AppIcon.appiconset"
             mkdir -p "$APPICON_DIR"
             rm -f "$APPICON_DIR"/*.png
-            sips -s format png -z 1024 1024 "$ICON_SRC" --out "$APPICON_DIR/AppIcon-1024.png"
+            sips -s format png -z 1024 1024 "$ICON_SRC" --out "$APPICON_DIR/AppIcon-1024.png" >/dev/null 2>&1 || cp "$ICON_SRC" "$APPICON_DIR/AppIcon-1024.png"
+
             cat << 'EOF' > "$APPICON_DIR/Contents.json"
-          {
-            "images" : [
-              {
-                "filename" : "AppIcon-1024.png",
-                "idiom" : "universal",
-                "platform" : "ios",
-                "size" : "1024x1024"
-              }
-            ],
-            "info" : {
-              "author" : "xcode",
-              "version" : 1
-            }
-          }
-          EOF
+{
+  "images" : [
+    {
+      "filename" : "AppIcon-1024.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "1024x1024"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
+EOF
+
+            INFO_PLIST="ios/App/App/Info.plist"
+            if [ -f "$INFO_PLIST" ]; then
+              /usr/libexec/PlistBuddy -c "Delete :CFBundleIconName" "$INFO_PLIST" 2>/dev/null || true
+              /usr/libexec/PlistBuddy -c "Add :CFBundleIconName string AppIcon" "$INFO_PLIST" 2>/dev/null || true
+            fi
           fi
 
       - name: Build unsigned IPA
