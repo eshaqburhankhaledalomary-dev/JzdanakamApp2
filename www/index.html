@@ -1238,7 +1238,7 @@
                 </div>
             </div>
 
-            <div class="erbil-usd-banner" id="fxBanner" onclick="editErbilManualOrSync()">
+            <div class="erbil-usd-banner" id="fxBanner" onclick="editFxManual()">
                 <div class="gold-title-side" style="color:#e0f2fe;">
                     <span class="live-dot" style="background:#38bdf8; box-shadow:0 0 6px #38bdf8;"></span>
                     <span>💵 $100:</span>
@@ -1464,11 +1464,8 @@
         <div id="view-reports" class="view">
             <div class="card">
                 <div class="card-header">
-                    <span><span class="live-dot"></span>نرخی دراوەکان</span>
-                    <div style="display:flex; gap:5px;">
-                        <button class="btn-outline-mini" style="flex:none; padding:5px 8px; font-size:11px;" onclick="testFxLinkNow()">پشکنینی لینک</button>
-                        <button class="btn-outline-mini" style="flex:none; padding:5px 9px; font-size:11px; direction:ltr;" id="erbilUpdateTime" onclick="fetchErbilRates(true)">🔄 LIVE</button>
-                    </div>
+                    <span>نرخی دراوەکان</span>
+                    <button class="btn-outline-mini" style="flex:none; padding:5px 9px; font-size:11px;" onclick="editFxManual()">✏️ گۆڕینی نرخ</button>
                 </div>
                 <div class="fx-table-header">
                     <div>دراو</div>
@@ -1585,13 +1582,6 @@
         const STORAGE_KEY = 'jzdanakam_pro_v5';
         const NTFY_SERVER = 'https://ntfy.sh';
         const NTFY_TOPICS = ['Jzdanakam_eshaq_2001', 'jzdanakam_eshar_9821'];
-        const EXCHANGE_RATES_URL = 'https://qamaralfajr.com/production/exchange_rates.php';
-        const FX_POLL_MS = 2000;
-
-        const FX_PROXY_URLS = [
-            url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-            url => `https://corsproxy.io/?${encodeURIComponent(url)}`
-        ];
 
         const ZIKRS = [
             { text: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ' },
@@ -1623,8 +1613,7 @@
             zikr3MinNotif: false,
             soundEnabled: true,
             erbilUsdBuy: 151470,
-            erbilUsdSell: 151720,
-            erbilCustom: false
+            erbilUsdSell: 151720
         };
 
         let currentCashType = 'expense';
@@ -1640,7 +1629,6 @@
         let lastGoldPrice = null;
         let lastFxBuy = null;
         let lastFxSell = null;
-        let fxInFlight = false;
         let lastKnownLocalDate = '';
         let audioCtx = null;
 
@@ -2294,7 +2282,7 @@
             dots.forEach((dot, idx) => dot.classList.toggle('filled', idx < pinBuffer.length));
         }
 
-        function editErbilManualOrSync() {
+        function editFxManual() {
             const buyVal = prompt('نرخی کڕین ($100):', state.erbilUsdBuy);
             if (buyVal === null) return;
             const sellVal = prompt('نرخی فرۆشتن ($100):', state.erbilUsdSell);
@@ -2303,12 +2291,11 @@
             const s = parseNum(sellVal);
             if (b > 0) state.erbilUsdBuy = b;
             if (s > 0) state.erbilUsdSell = s;
-            state.erbilCustom = true;
             saveState();
-            updateFxDisplay(new Date().toLocaleTimeString('en-US', { hour12: false }));
+            updateFxDisplay();
         }
 
-        function renderErbilRatesTable() {
+        function renderFxRatesTable() {
             const listEl = document.getElementById('erbilRatesList');
             if (!listEl) return;
             const base100Buy = Number(state.erbilUsdBuy) || 151470;
@@ -2330,13 +2317,12 @@
             }).join('');
         }
 
-        function updateFxDisplay(timeStr) {
+        function updateFxDisplay() {
             const buy = Number(state.erbilUsdBuy) || 151470;
             const sell = Number(state.erbilUsdSell) || 151720;
 
             document.getElementById('topErbilBuy').textContent = 'کڕین: ' + fmtIQD(buy);
             document.getElementById('topErbilSell').textContent = 'فرۆشتن: ' + fmtIQD(sell);
-            document.getElementById('erbilUpdateTime').textContent = '🔄 ' + timeStr;
 
             const banner = document.getElementById('fxBanner');
             if (banner && (lastFxBuy !== null || lastFxSell !== null)) {
@@ -2352,94 +2338,7 @@
             }
             lastFxBuy = buy;
             lastFxSell = sell;
-            renderErbilRatesTable();
-        }
-
-        function extractBuySellFromPayload(rawText) {
-            const cleanText = convertToEnglishDigits(String(rawText || ''));
-            try {
-                const json = JSON.parse(cleanText);
-                const flat = JSON.stringify(json);
-                const nums = flat.match(/\d{3}(?:,\d{3})*(?:\.\d+)?|\d{6}(?:\.\d+)?/g) || [];
-                const parsed = nums.map(n => parseNum(n)).filter(n => n >= 100000 && n <= 250000);
-                if (parsed.length >= 2) return { buy: parsed[0], sell: parsed[1] };
-                if (parsed.length === 1) return { buy: parsed[0], sell: parsed[0] };
-            } catch (e) {}
-
-            const textOnly = cleanText
-                .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-                .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-                .replace(/<[^>]+>/g, ' ')
-                .replace(/\s+/g, ' ');
-
-            const matches = textOnly.match(/\d{3},\d{3}(?:\.\d+)?|\d{6}(?:\.\d+)?/g) || [];
-            const nums = matches.map(n => parseNum(n)).filter(n => n >= 100000 && n <= 250000);
-            if (nums.length >= 2) {
-                return { buy: nums[0], sell: nums[1] };
-            }
-            if (nums.length === 1) {
-                return { buy: nums[0], sell: nums[0] };
-            }
-            return null;
-        }
-
-        async function tryFetchRawText(targetUrl) {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 3500);
-            try {
-                const res = await fetch(targetUrl, { cache: 'no-store', signal: controller.signal });
-                clearTimeout(timer);
-                if (!res.ok) return null;
-                return await res.text();
-            } catch (e) {
-                clearTimeout(timer);
-                return null;
-            }
-        }
-
-        async function fetchErbilRates(manual = false) {
-            if (fxInFlight) return { ok: false, reason: 'in_flight' };
-            fxInFlight = true;
-            const nowStr = new Date().toLocaleTimeString('en-US', { hour12: false });
-            let statusInfo = { ok: false, reason: 'cors_or_network' };
-
-            try {
-                const sep = EXCHANGE_RATES_URL.includes('?') ? '&' : '?';
-                const directUrl = `${EXCHANGE_RATES_URL}${sep}_t=${Date.now()}`;
-                const candidates = [directUrl, ...FX_PROXY_URLS.map(fn => fn(directUrl))];
-
-                for (const cand of candidates) {
-                    const rawText = await tryFetchRawText(cand);
-                    if (!rawText) continue;
-                    const found = extractBuySellFromPayload(rawText);
-                    if (found && found.buy > 0 && found.sell > 0) {
-                        const changed = found.buy !== state.erbilUsdBuy || found.sell !== state.erbilUsdSell;
-                        state.erbilUsdBuy = found.buy;
-                        state.erbilUsdSell = found.sell;
-                        state.erbilCustom = false;
-                        if (changed) {
-                            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                        }
-                        statusInfo = { ok: true, found };
-                        break;
-                    }
-                }
-            } catch (e) {
-                statusInfo = { ok: false, reason: 'cors_or_network' };
-            }
-
-            updateFxDisplay(nowStr);
-            fxInFlight = false;
-            return statusInfo;
-        }
-
-        async function testFxLinkNow() {
-            const info = await fetchErbilRates(true);
-            if (info.ok) {
-                alert(`پەیوەندی سەرکەوتوو بوو ✓\nکڕین: ${fmtIQD(info.found.buy)}\nفرۆشتن: ${fmtIQD(info.found.sell)}`);
-            } else {
-                alert(`لینکەکە وەڵامی نەدا (هۆکار: ${info.reason}).\nئەگەر سێرڤەرەکە هێدەری CORS نەدات و پرۆکسییەکانیش وەڵام نەدەنەوە، نرخە پاشەکەوتکراوەکان دەمێننەوە.`);
-            }
+            renderFxRatesTable();
         }
 
         async function fetchGoldOunce() {
@@ -2863,7 +2762,7 @@
         initMemoryGame();
         init2048Game();
         fetchGoldOunce();
-        fetchErbilRates(false);
+        updateFxDisplay();
 
         if (state.pin) {
             pinMode = 'unlock';
@@ -2876,14 +2775,12 @@
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) {
                 setTodayDate(false);
-                fetchErbilRates(false);
             }
         });
 
         setInterval(() => setTodayDate(false), 60000);
         setInterval(() => playAlafasyZikr(false), 180000);
         setInterval(fetchGoldOunce, 10000);
-        setInterval(() => fetchErbilRates(false), FX_POLL_MS);
 
         setInterval(() => {
             const now = new Date();
